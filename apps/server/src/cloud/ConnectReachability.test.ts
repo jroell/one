@@ -456,14 +456,16 @@ describe("T3 Connect troubleshooting links", () => {
       "utf8",
     );
     // GitHub's heading anchors: lowercase, drop punctuation, spaces become hyphens.
-    const anchors = new Set(
-      [...guide.matchAll(/^#{2,3} (.+)$/gm)].map(([, heading]) =>
+    const anchors = new Set([
+      ...[...guide.matchAll(/^#{2,3} (.+)$/gm)].map(([, heading]) =>
         heading!
           .toLowerCase()
           .replace(/[^\p{L}\p{N} _-]/gu, "")
           .replace(/ /g, "-"),
       ),
-    );
+      // A renamed heading keeps its old link with an explicit anchor.
+      ...[...guide.matchAll(/^<a id="([^"]+)"><\/a>$/gm)].map(([, id]) => id!),
+    ]);
     for (const section of T3_CONNECT_TROUBLESHOOTING_SECTIONS) {
       expect(anchors, section).toContain(section);
     }
