@@ -177,11 +177,15 @@ export function ThreadDetailsBlocks(props: {
                     : `${group}-${runs.slice(0, index).filter((other) => other[0]!.group === group).length}`
                 }
                 data-thread-details-unit
-                // A unit hides when its blocks render nothing; a divider follows only a unit that shows.
+                data-thread-details-no-divider={
+                  group === "versionControl" && props.density !== "full" ? "" : undefined
+                }
+                // A unit hides when its blocks render nothing. The divider sits under a unit when a
+                // later unit shows, unless the next one shows without one. Each :has() stays on the
+                // unit itself, so a change restyles only that unit.
                 className={cn(
-                  "not-has-[[data-thread-details-block]:not(:empty)]:hidden",
-                  (group !== "versionControl" || props.density === "full") &&
-                    "border-border/65 [[data-thread-details-unit]:has([data-thread-details-block]:not(:empty))~&]:border-t",
+                  "border-border/65 not-has-[[data-thread-details-block]:not(:empty)]:hidden",
+                  "[&:has(~[data-thread-details-unit]_[data-thread-details-block]:not(:empty)):not(:has(+[data-thread-details-no-divider]_[data-thread-details-block]:not(:empty)))]:border-b",
                 )}
               >
                 {group === null ? (
