@@ -773,10 +773,13 @@ function PreviewSidebar(props: { layout: SidebarRowLayout }) {
                 isRouteThread={false}
                 readOpensPullRequestsInRightPanel={() => false}
                 jumpLabel={null}
+                // Like the sidebar, a row names its machine only when there is more than one.
                 environmentLabel={
-                  showsEnvironments && sample.remote
-                    ? gt("Studio Mac", { $context: "sample computer name" })
-                    : localLabel
+                  !showsEnvironments
+                    ? null
+                    : sample.remote
+                      ? gt("Studio Mac", { $context: "sample computer name" })
+                      : localLabel
                 }
                 environmentMachine={
                   showsEnvironments && sample.remote
