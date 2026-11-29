@@ -45,7 +45,12 @@ function IssueRowImpl({
     <div
       data-one-row=""
       {...(selected ? { "data-selected": "" } : {})}
-      className="flex items-center [content-visibility:auto] [contain-intrinsic-block-size:60px]"
+      className={cn(
+        "flex items-center [content-visibility:auto] [contain-intrinsic-block-size:60px]",
+        // The browser anchors scrolling on the selected row; a write that moves it to the top
+        // would drag the list there with it.
+        selected && "[overflow-anchor:none]",
+      )}
     >
       <button
         type="button"
