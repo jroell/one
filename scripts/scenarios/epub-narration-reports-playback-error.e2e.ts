@@ -52,10 +52,11 @@ test(
     const thread = await t3.thread({ project, title: "Read a book", messages: ["Start"] });
     await t3.open(thread);
     await screen.getByText("fixture turn complete", { exact: false }).waitFor();
-    await browser.keyboard.press("Control+p");
+    await browser.keyboard.press("ControlOrMeta+p");
     await screen.getByPlaceholder("Search files…").fill("read-along.epub");
     await screen.getByRole("option", "read-along.epub", { exact: false }).tap();
-    const read = screen.getByRole("button", "Read aloud");
+    // One's assistant replies have their own Read aloud button above the preview.
+    const read = screen.getByRole("button", "Read aloud").nth(1);
     // Cold dev servers can reload while optimizing the EPUB worker.
     await read.waitFor({ timeout: 120_000 });
     await browser.evaluate(() => {
