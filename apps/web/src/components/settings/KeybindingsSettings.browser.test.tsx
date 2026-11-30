@@ -271,7 +271,10 @@ it("re-enables Save when a When editor closes on an expression it could not pars
 
 it("blocks visual When builder edits while the expression cannot be parsed", async () => {
   await using screen = await render(<KeybindingsSettingsPanel />);
-  await screen.getByRole("button", { name: "Edit when clause for Terminal: Close" }).click();
+  const pill = screen.getByRole("button", { name: /^Edit shortcut for Terminal: close:/ });
+  await expect.element(pill).toBeVisible();
+  (pill.element() as HTMLElement).focus();
+  await screen.getByRole("button", { name: "Edit when clause for Terminal: close" }).click();
   const expression = screen.getByRole("textbox", { name: "When expression" });
   const addCondition = screen.getByRole("button", { name: "Condition", exact: true });
   const addGroup = screen.getByRole("button", { name: "Group", exact: true });
@@ -433,12 +436,12 @@ it("keeps an unsaved new keybinding open when another row's shortcut is saved", 
     async () => {
       await using screen = await render(<KeybindingsSettingsPanel />);
 
-      await screen.getByRole("button", { name: "Add keybinding" }).click();
+      await screen.getByRole("button", { name: "Add shortcut" }).click();
       await userEvent.keyboard("composer.cycleHost");
-      await page.getByRole("option", { name: "Composer: Cycle Host" }).click();
+      await page.getByRole("option", { name: "Composer: cycle host" }).click();
       await expect
         .element(screen.getByRole("combobox", { name: "Command", exact: true }))
-        .toHaveTextContent("Composer: Cycle Host");
+        .toHaveTextContent("Composer: cycle host");
 
       await existingPill.click();
       await userEvent.keyboard("{Control>}{Alt>}j{/Alt}{/Control}");

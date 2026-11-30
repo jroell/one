@@ -320,9 +320,10 @@ describe("sidebar project labels for older records", () => {
           <Sidebar routeReveal={{ observedKey: null, pendingKey: null }} />
         </SidebarProvider>,
       );
+      // One's rows show the project as a badge, so its name lives in the row label.
       for (const thread of [pinned, unpinned, current]) {
         const row = screen.getByRole("button", { name: new RegExp(thread.title) });
-        await expect.element(row.getByText("Desktop", { exact: true })).toBeInTheDocument();
+        await expect.element(row).toHaveAccessibleName(new RegExp(`^${thread.title},.*Desktop$`));
       }
     },
   );
