@@ -268,13 +268,14 @@ export function prefetchLicenseManifest(): void {
 
 export function OpenSourceLicensesPanel() {
   const gt = useGT();
+  const messages = useMessages();
   const result = useAtomValue(licenseManifestAtom);
   const retry = useAtomRefresh(licenseManifestAtom);
   const [query, setQuery] = useState("");
   const [openEntryKey, setOpenEntryKey] = useState<string | null>(null);
   const manifest = result._tag === "Success" ? result.value : null;
   const entries = manifest?.entries ?? [];
-  const filteredEntries = filterThirdPartyLicenseEntries(entries, query);
+  const filteredEntries = filterThirdPartyLicenseEntries(entries, query, messages);
   const errorMessage =
     result._tag === "Failure" && !result.waiting
       ? Option.match(Cause.findErrorOption(result.cause), {

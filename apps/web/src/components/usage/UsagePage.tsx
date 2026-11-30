@@ -16,7 +16,7 @@ import { type CSSProperties, useEffect, useEffectEvent, useRef, useState } from 
 import { settlePromise } from "@t3tools/client-runtime/state/runtime";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Cause from "effect/Cause";
-import { refreshUsageLimits } from "@t3tools/client-runtime/state/usage";
+import { environmentIdsKey, refreshUsageLimits } from "@t3tools/client-runtime/state/usage";
 import {
   updatingProvidersLabel,
   usageEnvironmentProgress,
@@ -409,9 +409,8 @@ export function UsagePage() {
         presentation.serverConfig !== null &&
         (selectedEnvironmentIds === null || selectedEnvironmentIds.has(environmentId)),
     )
-    .map(([environmentId]) => environmentId)
-    .sort();
-  const connectedLimitsEnvironments = connectedLimitIds.join(",");
+    .map(([environmentId]) => environmentId);
+  const connectedLimitsEnvironments = environmentIdsKey(connectedLimitIds);
   // Progress follows the environments selected now: a refresh still pending for one of them shows
   // it, and one left behind by a deselected or disconnected environment does not.
   const autoRefreshing = anyRefreshPending(pendingRefreshes, connectedLimitIds);

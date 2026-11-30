@@ -18,6 +18,7 @@ import {
   MailOpenIcon,
   MessageSquarePlusIcon,
   MicIcon,
+  MonitorUpIcon,
   PanelLeftIcon,
   PanelRightIcon,
   PinIcon,
@@ -234,6 +235,10 @@ const THREAD_ACTION_ROWS: Partial<
     shortcutCommand: "thread.regenerateTitle",
   },
   "mark-unread": { keywords: ["unread", "mark", "inbox"], icon: MailOpenIcon },
+  "continue-elsewhere": {
+    keywords: ["continue", "move", "machine", "handoff", "another", "elsewhere"],
+    icon: MonitorUpIcon,
+  },
   "new-thread-on-branch": {
     keywords: ["new thread", "branch", "same branch", "start"],
     icon: MessageSquarePlusIcon,

@@ -67,7 +67,7 @@ export function isOpeningPlaying(): boolean {
   return document.documentElement.dataset.oneOpening !== undefined;
 }
 
-function isInsideConfirmation(target: EventTarget | null): boolean {
+export function isInsideConfirmation(target: EventTarget | null): boolean {
   return target instanceof Element && target.closest('[role="alertdialog"]') !== null;
 }
 

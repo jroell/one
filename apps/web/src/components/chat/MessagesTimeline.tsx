@@ -87,7 +87,6 @@ import {
   readTimelinePosition,
   type RememberedTimelinePosition,
   rememberTimelinePosition,
-  resolveDisclosureRevealScrollDelta,
 } from "./timelineScrollAnchoring";
 import { AssistantSelectionToolbar } from "./AssistantSelectionToolbar";
 import type { AssistantCitationSourceAnchor } from "~/lib/assistantTextSelection";
@@ -611,75 +610,9 @@ const ConversationTimeline = memo(function ConversationTimeline({
   const normalizedFindQuery = findQuery.trim();
   const findActive = findExpanded;
 
-  const disclosureRevealRef = useRef<{
-    key: string;
-    identity: string;
-    entryId: string | undefined;
-    contentKey: string | undefined;
-    ready: boolean;
-  } | null>(null);
-  const disclosureRevealFrameRef = useRef<number | null>(null);
-
-  // Anchoring keeps the toggled row still, so content that expands below it
-  // near the bottom would otherwise land under the composer.
-  const revealExpandedDisclosure = useStableCallback(() => {
-    const pending = disclosureRevealRef.current;
-    if (!pending || pending.identity !== listIdentityKey) return;
-    const state = listRef.current?.getState();
-    const element = listRef.current?.getScrollableNode();
-    const index = state?.indexByKey(pending.key);
-    const row = index === undefined ? undefined : state?.elementAtIndex(index);
-    if (!element || !(row instanceof HTMLElement)) return;
-    const viewport = element.getBoundingClientRect();
-    const entry = pending.entryId
-      ? row.querySelector<HTMLElement>(`[data-work-entry-id="${CSS.escape(pending.entryId)}"]`)
-      : null;
-    const contentIndex = pending.contentKey ? state?.indexByKey(pending.contentKey) : undefined;
-    const content = contentIndex === undefined ? null : state?.elementAtIndex(contentIndex);
-    const bounds = (entry ?? row).getBoundingClientRect();
-    const delta = resolveDisclosureRevealScrollDelta({
-      rowTop: bounds.top,
-      rowBottom: content?.getBoundingClientRect().bottom ?? bounds.bottom,
-      viewportTop: viewport.top,
-      viewportBottom: viewport.bottom,
-      composerOverlayHeight: contentInsetEndAdjustment,
-      anchorOffset: CHAT_TIMELINE_ANCHOR_OFFSET,
-    });
-    // Nested lists can finish measuring before their height reaches the outer scroller.
-    if (pending.ready && element.scrollTop + delta <= element.scrollHeight - element.clientHeight) {
-      disclosureRevealRef.current = null;
-    }
-    if (delta > 0) {
-      element.scrollBy({ top: delta, behavior: prefersReducedMotion ? "auto" : "smooth" });
-    }
-  });
-  const scheduleDisclosureReveal = () => {
-    if (disclosureRevealFrameRef.current !== null) {
-      cancelAnimationFrame(disclosureRevealFrameRef.current);
-    }
-    disclosureRevealFrameRef.current = requestAnimationFrame(() => {
-      disclosureRevealFrameRef.current = null;
-      revealExpandedDisclosure();
-    });
-  };
-
-  const preserveDisclosurePosition = (
-    anchorKey: string,
-    reveal?: { readonly entryId?: string | undefined; readonly contentKey?: string | undefined },
-  ) => {
+  const preserveDisclosurePosition = (anchorKey: string, pauseLiveFollow = false) => {
     const list = listRef.current;
-    disclosureRevealRef.current = null;
-    // An anchor ends end-follow until the reader scrolls, so a streaming turn keeps the live end.
-    if (!list || (isWorking && list.getState().isFollowingEnd)) return;
-    if (reveal) {
-      disclosureRevealRef.current = {
-        key: anchorKey,
-        identity: listIdentityKey,
-        entryId: reveal.entryId,
-        contentKey: reveal.contentKey,
-        ready: false,
-      };
-    }
+    if (!list || (!pauseLiveFollow && isWorking && list.getState().isFollowingEnd)) return;
     list.cancelScroll();
     list.anchorVisibleContent({ key: anchorKey });
   };
@@ -698,10 +631,7 @@ const ConversationTimeline = memo(function ConversationTimeline({
     });
   });
   const onToggleWorkGroup = useStableCallback((groupId: string, anchorKey: string) => {
-    preserveDisclosurePosition(
-      anchorKey,
-      expandedWorkGroupIds.has(groupId) ? undefined : { contentKey: `${groupId}:details` },
-    );
+    preserveDisclosurePosition(anchorKey, true);
     setExpandedWorkGroupIds((existing) => {
       const next = new Set(existing);
       if (next.has(groupId)) {
@@ -1631,40 +1561,9 @@ const ConversationTimeline = memo(function ConversationTimeline({
       cancelAnimationFrame(second);
     };
   }, [endHold, timelineViewportElement]);
-  const onToggleWorkEntry = useStableCallback(
-    (anchorKey: string, collapsed: boolean, entryId: string | undefined) =>
-      preserveDisclosurePosition(anchorKey, collapsed ? undefined : { entryId }),
+  const onToggleWorkEntry = useStableCallback((anchorKey: string) =>
+    preserveDisclosurePosition(anchorKey, true),
   );
-  const onWorkEntryContentReady = useStableCallback((anchorKey: string, entryId: string) => {
-    const pending = disclosureRevealRef.current;
-    if (
-      !pending ||
-      pending.identity !== listIdentityKey ||
-      (pending.contentKey === undefined
-        ? pending.key !== anchorKey || pending.entryId !== entryId
-        : pending.contentKey !== anchorKey)
-    )
-      return;
-    // A row opens over its height animation: the content counts as ready, and the reveal scrolls
-    // to it, once its animations end and the height is final. With none running (reduced
-    // motion) that is now.
-    const markReady = () => {
-      if (disclosureRevealRef.current !== pending) return;
-      pending.ready = pending.contentKey === undefined;
-      scheduleDisclosureReveal();
-    };
-    const state = listRef.current?.getState();
-    const index = state?.indexByKey(anchorKey);
-    const row = index === undefined ? undefined : state?.elementAtIndex(index);
-    const animations = row instanceof HTMLElement ? row.getAnimations({ subtree: true }) : [];
-    if (animations.length === 0) {
-      markReady();
-      return;
-    }
-    void Promise.all(animations.map((animation) => animation.finished.catch(() => undefined))).then(
-      markReady,
-    );
-  });
   const candidateRowState: TimelineRowSharedState = {
     pendingApprovals: pendingApprovalsByRequestId,
     leavingApprovals: leavingDecisions,
@@ -1705,7 +1604,6 @@ const ConversationTimeline = memo(function ConversationTimeline({
     onToggleAttemptFold,
     onToggleWorkGroup,
     onToggleWorkEntry,
-    onWorkEntryContentReady,
     onCancelWorktreeSetup: onCancelWorktreeSetup ?? null,
     retryableWorkspacePreparationRunIds,
     onRetryWorkspacePreparation: onRetryWorkspacePreparation ?? null,
@@ -1836,9 +1734,6 @@ const ConversationTimeline = memo(function ConversationTimeline({
       : undefined;
     const detachViewport = viewport ? onViewportAttach?.(viewport) : undefined;
     const stopRememberingRelease = viewport?.onFollowReleased(rememberReleasedPosition);
-    const stopDisclosureReveal = viewport?.subscribe(() => {
-      disclosureRevealRef.current = null;
-    });
     let contentSizeFrame: number | null = null;
     // LegendList lays rows out from layout effects; the next frame sees them settled.
     let scheduledData: unknown = null;
@@ -1853,7 +1748,6 @@ const ConversationTimeline = memo(function ConversationTimeline({
       contentSizeFrame = requestAnimationFrame(() => {
         contentSizeFrame = null;
         handleContentSizeChanged(laidOutData);
-        revealExpandedDisclosure();
       });
     };
     const stopListeningToContentSize = list
@@ -1864,12 +1758,7 @@ const ConversationTimeline = memo(function ConversationTimeline({
       stopListeningToContentSize?.();
       stopPreservingReadingPosition?.();
       stopRememberingRelease?.();
-      stopDisclosureReveal?.();
       if (contentSizeFrame !== null) cancelAnimationFrame(contentSizeFrame);
-      if (disclosureRevealFrameRef.current !== null) {
-        cancelAnimationFrame(disclosureRevealFrameRef.current);
-        disclosureRevealFrameRef.current = null;
-      }
       detachViewport?.();
       viewport?.dispose();
       if (viewportRef.current === viewport) viewportRef.current = null;

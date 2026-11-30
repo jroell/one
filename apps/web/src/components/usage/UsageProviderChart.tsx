@@ -176,13 +176,20 @@ function areaBetween(top: readonly CurveSegment[], lower: readonly CurveSegment[
   return `${path} Z`;
 }
 
-function niceScale(peak: number, count: number): { max: number; ticks: readonly number[] } {
+function niceScale(
+  peak: number,
+  count: number,
+  minStep: number,
+): { max: number; ticks: readonly number[] } {
   if (peak <= 0) return { max: 0, ticks: [0] };
 
   const rawStep = peak / count;
   const magnitude = 10 ** Math.floor(Math.log10(rawStep));
   const normalized = rawStep / magnitude;
-  const step = (normalized > 5 ? 10 : normalized > 2 ? 5 : normalized > 1 ? 2 : 1) * magnitude;
+  const step = Math.max(
+    (normalized > 5 ? 10 : normalized > 2 ? 5 : normalized > 1 ? 2 : 1) * magnitude,
+    minStep,
+  );
 
   const max = Math.ceil(peak / step) * step;
   const ticks: number[] = [];
@@ -195,12 +202,13 @@ const PLACEHOLDER_TICKS = Array.from({ length: TICK_COUNT + 1 }, (_, index) => i
 function chartScale(
   columns: readonly DayColumn[],
   loadingProviders: ReadonlySet<UsageProviderKind>,
+  minStep: number,
 ) {
   // Series are stacked, so the tallest column is the sum of its bands.
   const peak = columns.reduce((max, column) => Math.max(max, column.total), 0);
   return peak === 0 && loadingProviders.size > 0
     ? { max: TICK_COUNT, ticks: PLACEHOLDER_TICKS, labeled: false }
-    : { ...niceScale(peak, TICK_COUNT), labeled: true };
+    : { ...niceScale(peak, TICK_COUNT, minStep), labeled: true };
 }
 
 function valueToY(value: number, max: number) {
@@ -304,7 +312,7 @@ export function barSegments(
   }));
 }
 
-function buildChart(
+export function buildChart(
   periods: readonly string[],
   byPeriod: ReadonlyMap<string, DailyTotals | HourlyTotals>,
   metric: UsageChartMetric,
@@ -312,7 +320,8 @@ function buildChart(
   loadingProviders: ReadonlySet<UsageProviderKind>,
 ) {
   const columns = buildPeriodColumns(periods, byPeriod, metric);
-  const scale = chartScale(columns, loadingProviders);
+  // Labels show whole tokens or whole cents, so finer steps would repeat a label.
+  const scale = chartScale(columns, loadingProviders, metric === "tokens" ? 1 : 0.01);
   const stepX = periods.length < 2 ? 0 : VIEW_WIDTH / (periods.length - 1);
   let lower: readonly CurveSegment[] | null = null;
   let stacked = columns.map(() => 0);

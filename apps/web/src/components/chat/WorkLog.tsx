@@ -223,7 +223,7 @@ export function WorkLogDetails({
   followLive = false,
 }: {
   children: ReactNode;
-  kind?: "text" | "panel" | "media";
+  kind?: "text" | "panel" | "compact-panel" | "media";
 
   followLive?: boolean;
 }) {
@@ -268,7 +268,9 @@ export function WorkLogDetails({
               ? "ms-7 flex max-h-96 flex-col gap-3 overflow-auto px-0.5 py-1 select-text"
               : kind === "panel"
                 ? "ms-7 mt-0.5 mb-1.5"
-                : "ms-7 mt-1",
+                : kind === "compact-panel"
+                  ? "ms-7 my-0.5"
+                  : "ms-7 mt-1",
           )}
           onClick={(event) => event.stopPropagation()}
           onPointerDown={(event) => event.stopPropagation()}

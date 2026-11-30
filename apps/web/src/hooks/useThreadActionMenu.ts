@@ -35,6 +35,8 @@ import { stackedThreadToast, toastManager } from "../components/ui/toast";
 import { copyThreadReference } from "../lib/copyThreadReference";
 import { m, type MessageResolver } from "../i18n/messages";
 import { threadChipCopyTarget } from "@t3tools/client-runtime/thread-reference";
+import { threadCanStartHandoff } from "@t3tools/client-runtime/state/peerLinks";
+import { openThreadHandoffDialog, readCanMoveThreads } from "../state/threadHandoff";
 import { threadEnvironment } from "../state/threads";
 import { threadTriagePermitted, useOrchestrationCommand } from "../state/use-orchestration-command";
 import { readEnvironmentScope } from "../state/session";
@@ -160,6 +162,8 @@ export function useThreadActionRunner(input: ThreadActionInput) {
         supports,
         snoozePresets,
         canShareWithGuest,
+        canContinueElsewhere:
+          threadCanStartHandoff(thread.handoff) && readCanMoveThreads(environmentId),
         canTurnIntoProject: canTurnThreadIntoProject({ environmentId, threadId: thread.id }),
       },
       resolve,
@@ -298,6 +302,9 @@ export function useThreadActionRunner(input: ThreadActionInput) {
       }
       case "mark-unread":
         markThreadUnread(threadRef);
+        return;
+      case "continue-elsewhere":
+        openThreadHandoffDialog(threadRef);
         return;
       case "share-guest":
         openGuestShareDialog(threadRef);

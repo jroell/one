@@ -23,7 +23,10 @@ import {
   resolveThreadActivityTimestamp,
 } from "@t3tools/client-runtime/state/thread-sort";
 import { type EnvironmentThreadSearchMatch } from "@t3tools/client-runtime/state/thread-search";
-import { formatWorkingDurationLabel } from "@t3tools/client-runtime/state/models";
+import {
+  formatWorkingDurationLabel,
+  resolveThreadProviderStack,
+} from "@t3tools/client-runtime/state/models";
 import { scopeThreadRef, scopedThreadKey } from "@t3tools/client-runtime/environment";
 import { toServerClock } from "@t3tools/client-runtime/clock";
 import {
@@ -241,13 +244,14 @@ function terminalProcessLabel(count: number, resolve: MessageResolver): string {
   );
 }
 
-function SidebarProviderIcon(props: {
+function SidebarProviderStack(props: {
   thread: SidebarThreadSummary;
   providerEntryByInstanceId: ReadonlyMap<string, SidebarProviderEntry>;
   /** Names the glyph for assistive technology and in a tooltip; the card row's meta line does. */
   labelled?: boolean;
 }) {
   const gt = useGT();
+  const stack = resolveThreadProviderStack(props.thread);
   const currentEntry = currentProviderEntry(props.thread, props.providerEntryByInstanceId);
   if (currentEntry === null) return null;
   const showInstanceBadge = shouldShowInstanceBadge(
@@ -286,16 +290,39 @@ function SidebarProviderIcon(props: {
     ) : (
       glyphs
     );
-  return named(<span className="inline-flex shrink-0 items-center">{current}</span>);
+  if (stack.length === 1) {
+    return named(<span className="inline-flex shrink-0 items-center">{current}</span>);
+  }
+  return named(
+    <span className="inline-flex shrink-0 items-center">
+      {stack.slice(0, -1).map((instanceId) => {
+        const entry = props.providerEntryByInstanceId.get(instanceId);
+        if (entry === undefined) return null;
+        return (
+          <ProviderInstanceIcon
+            key={instanceId}
+            // The next icon overlaps this one. The mask cuts a circle around that icon's whole box
+            // out of it, in rem so the cut follows the interface font size.
+            className="-mr-1.5 [mask-image:radial-gradient(circle_at_0.78125rem_50%,transparent_0.5625rem,black_0.59375rem)]"
+            driverKind={entry.driverKind}
+            displayName={entry.displayName}
+            acpRegistryAgentId={entry.acpRegistryAgentId}
+            acpRegistryIconUrl={entry.acpRegistryIconUrl}
+            iconClassName="size-3 opacity-35 grayscale"
+          />
+        );
+      })}
+      {current}
+    </span>,
+  );
 }
 
 function currentProviderEntry(
   thread: SidebarThreadSummary,
   entries: ReadonlyMap<string, SidebarProviderEntry>,
 ): SidebarProviderEntry | null {
-  return (
-    entries.get(thread.runtime?.providerInstanceId ?? thread.modelSelection.instanceId) ?? null
-  );
+  const stack = resolveThreadProviderStack(thread);
+  return entries.get(stack[stack.length - 1]!) ?? null;
 }
 
 /** What a row says in words about where a thread runs, for the focused row's description. */
@@ -353,7 +380,7 @@ function SidebarThreadWhere(props: {
       <span className="min-w-0 flex-1" />
       {props.trailing}
       {props.withoutProvider === true ? null : (
-        <SidebarProviderIcon
+        <SidebarProviderStack
           thread={props.thread}
           providerEntryByInstanceId={props.providerEntryByInstanceId}
           labelled
@@ -1549,7 +1576,7 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
   ) : null;
   // A card names its provider in a tooltip; folder rows keep the bare glyph.
   const providerIcon = (
-    <SidebarProviderIcon
+    <SidebarProviderStack
       thread={thread}
       providerEntryByInstanceId={props.providerEntryByInstanceId}
       labelled={variant === "card"}
@@ -1820,12 +1847,16 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
   const titleLineItems = renderLine("middle", tokensFor("middle"));
   // Matches the rendered height so content-visibility reserves the right space before a row paints.
   // A growing title is hinted at one line: a card that has not painted yet can be one line short.
-  const cardHeight =
-    14 +
-    20 +
-    (middleFolds ? 0 : 24) +
-    (bottomFolds ? 0 : titleLine === "bottom" ? 22 : 18) +
-    (titleWraps && !titleGrows ? 20 : 0);
+  // Summed in px at the 16px default, then set in rem so the card grows with the interface font
+  // size like its contents do.
+  const cardHeight = `${
+    (14 +
+      20 +
+      (middleFolds ? 0 : 24) +
+      (bottomFolds ? 0 : titleLine === "bottom" ? 22 : 18) +
+      (titleWraps && !titleGrows ? 20 : 0)) /
+    16
+  }rem`;
   const shows = (id: SidebarRowItemId) => !props.layout.hidden.some((token) => token.id === id);
 
   if (variant !== "card") {
@@ -2059,7 +2090,7 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
         "list-none py-0.5 [content-visibility:auto]",
         sortable?.isDragging && "relative z-20",
       )}
-      style={{ ...sortableRootProps.style, containIntrinsicSize: `auto ${cardHeight}px` }}
+      style={{ ...sortableRootProps.style, containIntrinsicSize: `auto ${cardHeight}` }}
     >
       <ThreadHoverCardTrigger
         card={detailsTooltip}
@@ -2094,7 +2125,7 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
             "relative z-10 px-(--sidebar-row-content-inset) py-1.75",
             titleGrows ? "min-h-(--sidebar-card-height)" : "h-(--sidebar-card-height)",
           )}
-          style={{ "--sidebar-card-height": `${cardHeight}px` } as CSSProperties}
+          style={{ "--sidebar-card-height": cardHeight } as CSSProperties}
         >
           <div
             className={cn(
