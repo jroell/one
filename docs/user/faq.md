@@ -21,9 +21,9 @@ Yes.
 
 Nothing. You pay your own model/agent providers. T3 Connect is free for up to 3 connected host machines per account (phones and browsers don't count). You can also self-host or use LAN/Tailscale.
 
-## Can I fork or redistribute T3 Code?
+## Can I fork or redistribute One?
 
-Yes, for the source code. The [MIT License](../../LICENSE) covers source code only—not T3 Code's trademarks, name, wordmark, logos, or icons. Any public fork or build must use its own branding and clearly state that it is unofficial and not affiliated with T3 Tools, Inc. See [TRADEMARK.md](../../TRADEMARK.md).
+Yes, for the source code. One is itself a fork of T3 Code. The [MIT License](../../LICENSE) covers source code only, not T3 Code's trademarks, name, wordmark, logos, or icons. Any public fork or build must use its own branding and clearly state that it is unofficial and not affiliated with T3 Tools, Inc. See [TRADEMARK.md](../../TRADEMARK.md).
 
 ## Can I connect more than 3 machines with T3 Connect?
 
@@ -39,7 +39,7 @@ Your agents run wherever the One server runs (desktop, server, or VPS). Run `t3 
 
 ## How do I use One on my phone?
 
-Install the [iOS](https://apps.apple.com/us/app/t3-code-remote-claude-more/id6787819824) or [Android](https://play.google.com/store/apps/details?id=com.t3tools.t3code) app and connect it to your computer with T3 Connect or a pairing link. The phone is a remote control—your host computer runs the agents and must stay on. See [Mobile app](./install.md#mobile-app) and [Remote access](./remote-access.md).
+Build the mobile app from `apps/mobile` and connect it to your computer with T3 Connect or a pairing link. The App Store and Google Play apps are upstream T3 Code. The phone is a remote control: your host computer runs the agents and must stay on. See [Mobile app](./install.md#mobile-app) and [Remote access](./remote-access.md).
 
 ## Why does T3 Connect keep disconnecting?
 
