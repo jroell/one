@@ -1,10 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { EnvironmentId, ProviderInstanceId } from "@t3tools/contracts";
+import * as Option from "effect/Option";
+import * as Schema from "effect/Schema";
 import { useGT } from "gt-react";
 
 import { ProviderSettingsPanel } from "../components/settings/ProviderSettingsPanel";
 import { useSettingsScope } from "../components/settings/SettingsScopeContext";
 import { useProviderInstanceRoute } from "../components/settings/useProviderInstanceRoute";
+
+const decodeEnvironmentId = Schema.decodeUnknownOption(EnvironmentId);
+const decodeProviderInstanceId = Schema.decodeUnknownOption(ProviderInstanceId);
 
 function SettingsProvidersRoute() {
   const { instanceId, onSelectInstance, returnFocusRow } = useProviderInstanceRoute();
@@ -39,17 +44,25 @@ function SettingsProvidersRoute() {
 }
 
 export const Route = createFileRoute("/_chat/settings/providers")({
-  validateSearch: (raw: Record<string, unknown>) => ({
-    ...(typeof raw.environmentId === "string" && raw.environmentId.trim()
-      ? { environmentId: EnvironmentId.make(raw.environmentId) }
-      : {}),
-    // Set by the Usage page to start this provider's sign-in once; the section removes it.
-    ...(raw.action === "sign-in" ? { action: "sign-in" as const } : {}),
-    // Set by an Ask One answer to open the dialog that adds a usage source once; the section removes it.
-    ...(raw.action === "add-hub" || raw.action === "add-http-source" ? { action: raw.action } : {}),
-    ...(typeof raw.instanceId === "string" && raw.instanceId.trim()
-      ? { instanceId: ProviderInstanceId.make(raw.instanceId) }
-      : {}),
-  }),
+  validateSearch: (
+    raw: Record<string, unknown>,
+  ): {
+    environmentId?: EnvironmentId;
+    action?: "sign-in" | "add-hub" | "add-http-source";
+    instanceId?: ProviderInstanceId | undefined;
+  } => {
+    const environmentId = Option.getOrUndefined(decodeEnvironmentId(raw.environmentId));
+    return {
+      ...(environmentId ? { environmentId } : {}),
+      // Set by the Usage page to start this provider's sign-in once; the section removes it.
+      ...(raw.action === "sign-in" ? { action: "sign-in" as const } : {}),
+      // Set by an Ask One answer to open the dialog that adds a usage source once; the section removes it.
+      ...(raw.action === "add-hub" || raw.action === "add-http-source"
+        ? { action: raw.action }
+        : {}),
+      // An explicit undefined stops an invalid raw id from surviving the router's search merge.
+      instanceId: Option.getOrUndefined(decodeProviderInstanceId(raw.instanceId)),
+    };
+  },
   component: SettingsProvidersRoute,
 });

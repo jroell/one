@@ -19,7 +19,7 @@ export function useProviderInstanceRoute() {
   const navigate = useNavigate();
   const instanceId = useSearch({
     strict: false,
-    select: (search: { readonly instanceId?: ProviderInstanceId }) => search.instanceId,
+    select: (search: { readonly instanceId?: ProviderInstanceId | undefined }) => search.instanceId,
   });
   const returnFocusRow = useLocation({
     select: (location) => (location.state as ProviderListEntryState).providerFocusRow,

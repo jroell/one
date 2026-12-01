@@ -13,6 +13,7 @@ import { withRelayClientTracing } from "@t3tools/shared/relayTracing";
 import {
   exchangeRemoteDpopAccessToken,
   type RemoteEnvironmentAuthError,
+  resolveDirectBearerWebSocketConnection,
   resolveRemoteDpopWebSocketConnectionUrl,
   resolveRemoteWebSocketConnectionUrl,
 } from "./remote.ts";
@@ -58,6 +59,7 @@ export interface AuthorizedRemoteEnvironment {
   readonly label: string;
   readonly httpBaseUrl: string;
   readonly socketUrl: string;
+  readonly socketHeaders?: Readonly<Record<string, string>>;
   readonly httpAuthorization: PreparedHttpAuthorization;
   readonly descriptor?: ExecutionEnvironmentDescriptor;
   /** See `PreparedConnection.credentialId`. */
@@ -81,6 +83,14 @@ function dpopCredentialId(thumbprint: string, scope?: string): string {
   high = Math.imul(high ^ (high >>> 16), 2246822507) ^ Math.imul(low ^ (low >>> 13), 3266489909);
   low = Math.imul(low ^ (low >>> 16), 2246822507) ^ Math.imul(high ^ (high >>> 13), 3266489909);
   return `dpop:${thumbprint}:${(high >>> 0).toString(16)}${(low >>> 0).toString(16)}`;
+}
+
+export interface RemoteEnvironmentAuthorizationOptions {
+  /**
+   * Send Bearer authorization directly on the WebSocket upgrade instead of minting a ticket first.
+   * Only enable when the runtime `Socket.WebSocketConstructor` accepts a `{ headers }` options object.
+   */
+  readonly directWebSocketHeaders?: boolean;
 }
 
 export interface AuthorizedRemoteHttpEnvironment {
@@ -198,7 +208,9 @@ const fetchDescriptor = Effect.fn("clientRuntime.connection.remote.fetchDescript
   }).pipe(Effect.mapError((error) => mapRemoteEnvironmentError(error, connectionMethod)));
 });
 
-export const make = Effect.gen(function* () {
+const makeWithOptions = Effect.fn("RemoteEnvironmentAuthorization.make")(function* (
+  options: RemoteEnvironmentAuthorizationOptions = {},
+) {
   const serviceScope = yield* Scope.Scope;
   const signer = yield* ManagedRelay.ManagedRelayDpopSigner;
   const relay = yield* ManagedRelay.ManagedRelayClient;
@@ -279,21 +291,31 @@ export const make = Effect.gen(function* () {
       readonly connectionMethod: ClientConnectionMethod;
     }) {
       const descriptor = yield* verifyDirectEndpoint(input);
-      const socketUrl = yield* resolveRemoteWebSocketConnectionUrl({
-        wsBaseUrl: input.wsBaseUrl,
-        httpBaseUrl: input.httpBaseUrl,
-        bearerToken: input.bearerToken,
-        clientMetadata: presentation.metadata,
-        connectionMethod: input.connectionMethod,
-      }).pipe(
-        Effect.mapError(mapRemoteEnvironmentError),
-        Effect.provideService(HttpClient.HttpClient, httpClient),
-      );
+      const socket =
+        options.directWebSocketHeaders === true
+          ? yield* resolveDirectBearerWebSocketConnection({
+              wsBaseUrl: input.wsBaseUrl,
+              bearerToken: input.bearerToken,
+              clientMetadata: presentation.metadata,
+              connectionMethod: input.connectionMethod,
+            })
+          : {
+              socketUrl: yield* resolveRemoteWebSocketConnectionUrl({
+                wsBaseUrl: input.wsBaseUrl,
+                httpBaseUrl: input.httpBaseUrl,
+                bearerToken: input.bearerToken,
+                clientMetadata: presentation.metadata,
+                connectionMethod: input.connectionMethod,
+              }).pipe(
+                Effect.mapError(mapRemoteEnvironmentError),
+                Effect.provideService(HttpClient.HttpClient, httpClient),
+              ),
+            };
       return {
         environmentId: descriptor.environmentId,
         label: descriptor.label,
         httpBaseUrl: input.httpBaseUrl,
-        socketUrl,
+        ...socket,
         descriptor,
         httpAuthorization: {
           _tag: "Bearer" as const,
@@ -861,4 +883,9 @@ export const make = Effect.gen(function* () {
   });
 });
 
-export const layer = Layer.effect(RemoteEnvironmentAuthorization, make);
+export const make = makeWithOptions();
+
+export const layerWithOptions = (options: RemoteEnvironmentAuthorizationOptions = {}) =>
+  Layer.effect(RemoteEnvironmentAuthorization, makeWithOptions(options));
+
+export const layer = layerWithOptions();

@@ -19,6 +19,7 @@ import { pullRequestPanelReference } from "./usePullRequestDetail";
 import type { EnvironmentPullRequestEntry } from "./pullRequestList.logic";
 import { openOnHostLabel, showPullRequestLinkContextMenu } from "./pullRequestLinkContextMenu";
 import {
+  PULL_REQUEST_PAGE_ROW_CLASS,
   PULL_REQUEST_ROW_CLASS,
   PULL_REQUEST_ROW_NUMBER_CLASS,
   PullRequestRowAuthor,
@@ -64,8 +65,6 @@ function PullRequestRowLabels({ labels }: { labels: EnvironmentPullRequestEntry[
     </span>
   );
 }
-
-const PAGE_ROW_CLASS = "px-3.5 py-2.5";
 
 export type PullRequestRowTarget = Pick<
   EnvironmentPullRequestEntry,
@@ -129,7 +128,7 @@ function PullRequestRowImpl({
         onBlur={(event) => {
           if (!event.currentTarget.matches(":hover")) onIntent?.(null);
         }}
-        className={cn(PULL_REQUEST_ROW_CLASS, PAGE_ROW_CLASS, "min-w-0 flex-1 cursor-pointer")}
+        className={cn(PULL_REQUEST_ROW_CLASS, PULL_REQUEST_PAGE_ROW_CLASS, "px-3.5")}
       >
         <PullRequestRowGlyph
           state={entry.state}

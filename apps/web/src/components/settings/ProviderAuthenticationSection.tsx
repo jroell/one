@@ -109,7 +109,7 @@ export function ProviderAuthenticationSection({
   const navigate = useNavigate();
   const signInIntent = useSearch({
     strict: false,
-    select: (search: { readonly action?: string; readonly instanceId?: string }) =>
+    select: (search: { readonly action?: string; readonly instanceId?: string | undefined }) =>
       search.action === "sign-in" && search.instanceId === instanceId,
   });
   const refreshProviders = useAtomCommand(serverEnvironment.refreshProviders, commands);
