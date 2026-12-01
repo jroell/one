@@ -364,10 +364,18 @@ describe("PreviewView", () => {
     await expect
       .element(page.getByText("Open the chat this capture came from and try again."))
       .not.toBeInTheDocument();
-    // A failed copy is reported on its own; the attach result stays.
+    // A failed copy is reported on its own; the attach result stays. One holds a new toast behind
+    // the one the user is acting in, under "+N" (One b333436380).
     await userEvent.click(page.getByRole("button", { name: "Copy path" }));
-    await expect.element(page.getByText("Unable to copy recording path")).toBeVisible();
-    await expect.element(page.getByText("Clipboard write denied.")).toBeVisible();
+    await userEvent.click(page.getByRole("button", { name: "1 more notifications" }));
+    await expect
+      .element(
+        page
+          .getByRole("list", { name: "Waiting notifications" })
+          .getByText("Unable to copy recording path"),
+      )
+      .toBeVisible();
+    await userEvent.keyboard("{Escape}");
     await expect
       .element(page.getByText("The chat isn't ready to accept input right now."))
       .toBeVisible();
