@@ -499,6 +499,8 @@ describe("add surface launcher", () => {
 
       await userEvent.keyboard("{Escape}");
       await expect(menuPromise).resolves.toBeNull();
+      // One's menu plays an exit before it leaves the page, and blocks launcher keys until then.
+      await vi.waitFor(() => expect(document.querySelector("[data-context-menu]")).toBeNull());
       await userEvent.keyboard("f");
       expect(onAddFiles).toHaveBeenCalledTimes(1);
     } finally {
