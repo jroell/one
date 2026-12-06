@@ -3,7 +3,9 @@ import {
   type EnvironmentId,
   resolveEnvironmentMachineKind,
 } from "@t3tools/contracts";
-import { useStableGT } from "../hooks/useStableTranslation";
+import { msg } from "gt-react";
+
+import { useStableMessages } from "../hooks/useStableTranslation";
 
 import { isDesktopLocalConnectionTarget } from "../connection/desktopLocal";
 import { useClientSettings } from "../hooks/useSettings";
@@ -17,8 +19,11 @@ import { orderItemsByPreferredIds, sortLogicalProjectsForSidebar } from "./Sideb
 // Each helper reads its own source hook so the compiler caches the derived value on that
 // source. Taking the source as an argument instead leaves the helper hook-free, and the
 // compiler then treats it as a plain function and caches nothing.
+const LOCAL_LABEL = msg({ context: "machine location" })`Local`;
+const localEnvironmentLabel = (label: string) => msg`${{ label }} (Local)`;
+
 export function useEnvironmentLookups() {
-  const gt = useStableGT();
+  const messages = useStableMessages();
   const { environments } = useEnvironments();
   const environmentLabelById = new Map(
     environments.map((environment) => [environment.environmentId, environment.label] as const),
@@ -32,9 +37,9 @@ export function useEnvironmentLookups() {
         {
           kind: isLocal ? "local" : "remote",
           label: isPrimary
-            ? gt("Local", { $context: "machine location" })
+            ? messages(LOCAL_LABEL)
             : isLocal
-              ? gt("{label} (Local)", { label: environment.label })
+              ? messages(localEnvironmentLabel(environment.label))
               : environment.label,
           machine: resolveEnvironmentMachineKind(environment.serverConfig),
         },

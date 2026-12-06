@@ -102,8 +102,7 @@ export function OneVoiceChatSettings() {
   const activeModel =
     voice.kind === "cloud" ? (cloudModels.find((model) => model.id === voice.model) ?? null) : null;
   const sourceKey = voice.kind === "cloud" ? voice.model : DEVICE;
-  const sourceLabel =
-    voice.kind === "cloud" ? (activeModel?.name ?? voice.model) : gt("This device");
+  const sourceLabel = voice.kind === "cloud" ? (activeModel?.name ?? voice.model) : gt`This device`;
   const chooseSource = (key: string | null) => {
     if (key === null) return;
     if (key === DEVICE) {
@@ -132,10 +131,10 @@ export function OneVoiceChatSettings() {
     voice.kind === "cloud"
       ? voiceLabel(voice.voice)
       : voice.voiceURI === null
-        ? gt("Best on this device")
+        ? gt`Best on this device`
         : chosenDevice
           ? `${deviceVoiceName(chosenDevice)} (${chosenDevice.lang})`
-          : gt("A voice this device no longer lists");
+          : gt`A voice this device no longer lists`;
   const chooseVoice = (value: string | null) => {
     if (value === null) return;
     if (voice.kind === "cloud") setReadAloudVoice({ ...voice, voice: value });
@@ -143,29 +142,24 @@ export function OneVoiceChatSettings() {
   };
 
   return (
-    <SettingsSection id="voice-chat" title={gt("Reading aloud")}>
+    <SettingsSection id="voice-chat" title={gt`Reading aloud`}>
       <SettingsRow
         {...searchableSetting("setting-read-aloud-voice")}
         devicePreference
         description={
           voice.kind === "cloud"
-            ? gt(
-                "Each reply’s text goes to OpenRouter through {environment}, with zero data retention. If it fails, this device’s voice reads instead.",
-                { environment: speaker?.label ?? gt("the environment") },
-              )
+            ? gt`Each reply’s text goes to OpenRouter through ${{ environment: speaker?.label ?? gt`the environment` }}, with zero data retention. If it fails, this device’s voice reads instead.`
             : speaker !== null && cloudModels.length > 0
-              ? gt("Used by Read aloud and voice chat. OpenRouter voices sound more natural.")
-              : gt(
-                  "Used by Read aloud and voice chat. OpenRouter voices sound more natural; save an OpenRouter key under Transcription to use them.",
-                )
+              ? gt`Used by Read aloud and voice chat. OpenRouter voices sound more natural.`
+              : gt`Used by Read aloud and voice chat. OpenRouter voices sound more natural; save an OpenRouter key under Transcription to use them.`
         }
         control={
           <Select value={sourceKey} onValueChange={chooseSource}>
-            <SelectTrigger size="sm" aria-label={gt("Read-aloud voice")} className="max-w-72">
+            <SelectTrigger size="sm" aria-label={gt`Read-aloud voice`} className="max-w-72">
               <SelectValue>{sourceLabel}</SelectValue>
             </SelectTrigger>
             <SelectPopup align="end" alignItemWithTrigger={false}>
-              <SelectItem value={DEVICE}>{gt("This device")}</SelectItem>
+              <SelectItem value={DEVICE}>{gt`This device`}</SelectItem>
               {cloudModels.length > 0 ? (
                 <SelectGroup>
                   <SelectGroupLabel>OpenRouter</SelectGroupLabel>
@@ -186,7 +180,7 @@ export function OneVoiceChatSettings() {
         }
       />
       <SettingsRow
-        title={gt("Voice", { $context: "the speaker voice that reads replies aloud" })}
+        title={gt({ context: "the speaker voice that reads replies aloud" })`Voice`}
         devicePreference
         control={
           <div className="flex items-center gap-2">
@@ -199,17 +193,17 @@ export function OneVoiceChatSettings() {
                 else
                   readAloud(
                     PREVIEW_ID,
-                    gt("Hi. This is how your replies will sound when they are read aloud."),
+                    gt`Hi. This is how your replies will sound when they are read aloud.`,
                     engines(),
                   );
               }}
             >
-              {previewing ? gt("Stop") : gt("Play sample")}
+              {previewing ? gt`Stop` : gt`Play sample`}
             </Button>
             <Select value={voiceValue} onValueChange={chooseVoice}>
               <SelectTrigger
                 size="sm"
-                aria-label={gt("Voice", { $context: "the speaker voice that reads replies aloud" })}
+                aria-label={gt({ context: "the speaker voice that reads replies aloud" })`Voice`}
                 className="max-w-72"
               >
                 <SelectValue>{voiceText}</SelectValue>
@@ -223,7 +217,7 @@ export function OneVoiceChatSettings() {
                   ))
                 ) : (
                   <>
-                    <SelectItem value={AUTOMATIC}>{gt("Best on this device")}</SelectItem>
+                    <SelectItem value={AUTOMATIC}>{gt`Best on this device`}</SelectItem>
                     {deviceVoices.map((device) => (
                       <SelectItem key={device.voiceURI} value={device.voiceURI}>
                         <span className="flex items-baseline gap-2">
@@ -242,7 +236,7 @@ export function OneVoiceChatSettings() {
       <SettingsRow
         {...searchableSetting("setting-read-aloud-speed")}
         devicePreference
-        description={gt("How fast replies are read.")}
+        description={gt`How fast replies are read.`}
         control={
           <Select
             value={String(rate)}
@@ -251,15 +245,13 @@ export function OneVoiceChatSettings() {
               if (next !== undefined) setReadAloudRate(next);
             }}
           >
-            <SelectTrigger size="sm" aria-label={gt("Reading speed")} className="max-w-72">
-              <SelectValue>
-                {rate === 1 ? gt("Normal") : gt("{rate}×", { rate: String(rate) })}
-              </SelectValue>
+            <SelectTrigger size="sm" aria-label={gt`Reading speed`} className="max-w-72">
+              <SelectValue>{rate === 1 ? gt`Normal` : gt`${{ rate: String(rate) }}×`}</SelectValue>
             </SelectTrigger>
             <SelectPopup align="end" alignItemWithTrigger={false}>
               {READ_ALOUD_RATES.map((option) => (
                 <SelectItem key={option} value={String(option)}>
-                  {option === 1 ? gt("Normal") : gt("{rate}×", { rate: String(option) })}
+                  {option === 1 ? gt`Normal` : gt`${{ rate: String(option) }}×`}
                 </SelectItem>
               ))}
             </SelectPopup>
@@ -269,14 +261,12 @@ export function OneVoiceChatSettings() {
       <SettingsRow
         {...searchableSetting("setting-voice-chat-conqueror")}
         devicePreference
-        description={gt(
-          "Reads replies in a deeper, slower voice. Applies to this device’s voices.",
-        )}
+        description={gt`Reads replies in a deeper, slower voice. Applies to this device’s voices.`}
         control={
           <Switch
             checked={style === "conqueror"}
             onCheckedChange={(checked) => setVoiceChatStyle(checked ? "conqueror" : "natural")}
-            aria-label={gt("Conqueror voice")}
+            aria-label={gt`Conqueror voice`}
           />
         }
       />

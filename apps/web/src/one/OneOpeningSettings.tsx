@@ -27,20 +27,18 @@ export function OneOpeningSettings() {
         devicePreference
         description={
           reducedMotion
-            ? gt("Off while your system asks for reduced motion.")
-            : gt(
-                "The ring ignites when One opens. Any key or click skips it, and it never plays under reduced motion.",
-              )
+            ? gt`Off while your system asks for reduced motion.`
+            : gt`The ring ignites when One opens. Any key or click skips it, and it never plays under reduced motion.`
         }
         control={
           <div className="flex items-center gap-2">
             <Button variant="outline" size="xs" disabled={reducedMotion} onClick={playNow}>
-              {gt("Play it now")}
+              {gt`Play it now`}
             </Button>
             <Switch
               checked={preferences.animation}
               onCheckedChange={(checked) => setOpeningPreferences({ animation: Boolean(checked) })}
-              aria-label={gt("Opening animation")}
+              aria-label={gt`Opening animation`}
             />
           </div>
         }
@@ -48,12 +46,12 @@ export function OneOpeningSettings() {
       <SettingsRow
         {...searchableSetting("setting-opening-sound")}
         devicePreference
-        description={gt("A quiet swell and one soft tone as the ring ignites.")}
+        description={gt`A quiet swell and one soft tone as the ring ignites.`}
         control={
           <Switch
             checked={preferences.sound}
             onCheckedChange={(checked) => setOpeningPreferences({ sound: Boolean(checked) })}
-            aria-label={gt("Opening sound")}
+            aria-label={gt`Opening sound`}
           />
         }
       />

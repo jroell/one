@@ -30,10 +30,10 @@ import { useWorkspaceMode } from "./workspaceMode";
 import { toastManager } from "~/components/ui/toast";
 
 function greetingFor(hour: number, gt: ReturnType<typeof useGT>): string {
-  if (hour < 5) return gt("Still up?");
-  if (hour < 12) return gt("Good morning");
-  if (hour < 18) return gt("Good afternoon");
-  return gt("Good evening");
+  if (hour < 5) return gt`Still up?`;
+  if (hour < 12) return gt`Good morning`;
+  if (hour < 18) return gt`Good afternoon`;
+  return gt`Good evening`;
 }
 
 /**
@@ -104,7 +104,7 @@ export function CodeWelcome({ heading }: { readonly heading?: ReactNode } = {}) 
     {
       id: "mention",
       icon: AtSignIcon,
-      label: gt("Mention a file"),
+      label: gt`Mention a file`,
       run: () => {
         const handle = composer?.current;
         if (!handle) return;
@@ -116,7 +116,7 @@ export function CodeWelcome({ heading }: { readonly heading?: ReactNode } = {}) 
     {
       id: "search",
       icon: FileSearchIcon,
-      label: gt("Search the project"),
+      label: gt`Search the project`,
       run: () => dispatchCommandPalette({ _tag: "ToggleMode", mode: "content" }),
     },
     // The third starter is the diff when the thread has one, else a file: the set is always four.
@@ -124,19 +124,19 @@ export function CodeWelcome({ heading }: { readonly heading?: ReactNode } = {}) 
       ? {
           id: "changes",
           icon: FileDiffIcon,
-          label: gt("Review changes"),
+          label: gt`Review changes`,
           run: review.open,
         }
       : {
           id: "open-file",
           icon: FileTextIcon,
-          label: gt("Open a file"),
+          label: gt`Open a file`,
           run: () => dispatchCommandPalette({ _tag: "ToggleMode", mode: "files" }),
         },
     {
       id: "palette",
       icon: SquareTerminalIcon,
-      label: gt("Command palette"),
+      label: gt`Command palette`,
       run: () => dispatchCommandPalette({ _tag: "SetOpen", open: true }),
     },
   ];
@@ -163,7 +163,7 @@ export function CodeWelcome({ heading }: { readonly heading?: ReactNode } = {}) 
       ) : (
         <div className="one-chat-welcome-heading">{heading}</div>
       )}
-      <ul className="one-chat-starters" aria-label={gt("Ways to start")}>
+      <ul className="one-chat-starters" aria-label={gt`Ways to start`}>
         {starters.map((starter) => (
           <li key={starter.id}>
             <button type="button" className="one-chip" data-one-reflect="" onClick={starter.run}>
@@ -185,14 +185,14 @@ export function ChatWelcome({ compact = false }: { readonly compact?: boolean })
   const voice = useVoiceBridge();
   const hour = new Date(useNowMinute()).getHours();
   const starters: ReadonlyArray<{ icon: LucideIcon; label: string; stem: string }> = [
-    { icon: GraduationCapIcon, label: gt("Learn something"), stem: gt("Teach me about ") },
-    { icon: LightbulbIcon, label: gt("Brainstorm"), stem: gt("Brainstorm ideas with me for ") },
+    { icon: GraduationCapIcon, label: gt`Learn something`, stem: gt`Teach me about ` },
+    { icon: LightbulbIcon, label: gt`Brainstorm`, stem: gt`Brainstorm ideas with me for ` },
     {
       icon: ScaleIcon,
-      label: gt("Think it through"),
-      stem: gt("Help me think through this decision: "),
+      label: gt`Think it through`,
+      stem: gt`Help me think through this decision: `,
     },
-    { icon: CircleHelpIcon, label: gt("Quiz me"), stem: gt("Quiz me on ") },
+    { icon: CircleHelpIcon, label: gt`Quiz me`, stem: gt`Quiz me on ` },
   ];
 
   const startWith = (stem: string) => {
@@ -204,8 +204,8 @@ export function ChatWelcome({ compact = false }: { readonly compact?: boolean })
       toastManager.add({
         id: "chat-starter-composer-busy",
         type: "info",
-        title: gt("The composer is busy"),
-        description: gt("Finish what it is doing, then pick a way to start."),
+        title: gt`The composer is busy`,
+        description: gt`Finish what it is doing, then pick a way to start.`,
       });
       return;
     }
@@ -219,7 +219,7 @@ export function ChatWelcome({ compact = false }: { readonly compact?: boolean })
       <p className="one-chat-welcome-lead">
         <T>Ask a question, or pick a way to start.</T>
       </p>
-      <ul className="one-chat-starters" aria-label={gt("Ways to start")}>
+      <ul className="one-chat-starters" aria-label={gt`Ways to start`}>
         {starters.map((starter) => (
           <li key={starter.label}>
             <button

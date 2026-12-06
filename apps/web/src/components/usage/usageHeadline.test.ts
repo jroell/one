@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
 
-import { decodeOptions } from "gt-react";
+import { mFallback } from "gt-react";
 import type { MessageResolver } from "~/i18n/messages";
 
 import { inlineWindowName, tightestLimit, type LimitCandidate } from "./usageHeadline";
@@ -69,7 +69,7 @@ describe("tightestLimit", () => {
 
 /** A French catalog for the names under test, looked up by the English source text. */
 const french = ((message: string | null | undefined) => {
-  const source = decodeOptions(message ?? "")?.$_source ?? message ?? "";
+  const source = mFallback(message ?? "");
   const catalog: Record<string, string> = {
     weekly: "hebdomadaire",
     session: "session",

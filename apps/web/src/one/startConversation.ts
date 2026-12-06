@@ -185,7 +185,7 @@ export function guidedConversationReason(
   if (!usage?.resetsAt) return m(msg("Every connected AI account has reached its limit."));
   const time = formatUpcomingTimestamp(usage.resetsAt, usage.timestampFormat ?? "locale");
   if (time === "") return m(msg("Every connected AI account has reached its limit."));
-  return m(msg("Every connected AI account has reached its limit. It resets {time}.", { time }));
+  return m(msg`Every connected AI account has reached its limit. It resets ${{ time }}.`);
 }
 
 /**

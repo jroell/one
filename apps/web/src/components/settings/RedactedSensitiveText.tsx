@@ -50,7 +50,7 @@ export function RedactedSensitiveText(props: {
         <span className="min-w-0 truncate tabular-nums text-foreground">{value}</span>
       ) : (
         <span className="inline-flex h-5 items-center rounded-full bg-foreground/8 px-2 font-medium">
-          {gt("Hidden", { $context: "a value kept out of sight until revealed" })}
+          {gt({ context: "a value kept out of sight until revealed" })`Hidden`}
         </span>
       )}
       <SharedTooltipTrigger
@@ -64,7 +64,7 @@ export function RedactedSensitiveText(props: {
             aria-pressed={revealed}
             onClick={() => setRevealed((current) => !current)}
           >
-            {revealed ? gt("Hide") : gt("Show")}
+            {revealed ? gt`Hide` : gt`Show`}
           </Button>
         }
         label={revealed ? props.hideTooltip : props.revealTooltip}

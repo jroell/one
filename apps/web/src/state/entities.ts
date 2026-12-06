@@ -107,7 +107,10 @@ export function useProjects(): ReadonlyArray<EnvironmentProject> {
   return useAtomValue(environmentProjects.projectsAtom);
 }
 
-/** Providers are left out; read them with `useEnvironmentProviders()`. */
+/**
+ * Providers and host pressure are left out; read them with `useEnvironmentProviders()` and
+ * `environmentHostPressureAtom`.
+ */
 export function useServerConfigs() {
   return useAtomValue(environmentPresentations.serverConfigsAtom);
 }
@@ -175,19 +178,27 @@ export function useQuietThreadShell(ref: ScopedThreadRef | null): EnvironmentThr
   );
 }
 
+function useThreadShellList(live: boolean): ReadonlyArray<EnvironmentThreadShell> {
+  return useAtomValue(
+    live
+      ? environmentThreadShells.visibleThreadShellsAtom
+      : environmentThreadShells.quietThreadShellsAtom,
+  );
+}
+
 /**
- * Every thread shell, held through streaming ticks; see quietThreadShellAtom. The list is for
- * arranging rows, so a change reaches it as background work: arranging a few hundred rows runs in
- * slices between frames instead of inside the task that delivered the update. A row reads its own
- * live shell, so the one that changed is current at once.
+ * Every thread shell, held through streaming ticks and recorded opens unless `live` is set. The
+ * list is for arranging rows, so a change reaches it as background work: arranging a few hundred
+ * rows runs in slices between frames instead of inside the task that delivered the update. A row
+ * reads its own live shell, so the one that changed is current at once.
  */
-export function useQuietThreadShells(): ReadonlyArray<EnvironmentThreadShell> {
-  return useDeferredValue(useAtomValue(environmentThreadShells.quietThreadShellsAtom));
+export function useQuietThreadShells(live = false): ReadonlyArray<EnvironmentThreadShell> {
+  return useDeferredValue(useThreadShellList(live));
 }
 
 /** True while the thread list `useQuietThreadShells` returns is behind the one in the store. */
-export function useQuietThreadShellsLagging(): boolean {
-  const fresh = useAtomValue(environmentThreadShells.quietThreadShellsAtom);
+export function useQuietThreadShellsLagging(live = false): boolean {
+  const fresh = useThreadShellList(live);
   return useDeferredValue(fresh) !== fresh;
 }
 

@@ -1,4 +1,4 @@
-import { msg } from "gt-react";
+import { msg, part, plural } from "gt-react";
 
 import type { MessageResolver } from "~/i18n/messages";
 import type { TurnFoldSummary } from "~/components/chat/MessagesTimeline.logic";
@@ -20,26 +20,19 @@ export function chatFoldLabel(
     const what =
       steps === 0
         ? resolve(
-            msg("{count, plural, one {Looked at # source} other {Looked at # sources}}", {
-              count: sourceCount,
-            }),
+            msg`${plural({ count: sourceCount }, { one: part`Looked at ${{ count: sourceCount }} source`, other: part`Looked at ${{ count: sourceCount }} sources` })}`,
           )
         : sourceCount === 0
           ? resolve(
-              msg("{count, plural, one {Took # step} other {Took # steps}}", { count: steps }),
+              msg`${plural({ count: steps }, { one: part`Took ${{ count: steps }} step`, other: part`Took ${{ count: steps }} steps` })}`,
             )
           : resolve(
-              msg(
-                "{sources, plural, one {Looked at # source} other {Looked at # sources}}, {steps, plural, one {took # step} other {took # steps}}",
-                { sources: sourceCount, steps },
-              ),
+              msg`${plural({ sources: sourceCount }, { one: part`Looked at ${{ sources: sourceCount }} source`, other: part`Looked at ${{ sources: sourceCount }} sources` })}, ${plural({ steps }, { one: part`took ${{ steps }} step`, other: part`took ${{ steps }} steps` })}`,
             );
-    return duration ? resolve(msg("{what} · {duration}", { what, duration })) : what;
+    return duration ? resolve(msg`${{ what }} · ${{ duration }}`) : what;
   }
   if (thought) {
-    return duration
-      ? resolve(msg("Thought for {duration}", { duration }))
-      : resolve(msg("Thought"));
+    return duration ? resolve(msg`Thought for ${{ duration }}`) : resolve(msg("Thought"));
   }
   return resolve(msg("Activity"));
 }

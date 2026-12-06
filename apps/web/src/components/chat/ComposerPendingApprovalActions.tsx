@@ -12,9 +12,10 @@ import { answerApproval, useApprovalDecision } from "~/one/approvalDecision";
 import { Menu, MenuItem, MenuPopup, MenuTrigger } from "../ui/menu";
 import { composerFloatingLayerProps } from "./composerEventScope";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
+import type { Unresolved } from "~/i18n/messages";
 
 interface ComposerPendingApprovalActionsProps {
-  presentation?: "composer" | "inline" | "card";
+  presentation?: "card";
   requestId: RuntimeRequestId;
   isResponding: boolean;
   canRespond: boolean;
@@ -31,26 +32,26 @@ interface ComposerPendingApprovalActionsProps {
 const DEFAULT_APPROVAL_OPTIONS = [
   {
     decision: "cancel",
-    label: msg("Cancel the turn", { $context: "verb, response to an approval request" }),
+    label: msg({ context: "verb, response to an approval request" })`Cancel the turn`,
   },
   {
     decision: "decline",
-    label: msg("Decline", { $context: "verb, response to an approval request" }),
+    label: msg({ context: "verb, response to an approval request" })`Decline`,
   },
   { decision: "acceptForSession", label: msg("Allow for the rest of this session") },
   {
     decision: "accept",
-    label: msg("Approve", { $context: "verb, response to an approval request" }),
+    label: msg({ context: "verb, response to an approval request" })`Approve`,
   },
-] satisfies ReadonlyArray<ProviderApprovalOption>;
+] satisfies ReadonlyArray<Unresolved<ProviderApprovalOption>>;
 
 export const ComposerPendingApprovalActions = memo(function ComposerPendingApprovalActions({
-  presentation = "composer",
+  presentation,
   requestId,
   isResponding,
   canRespond,
   disabled = false,
-  options = DEFAULT_APPROVAL_OPTIONS,
+  options: providerOptions,
   shortcuts,
   onRespondToApproval,
 }: ComposerPendingApprovalActionsProps) {
@@ -58,7 +59,9 @@ export const ComposerPendingApprovalActions = memo(function ComposerPendingAppro
   const pressed = useApprovalDecision(requestId);
   const m = useMessages();
   // Provider options carry server-authored labels; only the built-in defaults are translated.
-  const optionLabel = (label: string) => (options === DEFAULT_APPROVAL_OPTIONS ? m(label) : label);
+  const options: ReadonlyArray<ProviderApprovalOption> =
+    providerOptions ??
+    DEFAULT_APPROVAL_OPTIONS.map((option) => ({ ...option, label: m(option.label) }));
   const primaryOptions = options.filter(
     (option) => option.decision === "decline" || option.decision === "accept",
   );
@@ -87,7 +90,7 @@ export const ComposerPendingApprovalActions = memo(function ComposerPendingAppro
         : {}),
       "aria-description": option.warning,
       // The visible key hint is decoration, so the button keeps its plain name.
-      ...(hint ? { "aria-label": optionLabel(option.label) } : {}),
+      ...(hint ? { "aria-label": option.label } : {}),
       onClick: () => {
         if (!disabled && !isResponding && canRespond) {
           void answerApproval(requestId, option.decision, onRespondToApproval);
@@ -97,12 +100,12 @@ export const ComposerPendingApprovalActions = memo(function ComposerPendingAppro
     const content = (
       <>
         {option.warning ? <TriangleAlertIcon className="size-3 shrink-0" /> : null}
-        <span className={presentation === "composer" ? "max-w-40 truncate" : "whitespace-normal"}>
+        <span>
           {pending
             ? option.decision === "accept"
-              ? gt("Approving…")
-              : gt("Declining…")
-            : optionLabel(option.label)}
+              ? gt`Approving…`
+              : gt`Declining…`
+            : option.label}
         </span>
         {hint ? (
           <Kbd aria-hidden data-approval-hint="">
@@ -115,7 +118,7 @@ export const ComposerPendingApprovalActions = memo(function ComposerPendingAppro
       <Button
         key={option.decision}
         {...buttonProps}
-        size={card ? "default" : presentation === "inline" ? "sm-multiline" : "xs"}
+        size={card ? "default" : "sm-multiline"}
         variant={option.decision === "accept" ? "default" : card ? "secondary" : "outline"}
       >
         {content}
@@ -133,20 +136,16 @@ export const ComposerPendingApprovalActions = memo(function ComposerPendingAppro
         <MenuTrigger
           disabled={disabled || isResponding || !canRespond}
           render={
-            presentation !== "composer" ? (
-              <Button
-                size={card ? "default" : "sm-multiline"}
-                variant="ghost-muted"
-                aria-label={gt("More approval options")}
-              />
+            card ? (
+              <Button size="default" variant="ghost-muted" aria-label={gt`More approval options`} />
             ) : (
-              <Button size="icon-xs" variant="outline" aria-label={gt("More approval options")} />
+              <Button size="icon-sm" variant="outline" aria-label={gt`More approval options`} />
             )
           }
         >
-          {presentation !== "composer" ? (
+          {card ? (
             <>
-              {gt("More", { $context: "button that opens more approval options" })}
+              {gt({ context: "button that opens more approval options" })`More`}
               <ChevronDownIcon aria-hidden className="size-3" />
             </>
           ) : (
@@ -166,9 +165,7 @@ export const ComposerPendingApprovalActions = memo(function ComposerPendingAppro
                 }}
               >
                 {option.warning ? <TriangleAlertIcon className="size-3 text-warning" /> : null}
-                <span className="min-w-0 whitespace-normal wrap-break-word">
-                  {optionLabel(option.label)}
-                </span>
+                <span className="min-w-0 whitespace-normal wrap-break-word">{option.label}</span>
               </MenuItem>
             );
             return option.warning ? (

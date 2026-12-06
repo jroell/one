@@ -3,16 +3,16 @@ import { msg } from "gt-react";
 
 /** Headings shared by the command palette and the keyboard shortcuts sheet, in display order. */
 export const COMMAND_SECTIONS = [
-  { id: "thread", title: msg("Thread", { $context: "command group heading" }) },
-  { id: "chat", title: msg("Chat", { $context: "command group heading" }) },
-  { id: "composer", title: msg("Composer", { $context: "command group heading" }) },
-  { id: "approval", title: msg("Approval", { $context: "command group heading" }) },
-  { id: "view", title: msg("View", { $context: "command group heading" }) },
-  { id: "git", title: msg("Git", { $context: "command group heading" }) },
-  { id: "project", title: msg("Project", { $context: "command group heading" }) },
-  { id: "navigate", title: msg("Navigate", { $context: "command group heading" }) },
-  { id: "appearance", title: msg("Appearance", { $context: "command group heading" }) },
-  { id: "help", title: msg("Help", { $context: "command group heading" }) },
+  { id: "thread", title: msg({ context: "command group heading" })`Thread` },
+  { id: "chat", title: msg({ context: "command group heading" })`Chat` },
+  { id: "composer", title: msg({ context: "command group heading" })`Composer` },
+  { id: "approval", title: msg({ context: "command group heading" })`Approval` },
+  { id: "view", title: msg({ context: "command group heading" })`View` },
+  { id: "git", title: msg({ context: "command group heading" })`Git` },
+  { id: "project", title: msg({ context: "command group heading" })`Project` },
+  { id: "navigate", title: msg({ context: "command group heading" })`Navigate` },
+  { id: "appearance", title: msg({ context: "command group heading" })`Appearance` },
+  { id: "help", title: msg({ context: "command group heading" })`Help` },
 ] as const;
 
 export type CommandSectionId = (typeof COMMAND_SECTIONS)[number]["id"];

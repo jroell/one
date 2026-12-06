@@ -18,7 +18,7 @@ function StageBody({ stage }: { readonly stage: ChatStage }) {
       <div className="one-chat-stage-live">
         <WorkingArc size={32} />
         <span className="one-chat-stage-caption">
-          {isPreparingWorktree ? gt("Getting ready") : gt("Thinking")}
+          {isPreparingWorktree ? gt`Getting ready` : gt`Thinking`}
           {stage.since ? (
             <>
               <span aria-hidden="true"> · </span>
@@ -70,7 +70,7 @@ export function ChatStageBlock({ stage }: { readonly stage: ChatStage }) {
       data-leaving={leaving ? "" : undefined}
       data-shown={shown ? "" : undefined}
       role={leaving ? undefined : "status"}
-      aria-label={leaving ? undefined : gt("Working on an answer")}
+      aria-label={leaving ? undefined : gt`Working on an answer`}
       onAnimationStart={(event) => {
         if (event.target === event.currentTarget) setShown(true);
       }}

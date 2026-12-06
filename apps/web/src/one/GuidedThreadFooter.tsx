@@ -35,20 +35,16 @@ export function GuidedThreadFooter({
   const time =
     skipped?.resetsAt != null ? formatUpcomingTimestamp(skipped.resetsAt, timestampFormat) : "";
   const line = inSheet
-    ? gt("Answered by One")
+    ? gt`Answered by One`
     : skipped === undefined
-      ? gt("Asked {asked}.", { asked })
+      ? gt`Asked ${{ asked }}.`
       : time !== ""
-        ? gt("Asked {asked}: {skipped} is out until {time}.", {
-            asked,
-            skipped: skipped.name,
-            time,
-          })
-        : gt("Asked {asked}: {skipped} is out of usage.", { asked, skipped: skipped.name });
+        ? gt`Asked ${{ asked }}: ${{ skipped: skipped.name }} is out until ${{ time }}.`
+        : gt`Asked ${{ asked }}: ${{ skipped: skipped.name }} is out of usage.`;
   return (
     <div data-guided-footer="">
       {answered && actions.length > 0 ? (
-        <nav className="one-guided-links" aria-label={gt("Open what this names")}>
+        <nav className="one-guided-links" aria-label={gt`Open what this names`}>
           {actions.map((action) => (
             <button
               key={action.href}

@@ -71,7 +71,7 @@ function PendingQuestion({
       </div>
       <div className="one-chat-stage-live" role={done ? undefined : "status"}>
         <WorkingArc size={32} />
-        <span className="one-chat-stage-caption">{gt("Thinking")}</span>
+        <span className="one-chat-stage-caption">{gt`Thinking`}</span>
       </div>
     </div>
   );
@@ -193,7 +193,7 @@ export function AskOneSheetHost() {
                 className="mx-4 mt-auto mb-4 rounded-3xl border bg-background/60 px-4 py-3 text-muted-foreground"
                 style={{ minHeight: "5.5rem" }}
               >
-                {gt("Ask anything, or talk it through")}
+                {gt`Ask anything, or talk it through`}
               </div>
             )}
             {question !== null ? (

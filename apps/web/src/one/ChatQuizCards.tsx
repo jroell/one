@@ -45,7 +45,7 @@ function ChatQuizPending() {
   return (
     <div className="one-chat-quiz-pending" role="status">
       <WorkingArc size={20} />
-      <span>{gt("Writing your questions")}</span>
+      <span>{gt`Writing your questions`}</span>
     </div>
   );
 }
@@ -55,8 +55,8 @@ function ChatQuizUnreadable() {
   const ask = useAskForQuiz("round");
   return (
     <p className="one-chat-quiz-note" role="status">
-      {gt("The quiz did not come out right.")}{" "}
-      <InlineButton onClick={ask}>{gt("Ask again")}</InlineButton>
+      {gt`The quiz did not come out right.`}{" "}
+      <InlineButton onClick={ask}>{gt`Ask again`}</InlineButton>
     </p>
   );
 }
@@ -115,7 +115,7 @@ function ChatQuiz({ quiz, quizId }: { readonly quiz: Quiz; readonly quizId: stri
     const circumference = 2 * Math.PI * radius;
     const arc = (circumference * score) / total;
     return (
-      <section className="one-chat-quiz" data-chat-quiz="" data-finished="" aria-label={gt("Quiz")}>
+      <section className="one-chat-quiz" data-chat-quiz="" data-finished="" aria-label={gt`Quiz`}>
         <div className="one-chat-quiz-done">
           <div className="one-chat-quiz-ring-wrap" aria-hidden="true">
             <svg viewBox="0 0 104 104" width="104" height="104">
@@ -138,7 +138,7 @@ function ChatQuiz({ quiz, quizId }: { readonly quiz: Quiz; readonly quizId: stri
             <span className="one-chat-quiz-ring-number">{score}</span>
           </div>
           <p className="one-chat-quiz-score" role="status">
-            {gt("You got {score} of {total}.", { score: String(score), total: String(total) })}
+            {gt`You got ${{ score: String(score) }} of ${{ total: String(total) }}.`}
           </p>
         </div>
         <div className="one-chat-quiz-actions">
@@ -152,11 +152,11 @@ function ChatQuiz({ quiz, quizId }: { readonly quiz: Quiz; readonly quizId: stri
                 setIndex(missed[0]!);
               }}
             >
-              {gt("Go over the one you missed")}
+              {gt`Go over the one you missed`}
             </Button>
           ) : null}
           <Button size="lg" onClick={ask}>
-            {gt("Another round")}
+            {gt`Another round`}
           </Button>
         </div>
       </section>
@@ -166,14 +166,14 @@ function ChatQuiz({ quiz, quizId }: { readonly quiz: Quiz; readonly quizId: stri
   const q = question!;
   const verdict = revealed
     ? picked === q.correct
-      ? gt("Correct.")
-      : gt("Not quite. The answer is {answer}.", { answer: q.options[q.correct]! })
+      ? gt`Correct.`
+      : gt`Not quite. The answer is ${{ answer: q.options[q.correct]! }}.`
     : "";
   return (
     <section
       className="one-chat-quiz"
       data-chat-quiz=""
-      aria-label={gt("Quiz")}
+      aria-label={gt`Quiz`}
       onKeyDown={onKeyDown}
     >
       <div
@@ -187,7 +187,7 @@ function ChatQuiz({ quiz, quizId }: { readonly quiz: Quiz; readonly quizId: stri
         className="one-chat-quiz-card"
       >
         <p className="one-chat-quiz-progress">
-          {gt("Question {number} of {total}", { number: String(index + 1), total: String(total) })}
+          {gt`Question ${{ number: String(index + 1) }} of ${{ total: String(total) }}`}
         </p>
         <h3 className="one-chat-quiz-question" id={`quiz-q-${quizId ?? "x"}-${index}`}>
           {q.question}
@@ -223,12 +223,12 @@ function ChatQuiz({ quiz, quizId }: { readonly quiz: Quiz; readonly quizId: stri
                 {state === "correct" ? (
                   <>
                     <CheckIcon aria-hidden className="one-chat-quiz-tick" />
-                    <span className="sr-only">{gt("Correct answer")}</span>
+                    <span className="sr-only">{gt`Correct answer`}</span>
                   </>
                 ) : state === "wrong" ? (
                   <>
                     <XIcon aria-hidden className="one-chat-quiz-cross" />
-                    <span className="sr-only">{gt("Your answer, not correct")}</span>
+                    <span className="sr-only">{gt`Your answer, not correct`}</span>
                   </>
                 ) : null}
               </button>
@@ -248,8 +248,8 @@ function ChatQuiz({ quiz, quizId }: { readonly quiz: Quiz; readonly quizId: stri
               }}
             >
               {index + 1 >= total || firstOpen(picks, index + 1) >= total
-                ? gt("See how you did")
-                : gt("Next")}
+                ? gt`See how you did`
+                : gt`Next`}
             </Button>
           </div>
         ) : null}

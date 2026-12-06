@@ -29,7 +29,7 @@ function Spinner({
   const gt = useGT();
   return (
     <svg
-      aria-label={gt("Loading")}
+      aria-label={gt`Loading`}
       ref={observeVisibleAnimation}
       className={cn(spinnerVariants({ size, tone }), className)}
       fill="none"

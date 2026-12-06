@@ -36,6 +36,7 @@ import { copyThreadReference } from "../lib/copyThreadReference";
 import { m, type MessageResolver } from "../i18n/messages";
 import { threadChipCopyTarget } from "@t3tools/client-runtime/thread-reference";
 import { threadCanStartHandoff } from "@t3tools/client-runtime/state/peerLinks";
+import { openThreadWorkspaceDialog, readCanMoveThreadWorkspace } from "../state/threadWorkspace";
 import { openThreadHandoffDialog, readCanMoveThreads } from "../state/threadHandoff";
 import { threadEnvironment } from "../state/threads";
 import { threadTriagePermitted, useOrchestrationCommand } from "../state/use-orchestration-command";
@@ -162,6 +163,10 @@ export function useThreadActionRunner(input: ThreadActionInput) {
         supports,
         snoozePresets,
         canShareWithGuest,
+        canMoveWorkspace:
+          thread.lineage.relationshipToParent !== "subagent" &&
+          threadCanStartHandoff(thread.handoff) &&
+          readCanMoveThreadWorkspace(environmentId),
         canContinueElsewhere:
           threadCanStartHandoff(thread.handoff) && readCanMoveThreads(environmentId),
         canTurnIntoProject: canTurnThreadIntoProject({ environmentId, threadId: thread.id }),
@@ -303,6 +308,9 @@ export function useThreadActionRunner(input: ThreadActionInput) {
       case "mark-unread":
         markThreadUnread(threadRef);
         return;
+      case "move-workspace":
+        openThreadWorkspaceDialog(threadRef, "project");
+        return;
       case "continue-elsewhere":
         openThreadHandoffDialog(threadRef);
         return;
@@ -356,7 +364,7 @@ export function useThreadActionRunner(input: ThreadActionInput) {
       case "archive": {
         if (confirmThreadArchive) {
           const confirmed = await settlePromise(() =>
-            api.dialogs.confirm(m(msg('Archive thread "{title}"?', { title: thread.title }))),
+            api.dialogs.confirm(m(msg`Archive thread "${{ title: thread.title }}"?`)),
           );
           if (confirmed._tag === "Failure" || !confirmed.value) return;
         }
@@ -381,7 +389,7 @@ export function useThreadActionRunner(input: ThreadActionInput) {
           const confirmed = await settlePromise(() =>
             api.dialogs.confirm(
               [
-                m(msg('Delete thread "{title}"?', { title: thread.title })),
+                m(msg`Delete thread "${{ title: thread.title }}"?`),
                 m(msg("This permanently clears conversation history for this thread.")),
               ].join("\n"),
               destructiveConfirm(m(msg("Delete thread"))),

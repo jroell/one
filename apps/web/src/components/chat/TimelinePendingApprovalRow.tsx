@@ -5,7 +5,7 @@ import {
   PUSH_HOOKS_APPROVAL_QUESTION,
 } from "@t3tools/client-runtime/state/thread-requests";
 import { chordApprovalRequestId } from "./approvalChord";
-import { msg, T, useGT, useMessages } from "gt-react";
+import { msg, part, plural, T, useGT, useMessages, type Msg } from "gt-react";
 import { CheckIcon, ShieldIcon, XIcon } from "lucide-react";
 import { shortcutLabelForCommand } from "../../keybindings";
 import { useTurnItemDetail } from "../../state/queries";
@@ -39,7 +39,7 @@ const APPROVAL_PRESENTATION = {
     icon: "terminal",
     label: msg("Command approval"),
     title: msg("Run command"),
-    detailLabel: msg("Command", { $context: "noun, shell command awaiting approval" }),
+    detailLabel: msg({ context: "noun, shell command awaiting approval" })`Command`,
   },
   "file-change": {
     icon: "square-pen",
@@ -67,7 +67,7 @@ const APPROVAL_PRESENTATION = {
   },
 } satisfies Record<
   PendingApproval["requestKind"],
-  { icon: WorkEntryIconName; label: string; title: string; detailLabel: string }
+  { icon: WorkEntryIconName; label: string; title: string; detailLabel: string | Msg }
 >;
 
 function PathLabel({ path, workspaceRoot }: { path: string; workspaceRoot: string | undefined }) {
@@ -95,22 +95,19 @@ function ApprovalSubjectTitle({
   const verb = approvalHeaderVerb(subject.changes);
   const counts =
     subject.additions !== null && subject.deletions !== null
-      ? gt("+{additions} −{deletions}", {
-          additions: subject.additions,
-          deletions: subject.deletions,
-        })
+      ? gt`+${{ additions: subject.additions }} −${{ deletions: subject.deletions }}`
       : null;
   if (files > 1) {
     const text =
       verb === "add"
-        ? gt("Add {count} files", { count: files })
+        ? gt`Add ${{ count: files }} files`
         : verb === "delete"
-          ? gt("Delete {count} files", { count: files })
+          ? gt`Delete ${{ count: files }} files`
           : verb === "rename"
-            ? gt("Rename {count} files", { count: files })
+            ? gt`Rename ${{ count: files }} files`
             : verb === "edit"
-              ? gt("Edit {count} files", { count: files })
-              : gt("Change {count} files", { count: files });
+              ? gt`Edit ${{ count: files }} files`
+              : gt`Change ${{ count: files }} files`;
     return (
       <>
         <span data-approval-verb="">{text}</span>
@@ -125,12 +122,12 @@ function ApprovalSubjectTitle({
     <>
       <span data-approval-verb="">
         {singleVerb === "add"
-          ? gt("Add")
+          ? gt`Add`
           : singleVerb === "delete"
-            ? gt("Delete")
+            ? gt`Delete`
             : singleVerb === "rename"
-              ? gt("Rename")
-              : gt("Edit")}
+              ? gt`Rename`
+              : gt`Edit`}
       </span>
       <Tooltip>
         <TooltipTrigger
@@ -176,18 +173,18 @@ function ApprovalFileList({
   const verbLabel = (change: ApprovalSubjectChange) => {
     switch (approvalVerb(change)) {
       case "add":
-        return gt("Add");
+        return gt`Add`;
       case "delete":
-        return gt("Delete");
+        return gt`Delete`;
       case "rename":
-        return gt("Rename");
+        return gt`Rename`;
       case "edit":
-        return gt("Edit");
+        return gt`Edit`;
     }
   };
   return (
     <div data-approval-files="">
-      <ul aria-label={gt("Files in this change")}>
+      <ul aria-label={gt`Files in this change`}>
         {visible.map((change) => (
           <li key={JSON.stringify([change.operation, change.oldPath, change.path])}>
             <span data-approval-file-verb="">{verbLabel(change)}</span>
@@ -211,10 +208,8 @@ function ApprovalFileList({
       {changes.length > APPROVAL_FILES_SHOWN ? (
         <InlineButton tone="muted" onClick={() => setExpanded((open) => !open)}>
           {expanded
-            ? gt("Show fewer files")
-            : gt("{count, plural, one {{count} more file} other {{count} more files}}", {
-                count: folded,
-              })}
+            ? gt`Show fewer files`
+            : gt`${plural({ count: folded }, { one: part`${{ count: folded }} more file`, other: part`${{ count: folded }} more files` })}`}
         </InlineButton>
       ) : null}
     </div>
@@ -245,13 +240,13 @@ function useRowLabel() {
     const number = line.number;
     switch (line.kind) {
       case "add":
-        return number === null ? gt("Added line") : gt("Added line {number}", { number });
+        return number === null ? gt`Added line` : gt`Added line ${{ number }}`;
       case "delete":
-        return number === null ? gt("Removed line") : gt("Removed line {number}", { number });
+        return number === null ? gt`Removed line` : gt`Removed line ${{ number }}`;
       case "context":
-        return number === null ? gt("Unchanged line") : gt("Unchanged line {number}", { number });
+        return number === null ? gt`Unchanged line` : gt`Unchanged line ${{ number }}`;
       case "plain":
-        return gt("Recorded line");
+        return gt`Recorded line`;
       case "label":
         return "";
     }
@@ -273,7 +268,7 @@ function ApprovalHunk({
   const gt = useGT();
   const rowLabel = useRowLabel();
   const excerptLabel = (key: string) =>
-    key === "before" ? gt("Before") : key === "after" ? gt("After") : gt("Recorded content");
+    key === "before" ? gt`Before` : key === "after" ? gt`After` : gt`Recorded content`;
   const { activeThreadEnvironmentId, turnItemSource } = use(TimelineRowCtx);
   // The wire item keeps no patch to stay small, so the exact matched item is fetched, as the
   // diff panel does for "Show full diff".
@@ -305,14 +300,12 @@ function ApprovalHunk({
   if (preview === null && !loading && !failed && onShowFullDiff === null) return null;
   const remaining =
     preview !== null && preview.hidden !== null && preview.hidden > 0
-      ? gt("{count, plural, one {{count} more line} other {{count} more lines}}", {
-          count: preview.hidden,
-        })
+      ? gt`${plural({ count: preview.hidden }, { one: part`${{ count: preview.hidden }} more line`, other: part`${{ count: preview.hidden }} more lines` })}`
       : null;
   return (
     <div data-approval-content="hunk" data-approval-hunk="">
       {preview !== null ? (
-        <div role="group" aria-label={gt("Change preview")} data-approval-hunk-lines="">
+        <div role="group" aria-label={gt`Change preview`} data-approval-hunk-lines="">
           {preview.lines.map((line, index) =>
             line.kind === "label" ? (
               // A preview is a fixed, short list that never reorders.
@@ -513,12 +506,12 @@ export const TimelinePendingApprovalRow = memo(function TimelinePendingApprovalR
                 {outcome === "approved" ? <CheckIcon aria-hidden /> : null}
                 {outcome === "declined" || outcome === "cancelled" ? <XIcon aria-hidden /> : null}
                 {outcome === "approved"
-                  ? gt("Approved")
+                  ? gt`Approved`
                   : outcome === "declined"
-                    ? gt("Declined")
+                    ? gt`Declined`
                     : outcome === "cancelled"
-                      ? gt("Cancelled")
-                      : gt("Answered")}
+                      ? gt`Cancelled`
+                      : gt`Answered`}
               </span>
             ) : canRespond ? (
               <Badge variant="warning">

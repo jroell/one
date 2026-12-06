@@ -19,7 +19,7 @@ export function CopyCommandButton({ command }: { readonly command: string }) {
   return (
     <Button variant="outline" size="sm" onClick={() => copyToClipboard(command)}>
       {isCopied ? <CheckIcon aria-hidden /> : <CopyIcon aria-hidden />}
-      <span aria-live="polite">{isCopied ? gt("Copied") : gt("Copy command")}</span>
+      <span aria-live="polite">{isCopied ? gt`Copied` : gt`Copy command`}</span>
     </Button>
   );
 }

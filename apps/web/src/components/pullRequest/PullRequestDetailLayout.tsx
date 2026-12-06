@@ -11,7 +11,7 @@ import { PullRequestMetaLine } from "./pullRequestPresentation";
 
 export function PullRequestPrivateMark({ className }: { className?: string }) {
   const gt = useGT();
-  const label = gt("Private");
+  const label = gt`Private`;
   return (
     <SharedTooltipTrigger
       render={<LockIcon role="img" aria-label={label} className={cn("shrink-0", className)} />}
@@ -26,7 +26,7 @@ export function PullRequestPrivateBadge() {
     <Badge size="control" variant="outline">
       <span className="flex items-center gap-1 text-muted-foreground">
         <LockIcon className="size-3.5" />
-        {gt("Private")}
+        {gt`Private`}
       </span>
     </Badge>
   );
@@ -69,10 +69,10 @@ export function PullRequestDetailHeaderBody({
         >
           {base}
           <ArrowLeftIcon
-            aria-label={gt("receives changes from", {
-              $context:
+            aria-label={gt({
+              context:
                 "screen reader label for an arrow between the base branch, read before it, and the head branch, read after it",
-            })}
+            })`receives changes from`}
             className="size-3.5 shrink-0 opacity-60"
           />
           {head}
@@ -119,7 +119,7 @@ export function PullRequestDetailTabBar<Tab extends string>({
     <nav
       data-one-detail-tabs=""
       className="col-span-2 flex min-w-0 flex-wrap items-center gap-2 border-t border-border/60 px-4 py-2"
-      aria-label={gt("Pull request tabs")}
+      aria-label={gt`Pull request tabs`}
       inert={inert}
     >
       <ToggleGroup

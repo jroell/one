@@ -528,7 +528,6 @@ function armAgentAwarenessLiveActivityForLocalWorkNow(input: {
     const activity = startAgentLiveActivity(
       {
         text: agentActivityText(1, m),
-        // oxlint-disable-next-line t3code/no-untranslated-copy -- product name
         title: "One",
         subtitle: m(msg("Agent work in progress")),
         activeCount: 1,
@@ -541,7 +540,7 @@ function armAgentAwarenessLiveActivityForLocalWorkNow(input: {
             threadTitle: input.threadTitle,
             modelTitle: "",
             phase: "starting",
-            status: m(msg("Connecting", { $context: "agent status" })),
+            status: m(msg({ context: "agent status" })`Connecting`),
             updatedAt: nowIso,
             deepLink: "/",
           },

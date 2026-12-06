@@ -4,12 +4,7 @@ import { usePrimaryEnvironmentId, usePrimaryEnvironment } from "../../state/envi
 import { useEnvironmentScope, useEnvironmentsWithScope } from "../../state/session";
 import { useServerConfigs } from "../../state/entities";
 import { InfoIcon, Undo2Icon } from "lucide-react";
-import {
-  DEFAULT_SERVER_SETTINGS,
-  isManagedSettingPath,
-  type ServerSettings,
-} from "@t3tools/contracts";
-import * as Equal from "effect/Equal";
+import { isManagedSettingPath, type ServerSettings } from "@t3tools/contracts";
 import { useGT } from "gt-react";
 import { useLocation, useNavigate, useRouterState } from "@tanstack/react-router";
 import {
@@ -44,6 +39,7 @@ import { releaseOutgoingSettingsPage } from "./settingsPageCrossfade";
 import { ExplainControl } from "./explain/ExplainControl";
 import type { ExplainTopicId } from "./explain/explainTypes";
 import {
+  isEnvironmentSettingCustomized,
   SettingInheritance,
   type SettingInheritanceState,
   type SettingOverridingProject,
@@ -232,7 +228,7 @@ export function PolicyTooltip({ children }: { readonly children: string }) {
           <Button
             size="icon-micro"
             variant="ghost-muted"
-            aria-label={gt("Background policy details")}
+            aria-label={gt`Background policy details`}
           >
             <InfoIcon className="size-3.5" />
           </Button>
@@ -249,6 +245,7 @@ export function SettingsSection({
   icon,
   titleAction,
   headerAction,
+  description,
   variant = "grouped",
   children,
   className,
@@ -259,6 +256,8 @@ export function SettingsSection({
   icon?: ReactNode;
   titleAction?: ReactNode;
   headerAction?: ReactNode;
+  /** A line under the title on what the section is for, when its rows don't say. */
+  description?: ReactNode;
   variant?: "grouped" | "plain";
   children: ReactNode;
 }) {
@@ -300,6 +299,9 @@ export function SettingsSection({
           </div>
           {headerAction ? (
             <div className="flex min-h-7 min-w-7 items-center justify-end">{headerAction}</div>
+          ) : null}
+          {description ? (
+            <p className="w-full text-xs text-muted-foreground">{description}</p>
           ) : null}
         </div>
       )}
@@ -471,10 +473,10 @@ export function SettingsRow({
         <SettingResetButton
           ariaLabel={
             typeof title === "string"
-              ? gt("Reset {title} to default", { title })
-              : gt("Reset override to default")
+              ? gt`Reset ${{ title }} to default`
+              : gt`Reset override to default`
           }
-          tooltip={gt("Reset to inherited value")}
+          tooltip={gt`Reset to inherited value`}
           onClick={() => (onResetOverride ? onResetOverride() : clearOverrides(scopedKeys))}
         />
       ) : null
@@ -507,30 +509,28 @@ export function SettingsRow({
           .join(", ")
       : primaryEnvironment?.label;
     return environments
-      ? gt("This connection lacks permission to change settings on {environments}.", {
-          environments,
-        })
+      ? gt`This connection lacks permission to change settings on ${{ environments }}.`
       : context
-        ? gt("This connection lacks permission to change settings on the selected environment.")
-        : gt("This connection lacks permission to change settings on the primary environment.");
+        ? gt`This connection lacks permission to change settings on the selected environment.`
+        : gt`This connection lacks permission to change settings on the primary environment.`;
   };
   const renderedControl =
     managed !== undefined && control
       ? inertControl(managed)
       : managedBy !== undefined && control
-        ? inertControl(gt("Managed by {organization}.", { organization: managedBy }))
+        ? inertControl(gt`Managed by ${{ organization: managedBy }}.`)
         : unavailable && control
           ? inertControl(
               !canWriteSettings
                 ? lackingPermissionMessage()
                 : context
-                  ? gt("Reconnect the selected environment to change this setting.")
+                  ? gt`Reconnect the selected environment to change this setting.`
                   : PRIMARY_SETTINGS_UNAVAILABLE_MESSAGE,
             )
           : environmentWide && control
-            ? inertControl(gt("Environment-wide setting. Select an environment to change it."))
+            ? inertControl(gt`Environment-wide setting. Select an environment to change it.`)
             : deviceReadOnly && control
-              ? inertControl(gt("Saved on this device. Select All projects to change it."))
+              ? inertControl(gt`Saved on this device. Select All projects to change it.`)
               : control;
   const customized =
     context !== null &&
@@ -539,27 +539,27 @@ export function SettingsRow({
         const environmentSettings = environmentSettingsById.get(candidate.environmentId);
         return (
           environmentSettings !== undefined &&
-          !Equal.equals(environmentSettings[key], DEFAULT_SERVER_SETTINGS[key])
+          isEnvironmentSettingCustomized(environmentSettings, key)
         );
       }),
     );
   const inheritance: { state: SettingInheritanceState; summary: string } = mixed
-    ? { state: "mixed", summary: gt("Mixed across selected environments") }
+    ? { state: "mixed", summary: gt`Mixed across selected environments` }
     : source === "project"
-      ? { state: "overridden", summary: gt("Overridden for this project") }
+      ? { state: "overridden", summary: gt`Overridden for this project` }
       : source === "t3.json"
-        ? { state: "inherited", summary: gt("Inherited from the repository's t3.json") }
+        ? { state: "inherited", summary: gt`Inherited from the repository's t3.json` }
         : source === "environment" && scopedKeys.length > 0
           ? {
               state: "inherited",
               summary:
                 inheritedFrom === null
-                  ? gt("Inherited from environment")
-                  : gt("Inherited from {environment}", { environment: inheritedFrom }),
+                  ? gt`Inherited from environment`
+                  : gt`Inherited from ${{ environment: inheritedFrom }}`,
             }
           : customized
-            ? { state: "environment", summary: gt("Set on the environment") }
-            : { state: "default", summary: gt("Built-in default") };
+            ? { state: "environment", summary: gt`Set on the environment` }
+            : { state: "default", summary: gt`Built-in default` };
   const renderedInheritance =
     context && serverScoped && settingKeys.length > 0 ? (
       <SettingInheritance
@@ -599,6 +599,11 @@ export function SettingsRow({
               {title}
             </h3>
             {explain === undefined ? null : <ExplainControl topic={explain} variant="icon" />}
+            {renderedReset ? (
+              <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center">
+                {renderedReset}
+              </span>
+            ) : null}
             {renderedInheritance ? (
               <span
                 className={cn(
@@ -612,9 +617,6 @@ export function SettingsRow({
                 {renderedInheritance}
               </span>
             ) : null}
-            <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center">
-              {renderedReset}
-            </span>
           </div>
           {description ? (
             <p
@@ -684,7 +686,7 @@ export function SettingResetButton({
           </Button>
         }
       />
-      <TooltipPopup side="top">{tooltip ?? gt("Reset to default")}</TooltipPopup>
+      <TooltipPopup side="top">{tooltip ?? gt`Reset to default`}</TooltipPopup>
     </Tooltip>
   );
 }

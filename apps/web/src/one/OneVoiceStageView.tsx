@@ -278,23 +278,23 @@ export function VoiceStageView({
   const eyebrow = !hasCaption
     ? null
     : captionKind === "heard"
-      ? gt("You said")
+      ? gt`You said`
       : look === "notice"
-        ? gt("Connection")
-        : gt("Reply");
+        ? gt`Connection`
+        : gt`Reply`;
   const orbHint =
     orbAction === "send"
-      ? gt("Send")
+      ? gt`Send`
       : orbAction === "interrupt"
-        ? gt("Interrupt")
+        ? gt`Interrupt`
         : orbAction === "unmute"
-          ? gt("Unmute")
+          ? gt`Unmute`
           : null;
   return (
     <div
       ref={stageRef}
       role="dialog"
-      aria-label={gt("Voice chat")}
+      aria-label={gt`Voice chat`}
       data-one-voice-stage={stage}
       data-look={look}
       data-hints="on"
@@ -350,7 +350,7 @@ export function VoiceStageView({
             className="one-voice-caption"
             data-kind={captionKind}
             role="region"
-            aria-label={gt("Voice chat transcript")}
+            aria-label={gt`Voice chat transcript`}
             tabIndex={hasCaption ? 0 : undefined}
           >
             <CaptionText text={caption} words={wordsEnabled} />
@@ -360,16 +360,16 @@ export function VoiceStageView({
       <div className="one-voice-stage-actions">
         {showRetry ? (
           <Control
-            name={gt("Try the microphone again")}
-            label={gt("Try the microphone again")}
+            name={gt`Try the microphone again`}
+            label={gt`Try the microphone again`}
             onClick={onRetry}
           >
             <RotateCcwIcon aria-hidden="true" />
           </Control>
         ) : null}
         <Control
-          name={gt("Mute microphone")}
-          label={muted ? gt("Unmute microphone") : gt("Mute microphone")}
+          name={gt`Mute microphone`}
+          label={muted ? gt`Unmute microphone` : gt`Mute microphone`}
           shortcut="M"
           pressed={muted}
           onClick={onToggleMute}
@@ -377,28 +377,28 @@ export function VoiceStageView({
           {muted ? <MicOffIcon aria-hidden="true" /> : <MicIcon aria-hidden="true" />}
         </Control>
         <Control
-          name={gt("End voice chat")}
-          label={gt("End voice chat")}
+          name={gt`End voice chat`}
+          label={gt`End voice chat`}
           shortcut="Escape"
           onClick={onEnd}
         >
           <XIcon aria-hidden="true" />
         </Control>
       </div>
-      <ul className="one-voice-hints" aria-label={gt("Keyboard shortcuts")}>
+      <ul className="one-voice-hints" aria-label={gt`Keyboard shortcuts`}>
         {orbHint === null ? null : (
           <li>
-            <kbd>{gt("Space")}</kbd>
+            <kbd>{gt`Space`}</kbd>
             {orbHint}
           </li>
         )}
         <li>
           <kbd>M</kbd>
-          {muted ? gt("Unmute") : gt("Mute")}
+          {muted ? gt`Unmute` : gt`Mute`}
         </li>
         <li>
           <kbd>Esc</kbd>
-          {gt("End")}
+          {gt`End`}
         </li>
       </ul>
     </div>

@@ -126,19 +126,13 @@ export function VoiceStudioSheet({
             </Text>
             <Text style={styles.headerSubtitle}>
               {sessionActive
-                ? gt("{shown} of {total} voices · Switches live mid-call", {
-                    shown: filteredVoices.length,
-                    total: voices.length,
-                  })
-                : gt("{shown} of {total} voices · Star voices to pin on CarPlay", {
-                    shown: filteredVoices.length,
-                    total: voices.length,
-                  })}
+                ? gt`${{ shown: filteredVoices.length }} of ${{ total: voices.length }} voices · Switches live mid-call`
+                : gt`${{ shown: filteredVoices.length }} of ${{ total: voices.length }} voices · Star voices to pin on CarPlay`}
             </Text>
           </View>
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel={gt("Close Voice studio")}
+            accessibilityLabel={gt`Close Voice studio`}
             onPress={handleClose}
             style={({ pressed }) => [styles.closeButton, pressed && styles.buttonPressed]}
           >
@@ -160,7 +154,7 @@ export function VoiceStudioSheet({
                 <Pressable
                   key={option.id}
                   accessibilityRole="button"
-                  accessibilityLabel={gt("Filter provider {label}", { label: optionLabel })}
+                  accessibilityLabel={gt`Filter provider ${{ label: optionLabel }}`}
                   accessibilityState={{ selected }}
                   onPress={() => {
                     triggerSelectionHaptic();
@@ -182,7 +176,7 @@ export function VoiceStudioSheet({
             })}
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel={gt("Filter pinned favorites")}
+              accessibilityLabel={gt`Filter pinned favorites`}
               accessibilityState={{ selected: favoritesOnly }}
               onPress={() => {
                 triggerSelectionHaptic();
@@ -202,7 +196,7 @@ export function VoiceStudioSheet({
               <Text
                 style={[styles.filterPillLabel, favoritesOnly && styles.filterPillLabelSelected]}
               >
-                {gt("Pinned ({count})", { count: favoriteVoiceIds.length })}
+                {gt`Pinned (${{ count: favoriteVoiceIds.length }})`}
               </Text>
             </Pressable>
           </ScrollView>
@@ -220,7 +214,7 @@ export function VoiceStudioSheet({
                 <Pressable
                   key={option.id}
                   accessibilityRole="button"
-                  accessibilityLabel={gt("Filter vibe {label}", { label: optionLabel })}
+                  accessibilityLabel={gt`Filter vibe ${{ label: optionLabel }}`}
                   accessibilityState={{ selected }}
                   onPress={() => {
                     triggerSelectionHaptic();
@@ -253,13 +247,11 @@ export function VoiceStudioSheet({
                 <T>No voices match these filters</T>
               </Text>
               <Text style={styles.emptyDetail}>
-                {gt("Try switching provider or vibe filters to browse all {total} voices.", {
-                  total: voices.length,
-                })}
+                {gt`Try switching provider or vibe filters to browse all ${{ total: voices.length }} voices.`}
               </Text>
               <Pressable
                 accessibilityRole="button"
-                accessibilityLabel={gt("Reset voice filters")}
+                accessibilityLabel={gt`Reset voice filters`}
                 onPress={resetFilters}
                 style={({ pressed }) => [styles.resetButton, pressed && styles.buttonPressed]}
               >
@@ -317,9 +309,7 @@ export function VoiceStudioSheet({
                           {!keyReady ? (
                             <Pressable
                               accessibilityRole="button"
-                              accessibilityLabel={gt("Add API key for {provider}", {
-                                provider: providerLabel,
-                              })}
+                              accessibilityLabel={gt`Add API key for ${{ provider: providerLabel }}`}
                               onPress={onOpenSetup}
                               style={styles.keyNeededBadge}
                             >
@@ -336,8 +326,8 @@ export function VoiceStudioSheet({
                       accessibilityRole="button"
                       accessibilityLabel={
                         isFavorite
-                          ? gt("Unpin {name} from CarPlay favorites", { name: voice.displayName })
-                          : gt("Pin {name} to CarPlay favorites", { name: voice.displayName })
+                          ? gt`Unpin ${{ name: voice.displayName }} from CarPlay favorites`
+                          : gt`Pin ${{ name: voice.displayName }} to CarPlay favorites`
                       }
                       accessibilityState={{ selected: isFavorite }}
                       onPress={() => {
@@ -369,8 +359,8 @@ export function VoiceStudioSheet({
                       accessibilityRole="button"
                       accessibilityLabel={
                         isPreviewing
-                          ? gt("Stop sample for {name}", { name: voice.displayName })
-                          : gt("Play sample for {name}", { name: voice.displayName })
+                          ? gt`Stop sample for ${{ name: voice.displayName }}`
+                          : gt`Play sample for ${{ name: voice.displayName }}`
                       }
                       accessibilityState={{ busy: isPreviewing }}
                       onPress={() => {
@@ -400,7 +390,7 @@ export function VoiceStudioSheet({
                           isPreviewing && styles.sampleButtonLabelPlaying,
                         ]}
                       >
-                        {isPreviewing ? gt("Stop sample") : gt("Play sample")}
+                        {isPreviewing ? gt`Stop sample` : gt`Play sample`}
                       </Text>
                     </Pressable>
 
@@ -408,8 +398,8 @@ export function VoiceStudioSheet({
                       accessibilityRole="button"
                       accessibilityLabel={
                         isActive
-                          ? gt("{name} selected", { name: voice.displayName })
-                          : gt("Use {name}", { name: voice.displayName })
+                          ? gt`${{ name: voice.displayName }} selected`
+                          : gt`Use ${{ name: voice.displayName }}`
                       }
                       accessibilityState={{ selected: isActive }}
                       onPress={() => {
@@ -432,7 +422,7 @@ export function VoiceStudioSheet({
                       <Text
                         style={[styles.useVoiceLabel, isActive && styles.useVoiceLabelSelected]}
                       >
-                        {isActive ? gt("Selected") : gt("Use voice")}
+                        {isActive ? gt`Selected` : gt`Use voice`}
                       </Text>
                     </Pressable>
                   </View>

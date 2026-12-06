@@ -1,4 +1,4 @@
-import { useGT } from "gt-react";
+import { part, plural, useGT } from "gt-react";
 import { use } from "react";
 
 import { Button } from "~/components/ui/button";
@@ -25,10 +25,8 @@ export function ChatStatusDot() {
               size="icon-sm-pill"
               aria-label={
                 working
-                  ? gt("Getting ready. Show status.")
-                  : gt("{count, plural, one {# note} other {# notes}}. Show status.", {
-                      count: items.length,
-                    })
+                  ? gt`Getting ready. Show status.`
+                  : gt`${plural({ count: items.length }, { one: part`${{ count: items.length }} note`, other: part`${{ count: items.length }} notes` })}. Show status.`
               }
             />
           }

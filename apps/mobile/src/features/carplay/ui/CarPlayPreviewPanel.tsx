@@ -200,13 +200,13 @@ export function CarPlayPreviewPanel({
             </Text>
             <Text style={styles.headerSubtitle}>
               {snapshot.carPlayConnected
-                ? gt("Apple CarPlay connected")
-                : gt("Interactive CarPlay preview and voice keys")}
+                ? gt`Apple CarPlay connected`
+                : gt`Interactive CarPlay preview and voice keys`}
             </Text>
           </View>
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel={gt("Close CarPlay and setup")}
+            accessibilityLabel={gt`Close CarPlay and setup`}
             onPress={onClose}
             style={({ pressed }) => [styles.closeButton, pressed && styles.pressed]}
           >
@@ -242,7 +242,7 @@ export function CarPlayPreviewPanel({
                 ]}
               />
               <Text style={styles.connectionBadgeText}>
-                {snapshot.carPlayConnected ? gt("Live CarPlay") : gt("Simulated 16:9")}
+                {snapshot.carPlayConnected ? gt`Live CarPlay` : gt`Simulated 16:9`}
               </Text>
             </View>
           </View>
@@ -279,7 +279,7 @@ export function CarPlayPreviewPanel({
                       <Pressable
                         key={tab.id}
                         accessibilityRole="tab"
-                        accessibilityLabel={gt("CarPlay {tab} tab", { tab: tabLabel })}
+                        accessibilityLabel={gt`CarPlay ${{ tab: tabLabel }} tab`}
                         accessibilityState={{ selected }}
                         onPress={() => {
                           triggerHaptic();
@@ -331,7 +331,7 @@ export function CarPlayPreviewPanel({
                         <>
                           <Pressable
                             accessibilityRole="button"
-                            accessibilityLabel={gt("CarPlay mute toggle")}
+                            accessibilityLabel={gt`CarPlay mute toggle`}
                             onPress={() => {
                               triggerHaptic();
                               void onToggleMute();
@@ -342,12 +342,12 @@ export function CarPlayPreviewPanel({
                             ]}
                           >
                             <Text style={styles.carPlayActionLabel}>
-                              {snapshot.isMuted ? gt("Unmute") : gt("Mute")}
+                              {snapshot.isMuted ? gt`Unmute` : gt`Mute`}
                             </Text>
                           </Pressable>
                           <Pressable
                             accessibilityRole="button"
-                            accessibilityLabel={gt("CarPlay interrupt")}
+                            accessibilityLabel={gt`CarPlay interrupt`}
                             onPress={() => {
                               triggerHaptic();
                               void onInterrupt();
@@ -360,7 +360,7 @@ export function CarPlayPreviewPanel({
                           </Pressable>
                           <Pressable
                             accessibilityRole="button"
-                            accessibilityLabel={gt("CarPlay end call")}
+                            accessibilityLabel={gt`CarPlay end call`}
                             onPress={() => {
                               triggerHaptic();
                               void onEndSession();
@@ -375,7 +375,7 @@ export function CarPlayPreviewPanel({
                       ) : (
                         <Pressable
                           accessibilityRole="button"
-                          accessibilityLabel={gt("CarPlay start talking")}
+                          accessibilityLabel={gt`CarPlay start talking`}
                           onPress={() => {
                             triggerHaptic();
                             void onStartSession();
@@ -405,9 +405,7 @@ export function CarPlayPreviewPanel({
                         <Pressable
                           key={voice.id}
                           accessibilityRole="button"
-                          accessibilityLabel={gt("CarPlay select voice {name}", {
-                            name: voice.displayName,
-                          })}
+                          accessibilityLabel={gt`CarPlay select voice ${{ name: voice.displayName }}`}
                           onPress={() => {
                             triggerHaptic();
                             void onSelectVoice(voice.id);
@@ -439,9 +437,7 @@ export function CarPlayPreviewPanel({
                         <Pressable
                           key={persona.id}
                           accessibilityRole="button"
-                          accessibilityLabel={gt("CarPlay select mode {name}", {
-                            name: persona.name,
-                          })}
+                          accessibilityLabel={gt`CarPlay select mode ${{ name: persona.name }}`}
                           onPress={() => {
                             triggerHaptic();
                             void onSelectPersona(persona.id);
@@ -482,9 +478,7 @@ export function CarPlayPreviewPanel({
                           <Pressable
                             key={`${thread.environmentId}:${thread.threadId}`}
                             accessibilityRole="button"
-                            accessibilityLabel={gt("CarPlay focus thread {title}", {
-                              title: thread.title,
-                            })}
+                            accessibilityLabel={gt`CarPlay focus thread ${{ title: thread.title }}`}
                             onPress={() => {
                               triggerHaptic();
                               void onSelectThread(
@@ -527,7 +521,7 @@ export function CarPlayPreviewPanel({
 
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel={gt("Choose default voice in Voice studio")}
+              accessibilityLabel={gt`Choose default voice in Voice studio`}
               onPress={() => {
                 triggerHaptic();
                 onOpenVoiceStudio?.();
@@ -557,7 +551,7 @@ export function CarPlayPreviewPanel({
                   <Pressable
                     key={persona.id}
                     accessibilityRole="button"
-                    accessibilityLabel={gt("Select default mode {name}", { name: persona.name })}
+                    accessibilityLabel={gt`Select default mode ${{ name: persona.name }}`}
                     accessibilityState={{ selected }}
                     onPress={() => {
                       triggerHaptic();
@@ -590,7 +584,7 @@ export function CarPlayPreviewPanel({
                 </Text>
               </View>
               <ThemedSwitch
-                accessibilityLabel={gt("Hands-free barge-in")}
+                accessibilityLabel={gt`Hands-free barge-in`}
                 value={snapshot.settings.bargeInEnabled}
                 onValueChange={(value) => {
                   triggerHaptic();
@@ -611,7 +605,7 @@ export function CarPlayPreviewPanel({
                 </Text>
               </View>
               <ThemedSwitch
-                accessibilityLabel={gt("Auto-start on CarPlay connect")}
+                accessibilityLabel={gt`Auto-start on CarPlay connect`}
                 value={snapshot.settings.autoStartOnCarPlay}
                 onValueChange={(value) => {
                   triggerHaptic();
@@ -632,7 +626,7 @@ export function CarPlayPreviewPanel({
                 </Text>
               </View>
               <ThemedSwitch
-                accessibilityLabel={gt("Agent Bridge tools")}
+                accessibilityLabel={gt`Agent Bridge tools`}
                 value={snapshot.settings.agentBridgeEnabled}
                 onValueChange={(value) => {
                   triggerHaptic();
@@ -659,7 +653,7 @@ export function CarPlayPreviewPanel({
                     <Pressable
                       key={opt.label}
                       accessibilityRole="button"
-                      accessibilityLabel={gt("Spoken speed {speed}", { speed: opt.label })}
+                      accessibilityLabel={gt`Spoken speed ${{ speed: opt.label }}`}
                       accessibilityState={{ selected }}
                       onPress={() => {
                         triggerHaptic();
@@ -716,7 +710,7 @@ export function CarPlayPreviewPanel({
                             : styles.statusChipTextMissing,
                         ]}
                       >
-                        {configured ? gt("Configured") : gt("Not set")}
+                        {configured ? gt`Configured` : gt`Not set`}
                       </Text>
                     </View>
                   </View>
@@ -725,9 +719,7 @@ export function CarPlayPreviewPanel({
                   <View style={styles.keyInputRow}>
                     <TextInput
                       accessibilityLabel={providerName}
-                      placeholder={
-                        configured ? gt("Enter new key to replace") : provider.placeholder
-                      }
+                      placeholder={configured ? gt`Enter new key to replace` : provider.placeholder}
                       placeholderTextColor={DRIVE_COLORS.textMuted}
                       value={draft}
                       onChangeText={(value) => {
@@ -745,8 +737,8 @@ export function CarPlayPreviewPanel({
                       accessibilityRole="button"
                       accessibilityLabel={
                         revealed
-                          ? gt("Hide {provider}", { provider: providerName })
-                          : gt("Reveal {provider}", { provider: providerName })
+                          ? gt`Hide ${{ provider: providerName }}`
+                          : gt`Reveal ${{ provider: providerName }}`
                       }
                       onPress={() =>
                         setRevealedKeys((prev) => ({ ...prev, [provider.id]: !prev[provider.id] }))
@@ -764,7 +756,7 @@ export function CarPlayPreviewPanel({
                   <View style={styles.keyActionsRow}>
                     <Pressable
                       accessibilityRole="button"
-                      accessibilityLabel={gt("Save {provider}", { provider: providerName })}
+                      accessibilityLabel={gt`Save ${{ provider: providerName }}`}
                       disabled={draft.trim().length === 0}
                       onPress={() => void handleSaveKey(provider.id)}
                       style={({ pressed }) => [
@@ -779,14 +771,14 @@ export function CarPlayPreviewPanel({
                           draft.trim().length === 0 && styles.saveKeyBtnTextIdle,
                         ]}
                       >
-                        {savedNotice === provider.id ? gt("Saved") : gt("Save key")}
+                        {savedNotice === provider.id ? gt`Saved` : gt`Save key`}
                       </Text>
                     </Pressable>
 
                     {configured ? (
                       <Pressable
                         accessibilityRole="button"
-                        accessibilityLabel={gt("Clear {provider}", { provider: providerName })}
+                        accessibilityLabel={gt`Clear ${{ provider: providerName }}`}
                         onPress={() => void handleClearKey(provider.id)}
                         style={({ pressed }) => [styles.clearKeyBtn, pressed && styles.pressed]}
                       >

@@ -1,4 +1,4 @@
-import { T, useGT, Var } from "gt-react";
+import { part, plural, T, useGT, Var } from "gt-react";
 import { useId, useState, type ReactNode } from "react";
 import { use } from "react";
 
@@ -74,7 +74,7 @@ function ApprovalSentence({
         ?
       </T>
     ) : (
-      gt("Run a command?")
+      gt`Run a command?`
     );
   }
   if (approval.requestKind === "file-change") {
@@ -85,21 +85,21 @@ function ApprovalSentence({
           Change <Var>{named}</Var>?
         </T>
       ) : (
-        gt("Change some files?")
+        gt`Change some files?`
       );
     }
     const files = subject.changes.length;
     if (files > 1) {
       const verb = approvalHeaderVerb(subject.changes);
       return verb === "add"
-        ? gt("Add {count} files?", { count: files })
+        ? gt`Add ${{ count: files }} files?`
         : verb === "delete"
-          ? gt("Delete {count} files?", { count: files })
+          ? gt`Delete ${{ count: files }} files?`
           : verb === "rename"
-            ? gt("Rename {count} files?", { count: files })
+            ? gt`Rename ${{ count: files }} files?`
             : verb === "edit"
-              ? gt("Edit {count} files?", { count: files })
-              : gt("Change {count} files?", { count: files });
+              ? gt`Edit ${{ count: files }} files?`
+              : gt`Change ${{ count: files }} files?`;
     }
     const only = subject.changes[0];
     const path = relativeToWorkspace(only?.path ?? subject.path, workspaceRoot);
@@ -146,14 +146,11 @@ function ApprovalSentence({
     const removed = subject.deletions ?? 0;
     const counts =
       added > 0 && removed > 0
-        ? gt("{added, plural, one {# line} other {# lines}} added, {removed} removed", {
-            added,
-            removed,
-          })
+        ? gt`${plural({ added }, { one: part`${{ added }} line`, other: part`${{ added }} lines` })} added, ${{ removed }} removed`
         : added > 0
-          ? gt("{count, plural, one {# line} other {# lines}} added", { count: added })
+          ? gt`${plural({ count: added }, { one: part`${{ count: added }} line`, other: part`${{ count: added }} lines` })} added`
           : removed > 0
-            ? gt("{count, plural, one {# line} other {# lines}} removed", { count: removed })
+            ? gt`${plural({ count: removed }, { one: part`${{ count: removed }} line`, other: part`${{ count: removed }} lines` })} removed`
             : null;
     return counts === null ? (
       <T>
@@ -184,7 +181,7 @@ function ApprovalSentence({
         ?
       </T>
     ) : (
-      gt("Read a file?")
+      gt`Read a file?`
     );
   }
   if (approval.appName) {
@@ -194,7 +191,7 @@ function ApprovalSentence({
       </T>
     );
   }
-  return approval.detail ? <Var>{approval.detail}</Var> : gt("Allow this?");
+  return approval.detail ? <Var>{approval.detail}</Var> : gt`Allow this?`;
 }
 
 /**
@@ -212,10 +209,10 @@ function ChatApproval({ approval }: { readonly approval: PendingApproval }) {
   const leaving = leavingApprovals?.has(approval.requestId) === true;
   const reveal =
     approval.requestKind === "command"
-      ? [gt("Show command"), gt("Hide command")]
+      ? [gt`Show command`, gt`Hide command`]
       : approval.requestKind === "file-change"
-        ? [gt("Show change"), gt("Hide change")]
-        : [gt("Show details"), gt("Hide details")];
+        ? [gt`Show change`, gt`Hide change`]
+        : [gt`Show details`, gt`Hide details`];
   return (
     <div
       className="one-chat-approval"

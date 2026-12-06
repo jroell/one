@@ -17,16 +17,16 @@ import { useAtomValue } from "@effect/atom-react";
 import { useNavigate } from "@tanstack/react-router";
 import { MessageSquareIcon } from "lucide-react";
 import { useInsertionEffect, useState } from "react";
-import { useLocale } from "gt-react";
+import { msg, useLocale } from "gt-react";
 import { useStableCallback } from "../hooks/useStableCallback";
-import { useStableGT, useStableMessages } from "../hooks/useStableTranslation";
+import { useStableMessages } from "../hooks/useStableTranslation";
 
 import {
   applyProviderInstanceSettings,
   deriveProviderInstanceEntries,
   type ProviderInstanceEntry,
 } from "../providerInstances";
-import { useDelegatedUnderParent, useVisibleThreadShells } from "../state/entities";
+import { useVisibleThreadShells } from "../state/entities";
 import {
   useEnvironmentProviders,
   useEnvironments,
@@ -48,6 +48,8 @@ import { ThreadCommandSubtitle } from "./ThreadCommandSubtitle";
 import { ProviderInstanceIcon } from "./chat/ProviderInstanceIcon";
 import { ThreadRowLeadingStatus, ThreadRowTrailingStatus } from "./ThreadStatusIndicators";
 import { PaletteThreadPullRequestNumber } from "./commandPalette/paletteQuery";
+
+const REMOTE_LABEL = msg({ context: "machine location" })`Remote`;
 
 function useProviderEntryByEnvironmentAndInstanceId() {
   const { environments } = useEnvironments();
@@ -121,14 +123,13 @@ let liveRunThread: (thread: ThreadShell) => Promise<void> = async () => undefine
 export function useCommandPaletteThreadItems(input: {
   readonly activeThread: { readonly environmentId: EnvironmentId; readonly id: ThreadId } | null;
   readonly threadSearchQuery: string;
+  readonly hasInteractedWithResults?: boolean;
 }) {
-  const { activeThread, threadSearchQuery } = input;
+  const { activeThread, threadSearchQuery, hasInteractedWithResults = false } = input;
   const messages = useStableMessages();
-  const gt = useStableGT();
   const locale = useLocale();
   const navigate = useNavigate();
   const threads = useVisibleThreadShells();
-  const delegatedUnderParent = useDelegatedUnderParent();
   const { projectEnvironmentLocationById } = useEnvironmentLookups();
   const providerEntryByEnvironmentAndInstanceId = useProviderEntryByEnvironmentAndInstanceId();
   const messageSearch = useConnectedThreadSearch(threadSearchQuery);
@@ -180,7 +181,6 @@ export function useCommandPaletteThreadItems(input: {
   const threadItems = cachedThreadActionItems(
     [
       threads,
-      delegatedUnderParent,
       projectByKey,
       projectEnvironmentLocationById,
       providerEntryByEnvironmentAndInstanceId,
@@ -193,7 +193,6 @@ export function useCommandPaletteThreadItems(input: {
       buildThreadActionItems(
         {
           threads,
-          delegatedUnderParent,
           locale,
           ...(environments.length > 1
             ? {
@@ -219,7 +218,7 @@ export function useCommandPaletteThreadItems(input: {
             label: [
               projectTitle,
               projectEnvironmentLocationById.get(thread.environmentId)?.label ??
-                gt("Remote", { $context: "machine location" }),
+                messages(REMOTE_LABEL),
               thread.branch,
             ]
               .filter(Boolean)
@@ -258,7 +257,7 @@ export function useCommandPaletteThreadItems(input: {
                 projectTitle={projectTitle ?? null}
                 environmentLabel={
                   projectEnvironmentLocationById.get(thread.environmentId)?.label ??
-                  gt("Remote", { $context: "machine location" })
+                  messages(REMOTE_LABEL)
                 }
                 branch={thread.branch}
                 contextKey={threadContextKey(thread)}
@@ -328,6 +327,7 @@ export function useCommandPaletteThreadItems(input: {
     messageSearch.query,
     rankedMessageItems.map((item) => item.value),
     PALETTE_MESSAGE_LIMIT,
+    { locked: hasInteractedWithResults || messageSearch.isSettled },
   );
   if (order !== shownOrder) setShownOrder(order);
   const messageItemByValue = new Map(rankedMessageItems.map((item) => [item.value, item]));

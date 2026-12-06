@@ -1,4 +1,4 @@
-import { decodeMsg } from "gt-react";
+import { mFallback } from "gt-react";
 import { describe, expect, it } from "vite-plus/test";
 
 import { SETTINGS_PAGE_INTROS } from "./SettingsPageHeader";
@@ -12,8 +12,8 @@ describe("settings page intros", () => {
     expect(missing).toEqual([]);
 
     const unclear = Object.entries(SETTINGS_PAGE_INTROS).flatMap(([path, intro]) => {
-      const title = decodeMsg(intro.title);
-      const purpose = decodeMsg(intro.purpose);
+      const title = mFallback(intro.title);
+      const purpose = mFallback(intro.purpose);
       const ok =
         title.length > 0 && purpose.length > 0 && purpose.length <= 80 && !/[—–]/.test(purpose);
       return ok ? [] : [`${path}: ${title} / ${purpose}`];

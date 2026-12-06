@@ -5,7 +5,7 @@ import { type ResolvedKeybindingsConfig } from "@t3tools/contracts";
 import { LegendList, type LegendListRef } from "@legendapp/list/react";
 import { ChevronRightIcon } from "lucide-react";
 import { SharedThreadContext } from "./ThreadCommandSubtitle";
-import { type ReactNode, type RefObject, useState } from "react";
+import { type RefObject, useState } from "react";
 import { T } from "gt-react";
 import { cn } from "~/lib/utils";
 import { textDirection } from "~/textDirection";
@@ -31,6 +31,7 @@ import {
 import { getVirtualizedScrollFadeClassName } from "./ui/scroll-area";
 import { ProjectPinButton } from "./ProjectPinButton";
 import { SearchMatchHintLine, ThreadSearchMatchExcerpt } from "./ThreadSearchMatch";
+import { PickerRowContent } from "./ui/picker-row-content";
 
 interface CommandPaletteResultsProps {
   emptyStateMessage?: string;
@@ -214,23 +215,6 @@ export function CommandPaletteVirtualizedResults(props: CommandPaletteVirtualize
   );
 }
 
-export function CommandPaletteTitleIcon(props: { children: ReactNode }) {
-  return <span className="flex h-5 shrink-0 items-center self-start pt-0.5">{props.children}</span>;
-}
-
-function CommandPaletteTitle({
-  item,
-}: {
-  item: Pick<CommandPaletteActionItem | CommandPaletteSubmenuItem, "title">;
-}) {
-  const { title } = item;
-  return (
-    <span className="truncate" dir={typeof title === "string" ? textDirection(title) : undefined}>
-      {title}
-    </span>
-  );
-}
-
 /**
  * Project and environment for a thread row whose second line shows a message
  * snippet or match hint instead, so similar rows can still be told apart.
@@ -252,36 +236,52 @@ function ThreadRowContext({
   ) : null;
 }
 
+function CommandPaletteResultContent({
+  item,
+}: {
+  item: CommandPaletteActionItem | CommandPaletteSubmenuItem;
+}) {
+  const content = resolveItemContent(item);
+  const { title } = item;
+  const description = item.threadContentMatch ? (
+    <ThreadSearchMatchExcerpt match={item.threadContentMatch} />
+  ) : content.description ? (
+    item.matchHint ? (
+      <SearchMatchHintLine hint={item.matchHint} />
+    ) : (
+      <span className="min-w-0 text-muted-foreground/70 text-xs">{content.description}</span>
+    )
+  ) : null;
+
+  return (
+    <PickerRowContent
+      variant="palette"
+      icon={item.icon}
+      title={
+        <>
+          {content.titleLeadingContent}
+          <span
+            className="truncate"
+            dir={typeof title === "string" ? textDirection(title) : undefined}
+          >
+            {title}
+          </span>
+          {content.titleSuffixContent}
+          {description ? <ThreadRowContext item={item} /> : null}
+        </>
+      }
+      description={description}
+    />
+  );
+}
+
 function DisabledCommandPaletteResultRow(props: {
   item: CommandPaletteActionItem | CommandPaletteSubmenuItem;
 }) {
   const content = resolveItemContent(props.item);
   return (
     <div className="flex min-h-8 select-none items-center gap-2 rounded-sm px-2 py-1.5 text-base opacity-64 sm:min-h-7 sm:text-sm">
-      <CommandPaletteTitleIcon>{props.item.icon}</CommandPaletteTitleIcon>
-      {content.description || props.item.threadContentMatch ? (
-        <span className="flex min-w-0 flex-1 flex-col">
-          <span className="flex min-w-0 items-center gap-1.5 text-sm text-foreground">
-            {content.titleLeadingContent}
-            <CommandPaletteTitle item={props.item} />
-            {content.titleSuffixContent}
-            <ThreadRowContext item={props.item} />
-          </span>
-          {props.item.threadContentMatch ? (
-            <ThreadSearchMatchExcerpt match={props.item.threadContentMatch} />
-          ) : props.item.matchHint ? (
-            <SearchMatchHintLine hint={props.item.matchHint} />
-          ) : content.description ? (
-            <span className="min-w-0 text-muted-foreground/70 text-xs">{content.description}</span>
-          ) : null}
-        </span>
-      ) : (
-        <span className="flex min-w-0 flex-1 items-center gap-1.5 text-sm text-foreground">
-          {content.titleLeadingContent}
-          <CommandPaletteTitle item={props.item} />
-          {content.titleSuffixContent}
-        </span>
-      )}
+      <CommandPaletteResultContent item={props.item} />
       {content.titleTrailingContent}
     </div>
   );
@@ -325,30 +325,7 @@ function CommandPaletteResultRow(props: {
         props.onExecuteItem(props.item);
       }}
     >
-      <CommandPaletteTitleIcon>{props.item.icon}</CommandPaletteTitleIcon>
-      {content.description || props.item.threadContentMatch ? (
-        <span className="flex min-w-0 flex-1 flex-col">
-          <span className="flex min-w-0 items-center gap-1.5 text-sm text-foreground">
-            {content.titleLeadingContent}
-            <CommandPaletteTitle item={props.item} />
-            {content.titleSuffixContent}
-            <ThreadRowContext item={props.item} />
-          </span>
-          {props.item.threadContentMatch ? (
-            <ThreadSearchMatchExcerpt match={props.item.threadContentMatch} />
-          ) : props.item.matchHint ? (
-            <SearchMatchHintLine hint={props.item.matchHint} />
-          ) : content.description ? (
-            <span className="min-w-0 text-muted-foreground/70 text-xs">{content.description}</span>
-          ) : null}
-        </span>
-      ) : (
-        <span className="flex min-w-0 flex-1 items-center gap-1.5 text-sm text-foreground">
-          {content.titleLeadingContent}
-          <CommandPaletteTitle item={props.item} />
-          {content.titleSuffixContent}
-        </span>
-      )}
+      <CommandPaletteResultContent item={props.item} />
       {content.titleTrailingContent}
       {props.item.kind === "action" && props.item.pin ? (
         <ProjectPinButton

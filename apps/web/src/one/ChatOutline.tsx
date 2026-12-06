@@ -103,7 +103,7 @@ const OutlineSection = memo(function OutlineSection({
         <span
           className="one-chat-outline-tick"
           role="img"
-          aria-label={section.complete ? gt("Section finished") : gt("Section in progress")}
+          aria-label={section.complete ? gt`Section finished` : gt`Section in progress`}
         >
           {section.complete ? (
             <svg viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true">
@@ -218,8 +218,8 @@ export function ChatOutline({
 
   if (items.length < CHAT_OUTLINE_MIN_TURNS) return null;
 
-  const title = gt("In this chat");
-  const fallback = gt("User message");
+  const title = gt`In this chat`;
+  const fallback = gt`User message`;
   const wheelTargetRef = (node: HTMLElement | null) => {
     if (!node) return;
     const forward = (event: WheelEvent) => {

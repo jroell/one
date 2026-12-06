@@ -1,9 +1,9 @@
-import { useGT, useMessages } from "gt-react";
+import { useMessages } from "gt-react";
 import { useInsertionEffect, useRef, useState } from "react";
 
 /**
- * `useGT()` and `useMessages()` return new functions on every render, which defeats anything that
- * is cached on them. These return one function that calls the latest. Cache the result on the
+ * `useMessages()` returns a new function on every render, which defeats anything that
+ * is cached on it. This returns one function that calls the latest. Cache the result on the
  * locale (`useLocale()`) as well, so a language change rebuilds what was cached.
  */
 function useStableFunction<T extends (...args: never[]) => unknown>(latest: T): T {
@@ -14,10 +14,6 @@ function useStableFunction<T extends (...args: never[]) => unknown>(latest: T): 
   });
   const [stable] = useState(() => ((...args: never[]) => ref.current(...args)) as T);
   return stable;
-}
-
-export function useStableGT(): ReturnType<typeof useGT> {
-  return useStableFunction(useGT());
 }
 
 export function useStableMessages(): ReturnType<typeof useMessages> {

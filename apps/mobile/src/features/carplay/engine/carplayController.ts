@@ -734,9 +734,9 @@ export class CarPlayDriveController {
     const transport = this.#transport;
     if (!this.#snapshot.isActive || !transport) return;
     if (!KEY_PROVIDERS_BY_TRANSPORT[transport.provider].includes(provider)) return;
-    const message = m(msg("Voice session ended because the {provider} key changed."), {
-      provider: KEY_PROVIDER_NAMES[provider],
-    });
+    const message = m(
+      msg`Voice session ended because the ${{ provider: KEY_PROVIDER_NAMES[provider] }} key changed.`,
+    );
     await this.#closeSession({
       sessionState: "idle",
       errorMessage: null,
@@ -1061,7 +1061,7 @@ export class CarPlayDriveController {
     if (nextAttempt > MAX_RECONNECT_ATTEMPTS) {
       void this.#closeSession({
         sessionState: "error",
-        errorMessage: m(msg("Connection lost ({reason}). Tap Start to reconnect."), { reason }),
+        errorMessage: m(msg`Connection lost (${{ reason }}). Tap Start to reconnect.`),
         activeCaption: m(msg("Connection lost. Tap Start to reconnect.")),
         activeCaptionRole: "system",
       });

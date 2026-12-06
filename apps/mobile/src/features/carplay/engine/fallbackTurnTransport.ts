@@ -384,16 +384,10 @@ export class FallbackTurnTransport implements RealtimeTransport {
 
     return this.provider === "on-device"
       ? m(
-          msg(
-            'On-Device Drive Mode heard you say: "{userText}". It can answer questions about your linked One threads. Pick a cloud voice with an API key in Voice Setup for open conversation.',
-          ),
-          { userText },
+          msg`On-Device Drive Mode heard you say: "${{ userText }}". It can answer questions about your linked One threads. Pick a cloud voice with an API key in Voice Setup for open conversation.`,
         )
       : m(
-          msg(
-            'On-Device Drive Mode heard you say: "{userText}". Add an OpenAI or Gemini API key in Voice Setup for full conversational AI, or ask me about your linked One threads anytime.',
-          ),
-          { userText },
+          msg`On-Device Drive Mode heard you say: "${{ userText }}". Add an OpenAI or Gemini API key in Voice Setup for full conversational AI, or ask me about your linked One threads anytime.`,
         );
   }
 

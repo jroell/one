@@ -17,12 +17,12 @@ export function WorkspaceModeSwitch({ className }: { readonly className?: string
   const options: ReadonlyArray<{ mode: WorkspaceMode; label: string; icon: typeof CodeXmlIcon }> = [
     {
       mode: "code",
-      label: gt("Code", { $context: "workspace mode for coding" }),
+      label: gt({ context: "workspace mode for coding" })`Code`,
       icon: CodeXmlIcon,
     },
     {
       mode: "chat",
-      label: gt("Chat", { $context: "workspace mode for conversation" }),
+      label: gt({ context: "workspace mode for conversation" })`Chat`,
       icon: MessagesSquareIcon,
     },
   ];
@@ -37,7 +37,7 @@ export function WorkspaceModeSwitch({ className }: { readonly className?: string
   return (
     <div
       role="radiogroup"
-      aria-label={gt("Workspace mode")}
+      aria-label={gt`Workspace mode`}
       data-one-mode-switch={mode}
       className={cn("one-mode-switch [-webkit-app-region:no-drag]", className)}
       onKeyDown={onKeyDown}

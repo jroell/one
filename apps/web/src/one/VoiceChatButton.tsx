@@ -26,7 +26,7 @@ export function VoiceChatButton() {
         <Button
           variant="ghost"
           size="icon-sm-pill"
-          aria-label={gt("Start voice chat")}
+          aria-label={gt`Start voice chat`}
           className="pointer-events-auto [-webkit-app-region:no-drag]"
           onClick={(event) => startVoiceChat(voice, event.currentTarget)}
         >
@@ -34,7 +34,7 @@ export function VoiceChatButton() {
         </Button>
       </TooltipTrigger>
       <TooltipPopup side="bottom">
-        {shortcut ? gt("Start voice chat ({shortcut})", { shortcut }) : gt("Start voice chat")}
+        {shortcut ? gt`Start voice chat (${{ shortcut }})` : gt`Start voice chat`}
       </TooltipPopup>
     </Tooltip>
   );

@@ -72,7 +72,7 @@ export function TerminalStateOverlay(props: {
             <p className="break-words font-mono text-2xs text-muted-foreground">{error}</p>
           ) : null}
           <Button size="xs" variant="outline" onClick={props.onRetry}>
-            {gt("Retry")}
+            {gt`Retry`}
           </Button>
         </div>
       ) : null}

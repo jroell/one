@@ -54,8 +54,8 @@ export function useSpeechEngines(): () => SpeechEngines {
     const onFallback = (error: unknown) =>
       toastManager.add({
         type: "warning",
-        title: gt("Reading with this device’s voice"),
-        description: gt("The OpenRouter voice failed: {reason}", { reason: errorMessage(error) }),
+        title: gt`Reading with this device’s voice`,
+        description: gt`The OpenRouter voice failed: ${{ reason: errorMessage(error) }}`,
       });
     if (voice.kind !== "cloud" || !cloudReady || prepared === null) {
       return { primary: device, fallback: null, onFallback };

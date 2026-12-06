@@ -8,6 +8,7 @@ import { Link, useLocation, useNavigate, useRouter, useRouterState } from "@tans
 import { useAtomValue } from "@effect/atom-react";
 import { useEnvironmentIdentificationMode } from "../../hooks/useSettings";
 import { isElectron as isDesktopApp } from "../../env";
+import { useHiddenNavigationEntries } from "../../hooks/useHiddenNavigationEntries";
 import { formatShortcutLabel, shortcutLabelForCommand } from "../../keybindings";
 import {
   navigateHistory,
@@ -75,7 +76,7 @@ export const SidebarChromeHeader = memo(function SidebarChromeHeader({
         <SidebarTrigger
           variant={backdropVariant ? "media-navigation" : "ghost"}
           className="relative top-auto translate-y-0"
-          aria-label={gt("Toggle main sidebar")}
+          aria-label={gt`Toggle main sidebar`}
         />
       </div>
       <div className="relative z-10 flex h-8 min-w-0 flex-1 flex-wrap content-start items-center gap-x-2 overflow-hidden py-0.5">
@@ -137,7 +138,7 @@ function HistoryNavigationButton({
   const keybindings = useAtomValue(primaryServerKeybindingsAtom);
   const enabled = useCanNavigateHistory(direction);
   const gt = useGT();
-  const label = direction === "back" ? gt("Go back") : gt("Go forward");
+  const label = direction === "back" ? gt`Go back` : gt`Go forward`;
   const shortcutLabel = shortcutLabelForCommand(
     keybindings,
     direction === "back" ? "navigation.back" : "navigation.forward",
@@ -175,7 +176,7 @@ function SidebarBrand({ onBackdrop }: { onBackdrop: boolean }) {
   const gt = useGT();
   return (
     <Link
-      aria-label={gt("One home")}
+      aria-label={gt`One home`}
       className={cn(
         "one-mark-host relative z-10 ml-[var(--workspace-titlebar-content-left)] hidden h-7 w-fit min-w-0 shrink-0 items-center overflow-hidden rounded-md outline-hidden ring-ring focus-visible:ring-2 focus-visible:ring-inset md:flex",
         onBackdrop ? "text-white" : "text-foreground",
@@ -233,7 +234,7 @@ function SidebarUtilityItem({
 }) {
   const gt = useGT();
   // The lit icon is the way out of its page, and it says so.
-  const name = active ? gt("Back from {page}", { page: label }) : label;
+  const name = active ? gt`Back from ${{ page: label }}` : label;
   return (
     <SidebarMenuItem className="shrink-0">
       <SharedTooltipTrigger
@@ -301,6 +302,7 @@ const SidebarUtilityMenu = memo(function SidebarUtilityMenu() {
   const issuesSupported = useIssuesSupported();
   const keybindings = useAtomValue(primaryServerKeybindingsAtom);
   const usageShortcutLabel = shortcutLabelForCommand(keybindings, "usage.open");
+  const [hiddenEntries] = useHiddenNavigationEntries();
   const closeMobileSidebar = () => {
     if (isMobile) {
       setOpenMobile(false);
@@ -349,35 +351,38 @@ const SidebarUtilityMenu = memo(function SidebarUtilityMenu() {
         <>
           <SidebarUtilityItem
             icon={<SettingsIcon />}
-            label={gt("Settings")}
+            label={gt`Settings`}
             shortcutLabel={isDesktopApp ? formatShortcutLabel(DESKTOP_SETTINGS_SHORTCUT) : null}
             onClick={handleSettingsClick}
             onPreload={preloadSettings}
           />
           {/* The open page keeps its icon, and so its exit, even if its capability goes away. */}
-          {pullRequestsSupported || activePage === "pull-requests" ? (
+          {(pullRequestsSupported && !hiddenEntries.includes("pullRequests")) ||
+          activePage === "pull-requests" ? (
             <SidebarUtilityItem
               icon={<PullRequestGlyph.pullRequest />}
-              label={gt("Pull requests")}
+              label={gt`Pull requests`}
               active={activePage === "pull-requests"}
               onClick={activePage === "pull-requests" ? handleBackClick : handlePullRequestsClick}
             />
           ) : null}
-          {issuesSupported || activePage === "issues" ? (
+          {(issuesSupported && !hiddenEntries.includes("issues")) || activePage === "issues" ? (
             <SidebarUtilityItem
               icon={<IssueGlyph.issue />}
-              label={gt("Issues", { $context: "sidebar link to the list of issues" })}
+              label={gt({ context: "sidebar link to the list of issues" })`Issues`}
               active={activePage === "issues"}
               onClick={activePage === "issues" ? handleBackClick : handleIssuesClick}
             />
           ) : null}
-          <SidebarUtilityItem
-            icon={<ChartNoAxesColumnIcon />}
-            label={gt("Usage")}
-            shortcutLabel={usageShortcutLabel}
-            onClick={handleUsageClick}
-            onPreload={preloadUsage}
-          />
+          {!hiddenEntries.includes("usage") ? (
+            <SidebarUtilityItem
+              icon={<ChartNoAxesColumnIcon />}
+              label={gt`Usage`}
+              shortcutLabel={usageShortcutLabel}
+              onClick={handleUsageClick}
+              onPreload={preloadUsage}
+            />
+          ) : null}
         </>
       )}
       <SidebarThreadUndoNotice />

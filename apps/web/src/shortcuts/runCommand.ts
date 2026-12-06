@@ -31,7 +31,7 @@ export async function runCommandFromPalette(
     }
     toastManager.add({
       type: "info",
-      title: m(msg("{command} is not available here", { command: title })),
+      title: m(msg`${{ command: title }} is not available here`),
     });
   });
 }

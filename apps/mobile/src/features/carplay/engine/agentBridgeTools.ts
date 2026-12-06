@@ -263,7 +263,7 @@ export class AgentBridgeService {
     return {
       ok: true,
       status: "completed",
-      spokenSummary: m(msg("Sent your message to {thread}."), { thread: pending.threadTitle }),
+      spokenSummary: m(msg`Sent your message to ${{ thread: pending.threadTitle }}.`),
       data: { environmentId: pending.environmentId, threadId: pending.threadId, sent: true },
     };
   }
@@ -442,7 +442,7 @@ export class AgentBridgeService {
     const confirmation: PendingConfirmation = Object.freeze({
       id: `confirm-${++this.#confirmationSeq}`,
       toolName: "send_message_to_thread",
-      summary: m(msg('Send "{message}" to {thread}'), { message, thread: thread.title }),
+      summary: m(msg`Send "${{ message }}" to ${{ thread: thread.title }}`),
       environmentId: thread.environmentId,
       threadId: thread.threadId,
       threadTitle: thread.title,

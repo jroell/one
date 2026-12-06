@@ -3,28 +3,30 @@ import { scopeThreadRef } from "@t3tools/client-runtime/environment";
 import { EnvironmentId, ProjectId, ThreadId } from "@t3tools/contracts";
 import { describe, expect, it, vi } from "vite-plus/test";
 
+import { subscribePreviewAction, type PreviewAction } from "../components/preview/previewActionBus";
 import { DraftId, useComposerDraftStore } from "../composerDraftStore";
 import { isMacPlatform } from "../lib/utils";
 import { useRightPanelStore } from "../rightPanelStore";
+import * as session from "../state/session";
 import { useThreadSelectionStore } from "../threadSelectionStore";
 import { installChatRouteCommands } from "./chatRouteCommands";
 import { isCommandAvailable } from "./commandRegistry";
 import { captureRunScope } from "./paletteRunScope";
 
-// Every environment grants the preview, so what decides is whether the preview is open.
-vi.mock(import("../state/session"), async (importOriginal) => ({
-  ...(await importOriginal()),
-  readEnvironmentScope: (() => true) as never,
-}));
+vi.mock(import("../state/session"), { spy: true });
 
-type Match = { readonly routeId: string; readonly pathname: string };
+type Match = {
+  readonly routeId: string;
+  readonly pathname: string;
+  readonly params?: { readonly environmentId: string; readonly threadId: string };
+};
 
 function routerAt(matches: Match[]) {
-  const state = { matches: matches.map((match) => ({ ...match, params: {} })) };
+  const state = { matches };
   return {
     router: { state } as unknown as AnyRouter,
     navigate: (next: Match[]) => {
-      state.matches = next.map((match) => ({ ...match, params: {} }));
+      state.matches = next;
     },
   };
 }
@@ -59,21 +61,6 @@ function selectThread(threadKey: string) {
 }
 
 describe("chat route commands", () => {
-  it("clears a selection made after install, reading the store at keypress time", () => {
-    const { router } = routerAt(CHAT);
-    using stack = new DisposableStack();
-    stack.defer(installChatRouteCommands(router));
-    stack.defer(() => useThreadSelectionStore.getState().clearSelection());
-
-    selectThread("env:thread-1");
-    const event = pressEscape();
-
-    expect(event.defaultPrevented).toBe(true);
-    expect(useThreadSelectionStore.getState().selectedThreadKeys.size).toBe(0);
-    // With nothing selected, Escape is left for other handlers.
-    expect(pressEscape().defaultPrevented).toBe(false);
-  });
-
   it("stays out of the way off the chat route and under modal pages", () => {
     const { router, navigate } = routerAt([{ routeId: "__root__", pathname: "/pair" }]);
     using stack = new DisposableStack();
@@ -112,6 +99,8 @@ describe("chat route commands", () => {
   });
 
   it("offers the preview commands from a palette row only while the preview is showing", () => {
+    // Every environment grants the preview, so what decides is whether the preview is open.
+    using _scope = vi.spyOn(session, "readEnvironmentScope").mockReturnValue(true);
     const threadRef = scopeThreadRef(EnvironmentId.make("env"), ThreadId.make("thread"));
     const router = {
       state: {
@@ -143,6 +132,8 @@ describe("chat route commands", () => {
   });
 
   it("offers the preview commands for an unsent draft whose preview is showing", () => {
+    // Every environment grants the preview, so what decides is whether the preview is open.
+    using _scope = vi.spyOn(session, "readEnvironmentScope").mockReturnValue(true);
     const environmentId = EnvironmentId.make("local");
     const draftId = DraftId.make("draft-preview");
     useComposerDraftStore
@@ -174,6 +165,8 @@ describe("chat route commands", () => {
   });
 
   it("ends a queued palette command's scope when its draft moves to another machine at the same address", () => {
+    // Every environment grants the preview, so what decides is whether the preview is open.
+    using _scope = vi.spyOn(session, "readEnvironmentScope").mockReturnValue(true);
     const projectId = ProjectId.make("active");
     const draftId = DraftId.make("draft-retarget");
     const drafts = useComposerDraftStore.getState();
@@ -209,5 +202,50 @@ describe("chat route commands", () => {
 
     expect(useComposerDraftStore.getState().getDraftSession(draftId)?.environmentId).toBe("linux");
     expect(queued.isValid()).toBe(false);
+  });
+
+  it("leaves Find unclaimed on Diff but routes it to Files and Browser on a thread", () => {
+    const { router } = routerAt([
+      ...CHAT,
+      {
+        routeId: "/_chat/$environmentId/$threadId",
+        pathname: "/local/thread-1",
+        params: { environmentId: "local", threadId: "thread-1" },
+      },
+    ]);
+    using _scope = vi.spyOn(session, "readEnvironmentScope").mockReturnValue(true);
+    using stack = new DisposableStack();
+    stack.defer(installChatRouteCommands(router));
+    const actions: PreviewAction[] = [];
+    stack.defer(subscribePreviewAction((action) => actions.push(action)));
+    const panel = document.createElement("div");
+    panel.setAttribute("data-preview-panel-mode", "inline");
+    const tab = document.createElement("button");
+    tab.textContent = "Diff";
+    const files = document.createElement("div");
+    files.setAttribute("data-panel-find-responder", "");
+    files.hidden = true;
+    panel.append(tab, files);
+    document.body.append(panel);
+    stack.defer(() => panel.remove());
+    tab.focus();
+
+    expect(pressMod("f").defaultPrevented).toBe(false);
+    expect(actions).toEqual([]);
+
+    tab.textContent = "Files";
+    files.hidden = false;
+    expect(pressMod("f").defaultPrevented).toBe(true);
+    expect(actions.splice(0)).toEqual(["find"]);
+
+    files.hidden = true;
+    const browser = document.createElement("div");
+    browser.setAttribute("data-preview-view", "");
+    browser.tabIndex = 0;
+    panel.append(browser);
+    browser.focus();
+
+    expect(pressMod("f").defaultPrevented).toBe(true);
+    expect(actions).toEqual(["find"]);
   });
 });

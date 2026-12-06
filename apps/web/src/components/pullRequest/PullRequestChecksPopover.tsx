@@ -50,7 +50,7 @@ function LazyChecksBody({
   if (detailQuery.data === null) {
     return (
       <p className="text-muted-foreground text-xs">
-        {detailQuery.isPending ? gt("Loading checks…") : gt("No checks reported")}
+        {detailQuery.isPending ? gt`Loading checks…` : gt`No checks reported`}
       </p>
     );
   }
@@ -134,7 +134,7 @@ function ChecksBody({
           aria-expanded={showAll}
           onClick={() => setShowAll(!showAll)}
         >
-          {showAll ? gt("Show less") : gt("Show all")}
+          {showAll ? gt`Show less` : gt`Show all`}
         </Button>
       ) : null}
     </>
@@ -173,7 +173,7 @@ export function PullRequestChecksPopover({
       {variant === "count" ? (
         <PopoverTrigger
           nativeButton
-          aria-label={gt("Open checks: {summary}", { summary: summary ?? presentation.label })}
+          aria-label={gt`Open checks: ${{ summary: summary ?? presentation.label }}`}
           render={render ?? <Button variant="ghost" size="sm" className={className} />}
           onClick={(event) => event.stopPropagation()}
         >
@@ -187,7 +187,7 @@ export function PullRequestChecksPopover({
           render={
             <PopoverTrigger
               nativeButton={false}
-              aria-label={gt("Checks: {summary}", { summary: presentation.label })}
+              aria-label={gt`Checks: ${{ summary: presentation.label }}`}
               render={
                 <span
                   role="button"
@@ -198,7 +198,7 @@ export function PullRequestChecksPopover({
               onClick={(event) => event.stopPropagation()}
             />
           }
-          label={gt("Checks: {summary}", { summary: presentation.label })}
+          label={gt`Checks: ${{ summary: presentation.label }}`}
         >
           <presentation.Icon aria-hidden className={cn("size-3.5", presentation.toneClassName)} />
         </SharedTooltipTrigger>

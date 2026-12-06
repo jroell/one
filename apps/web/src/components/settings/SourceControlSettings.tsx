@@ -81,9 +81,9 @@ function RedactedAccount(props: { readonly account: string | null }) {
   return (
     <RedactedSensitiveText
       value={props.account}
-      ariaLabel={gt("Toggle source control account visibility")}
-      revealTooltip={gt("Click to reveal account")}
-      hideTooltip={gt("Click to hide account")}
+      ariaLabel={gt`Toggle source control account visibility`}
+      revealTooltip={gt`Click to reveal account`}
+      hideTooltip={gt`Click to hide account`}
     />
   );
 }
@@ -298,7 +298,7 @@ export function DiscoveryItemRow({
                 variant="ghost-muted"
                 onClick={() => setIsExpanded((open) => !open)}
                 aria-expanded={isExpanded}
-                aria-label={gt("Toggle {label} details", { label: item.label })}
+                aria-label={gt`Toggle ${{ label: item.label }} details`}
               >
                 <ChevronDownIcon
                   className={cn("size-3.5 transition-transform", isExpanded && "rotate-180")}
@@ -312,9 +312,7 @@ export function DiscoveryItemRow({
                     checked={offered.checked}
                     disabled={offered.disabled}
                     onCheckedChange={offered.onChange}
-                    aria-label={gt("Offer {label} when adding or publishing a project", {
-                      label: item.label,
-                    })}
+                    aria-label={gt`Offer ${{ label: item.label }} when adding or publishing a project`}
                   />
                 }
                 label={
@@ -388,7 +386,7 @@ export function SourceControlPendingSection({
               aria-hidden
               className="size-1.5 rounded-full bg-(--settings-description) motion-safe:animate-pulse"
             />
-            <span className="sr-only">{gt("Checking")}</span>
+            <span className="sr-only">{gt`Checking`}</span>
           </span>
         </div>
       ))}
@@ -410,16 +408,14 @@ function EmptySourceControlDiscovery({
   const hasError = error !== null;
 
   return (
-    <SettingsSection id={searchableSetting("source-control").id} title={gt("Server environment")}>
+    <SettingsSection id={searchableSetting("source-control").id} title={gt`Server environment`}>
       <SettingsEmptyState
         icon={<PullRequestGlyph.pullRequest />}
-        title={hasError ? gt("Could not scan the server environment") : gt("Nothing detected yet")}
+        title={hasError ? gt`Could not scan the server environment` : gt`Nothing detected yet`}
         description={
           hasError
             ? error
-            : gt(
-                "Install Git on the server, add optional hosting integrations or credentials your workspace needs, then rescan.",
-              )
+            : gt`Install Git on the server, add optional hosting integrations or credentials your workspace needs, then rescan.`
         }
         action={
           <Button size="sm" variant="outline" onClick={onScan} disabled={isPending}>
@@ -550,7 +546,7 @@ export function SourceControlSettingsPanel() {
           variant="ghost-muted"
           onClick={handleScan}
           disabled={discovery.isPending}
-          aria-label={gt("Rescan server environment")}
+          aria-label={gt`Rescan server environment`}
         >
           <RefreshIcon refreshing={discovery.isPending} />
         </Button>
@@ -567,10 +563,7 @@ export function SourceControlSettingsPanel() {
     <SettingsPageContainer>
       <ProjectDefaultsSettings category="source-control" />
       {environmentId === null ? (
-        <SettingsSection
-          id={searchableSetting("source-control").id}
-          title={gt("Server environment")}
-        >
+        <SettingsSection id={searchableSetting("source-control").id} title={gt`Server environment`}>
           <p className="px-4 py-3 text-sm text-muted-foreground">
             <T>
               Connect an environment to inspect its version control tools and hosting integrations.
@@ -581,14 +574,14 @@ export function SourceControlSettingsPanel() {
         <>
           <SourceControlPendingSection
             items={[
-              { key: "git", label: gt("Git"), icon: <GitIcon className="size-4.5" aria-hidden /> },
+              { key: "git", label: gt`Git`, icon: <GitIcon className="size-4.5" aria-hidden /> },
               {
                 key: "jj",
-                label: gt("Jujutsu"),
+                label: gt`Jujutsu`,
                 icon: <JujutsuIcon className="size-4.5" aria-hidden />,
               },
             ]}
-            title={`${gt("Version control")}${environmentSuffix}`}
+            title={`${gt`Version control`}${environmentSuffix}`}
             headerAction={scanButton}
             waiting={
               scanIsSlow ? (
@@ -604,7 +597,7 @@ export function SourceControlSettingsPanel() {
             }
           />
           <SourceControlPendingSection
-            title={gt("Source control providers")}
+            title={gt`Source control providers`}
             titleAction={<ExplainControl topic="source-control-providers" variant="icon" />}
             items={sourceControlClients.definitions.map((definition) => {
               const Icon = sourceControlIcon(definition);
@@ -621,7 +614,7 @@ export function SourceControlSettingsPanel() {
           {hasVersionControlSystems ? (
             <SettingsSection
               id={searchableSetting("source-control").id}
-              title={`${gt("Version control")}${environmentSuffix}`}
+              title={`${gt`Version control`}${environmentSuffix}`}
               headerAction={scanButton}
             >
               {result.versionControlSystems.map((item) => (
@@ -635,8 +628,8 @@ export function SourceControlSettingsPanel() {
               id={hasVersionControlSystems ? undefined : searchableSetting("source-control").id}
               title={
                 hasVersionControlSystems
-                  ? gt("Source control providers")
-                  : `${gt("Source control providers")}${environmentSuffix}`
+                  ? gt`Source control providers`
+                  : `${gt`Source control providers`}${environmentSuffix}`
               }
               titleAction={<ExplainControl topic="source-control-providers" variant="icon" />}
               headerAction={hasVersionControlSystems ? null : scanButton}

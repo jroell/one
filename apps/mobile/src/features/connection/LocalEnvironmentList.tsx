@@ -15,16 +15,24 @@ export function LocalEnvironmentList({
   expandedId,
   onToggle,
   onAdd,
+  draftUrls,
   ...rowActions
 }: Pick<
   EnvironmentRowProps,
-  "onReconnect" | "onRemove" | "onSetEnabled" | "onUpdate" | "opensDetails"
+  | "onDraftUrlChange"
+  | "onReconnect"
+  | "onRemove"
+  | "onSetEnabled"
+  | "onSetPinned"
+  | "onUpdate"
+  | "opensDetails"
 > & {
   readonly environments: ReadonlyArray<EnvironmentRowProps["environment"]>;
   readonly expandedId: EnvironmentId | null;
   readonly onToggle: (environmentId: EnvironmentId) => void;
   /** Adds the empty state's action, so the first environment is one tap away. */
   readonly onAdd?: () => void;
+  readonly draftUrls?: Readonly<Partial<Record<EnvironmentId, string>>>;
 }) {
   const gt = useGT();
   if (environments.length === 0) {
@@ -48,7 +56,7 @@ export function LocalEnvironmentList({
         </Text>
         {onAdd ? (
           <View className="mt-2">
-            <Button tone="primary" label={gt("Add environment")} onPress={onAdd} />
+            <Button tone="primary" label={gt`Add environment`} onPress={onAdd} />
           </View>
         ) : null}
       </View>
@@ -62,6 +70,7 @@ export function LocalEnvironmentList({
           <ConnectionEnvironmentRow
             environment={environment}
             expanded={expandedId === environment.environmentId}
+            draftUrl={draftUrls?.[environment.environmentId]}
             onToggle={() => onToggle(environment.environmentId)}
             {...rowActions}
           />

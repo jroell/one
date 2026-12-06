@@ -1,4 +1,4 @@
-import { T, useGT } from "gt-react";
+import { part, plural, T, useGT } from "gt-react";
 import { CheckIcon, CopyIcon } from "lucide-react";
 import { useRef, type ComponentProps } from "react";
 
@@ -69,7 +69,7 @@ export function MarkdownTable({
     onError: (cause, format) =>
       reportMarkdownActionFailure({ operation: "copy-table", format }, cause),
   });
-  const copyLabel = copied ? gt("Copied") : gt("Copy table");
+  const copyLabel = copied ? gt`Copied` : gt`Copy table`;
   // Insecure origins (plain http over a LAN or tailnet) have no async clipboard for images.
   const canCopyPng =
     typeof ClipboardItem !== "undefined" && typeof navigator.clipboard?.write === "function";
@@ -112,10 +112,7 @@ export function MarkdownTable({
         </span>
         {shape ? (
           <span data-one-table-caption="">
-            {gt(
-              "{rows, plural, one {# row} other {# rows}} · {columns, plural, one {# column} other {# columns}}",
-              { rows: shape.rows, columns: shape.columns },
-            )}
+            {gt`${plural({ rows: shape.rows }, { one: part`${{ rows: shape.rows }} row`, other: part`${{ rows: shape.rows }} rows` })} · ${plural({ columns: shape.columns }, { one: part`${{ columns: shape.columns }} column`, other: part`${{ columns: shape.columns }} columns` })}`}
           </span>
         ) : null}
         <Menu>

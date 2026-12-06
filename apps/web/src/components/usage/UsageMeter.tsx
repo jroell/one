@@ -38,7 +38,7 @@ export function LimitMeter({
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={remaining}
-      aria-valuetext={gt("{remaining}% left", { remaining })}
+      aria-valuetext={gt`${{ remaining }}% left`}
       className="usage-meter"
       data-state={state}
       style={style}
@@ -65,15 +65,13 @@ export function LimitMeter({
           </TooltipTrigger>
           <TooltipPopup side="top">
             <div className="flex flex-col gap-0.5">
-              <span className="text-foreground">
-                {gt("Even pace: {timeLeft}% left by now", { timeLeft })}
-              </span>
+              <span className="text-foreground">{gt`Even pace: ${{ timeLeft }}% left by now`}</span>
               <span className="text-muted-foreground">
                 <T>The line is where even spending would be.</T>
               </span>
               {gap ? (
                 <span className="text-warning-foreground">
-                  {gt("Behind even pace by {gap}%", { gap: gap.to - gap.from })}
+                  {gt`Behind even pace by ${{ gap: gap.to - gap.from }}%`}
                 </span>
               ) : null}
             </div>

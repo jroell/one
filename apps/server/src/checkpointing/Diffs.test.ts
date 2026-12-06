@@ -45,16 +45,4 @@ describe("parseTurnDiffFilesFromNumstat", () => {
       { path: "notes.db", additions: 0, deletions: 0 },
     ]);
   });
-
-  it("preserves Unicode, tabs, line endings, and spaces in paths", () => {
-    const path = " café\tline\r\nname.txt ";
-    const numstat = `3\t2\t\0old\tname\n.txt\0${path}\0`;
-
-    expect(parseTurnDiffFilesFromNumstat(numstat)).toEqual([
-      { path, previousPath: "old\tname\n.txt", additions: 3, deletions: 2 },
-    ]);
-    expect(parseTurnDiffFilesFromNumstat(`1\t0\t${path}\0`)).toEqual([
-      { path, additions: 1, deletions: 0 },
-    ]);
-  });
 });

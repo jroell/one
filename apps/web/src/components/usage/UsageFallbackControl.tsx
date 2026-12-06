@@ -103,15 +103,8 @@ export function UsageFallbackControl({
       <>
         <p className="usage-fallback-text" role="status">
           {resets
-            ? gt("New threads use {to} until {from} resets on {resets}.", {
-                to: nameOf(undoable.selection),
-                from,
-                resets,
-              })
-            : gt("New threads use {to} until {from} resets.", {
-                to: nameOf(undoable.selection),
-                from,
-              })}
+            ? gt`New threads use ${{ to: nameOf(undoable.selection) }} until ${{ from }} resets on ${{ resets }}.`
+            : gt`New threads use ${{ to: nameOf(undoable.selection) }} until ${{ from }} resets.`}
         </p>
         <Button
           variant="ghost-muted"
@@ -119,27 +112,24 @@ export function UsageFallbackControl({
           disabled={pending || !canWrite}
           onClick={() => void write(undoable.previous, "undo")}
         >
-          {gt("Undo")}
+          {gt`Undo`}
         </Button>
       </>
     );
   } else if (offer.kind === "already") {
     content = (
       <p className="usage-fallback-text">
-        {gt("New threads use {to} while {from} is out of usage.", {
-          to: nameOf(offer.selection),
-          from,
-        })}
+        {gt`New threads use ${{ to: nameOf(offer.selection) }} while ${{ from }} is out of usage.`}
       </p>
     );
   } else if (offer.kind === "none") {
     content = (
       <p className="usage-fallback-text">
         {offer.reason === "none-signed-in"
-          ? gt("No other provider is signed in on this machine.")
+          ? gt`No other provider is signed in on this machine.`
           : offer.reason === "none-ready"
-            ? gt("No other signed-in provider is ready.")
-            : gt("No other signed-in provider has usage left.")}
+            ? gt`No other signed-in provider is ready.`
+            : gt`No other signed-in provider has usage left.`}
       </p>
     );
   } else {
@@ -152,11 +142,8 @@ export function UsageFallbackControl({
         onClick={() => void write(offer.selection, "set")}
       >
         {failed === "set"
-          ? gt("Retry")
-          : gt("Use {to} until {from} resets", {
-              to: resolveProviderInstanceDisplayName(offer.provider),
-              from,
-            })}
+          ? gt`Retry`
+          : gt`Use ${{ to: resolveProviderInstanceDisplayName(offer.provider) }} until ${{ from }} resets`}
       </Button>
     );
   }
@@ -173,8 +160,8 @@ export function UsageFallbackControl({
       {failed ? (
         <p className="usage-fallback-text" role="alert">
           {failed === "set"
-            ? gt("Could not change the fallback model.")
-            : gt("Could not undo the fallback model.")}
+            ? gt`Could not change the fallback model.`
+            : gt`Could not undo the fallback model.`}
         </p>
       ) : null}
       {content}

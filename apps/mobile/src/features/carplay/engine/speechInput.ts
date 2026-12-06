@@ -74,9 +74,9 @@ export function createOpenAiPcmTranscriber(options: {
       });
       if (!response.ok) {
         throw new Error(
-          m(msg("OpenAI could not transcribe that ({status}). Check the OpenAI key in setup."), {
-            status: response.status,
-          }),
+          m(
+            msg`OpenAI could not transcribe that (${{ status: response.status }}). Check the OpenAI key in setup.`,
+          ),
         );
       }
       const json = (await response.json()) as { readonly text?: unknown };

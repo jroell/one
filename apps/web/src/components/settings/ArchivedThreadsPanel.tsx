@@ -36,14 +36,14 @@ const ARCHIVE_ACTIONS = [
   {
     action: "unarchive",
     label: msg("Unarchive"),
-    threadLabel: msg("Unarchive {title}"),
+    threadLabel: ({ title }: { title: string }) => msg`Unarchive ${{ title }}`,
     failureTitle: msg("Failed to unarchive thread"),
     Icon: ArchiveX,
   },
   {
     action: "delete",
-    label: msg("Delete", { $context: "verb, deletes a thread" }),
-    threadLabel: msg("Delete {title}"),
+    label: msg({ context: "verb, deletes a thread" })`Delete`,
+    threadLabel: ({ title }: { title: string }) => msg`Delete ${{ title }}`,
     failureTitle: msg("Failed to delete thread"),
     Icon: Trash2Icon,
   },
@@ -213,7 +213,7 @@ export function ArchivedThreadsPanel() {
         description:
           error instanceof Error
             ? (thrownErrorMessage(error, resolveMessage) ?? error.message)
-            : gt("An error occurred."),
+            : gt`An error occurred.`,
       }),
     );
   };
@@ -262,7 +262,7 @@ export function ArchivedThreadsPanel() {
       if (clicked === "unarchive" || clicked === "delete")
         await handleThreadAction(clicked, thread);
     });
-    reportFailure(result, gt("Archived thread action failed"));
+    reportFailure(result, gt`Archived thread action failed`);
   };
 
   const renderRow = (thread: ArchivedThread) => {
@@ -301,7 +301,7 @@ export function ArchivedThreadsPanel() {
                     type="button"
                     variant={action === "delete" ? "destructive-outline" : "outline"}
                     size="icon-sm"
-                    aria-label={m(threadLabel, { title: thread.title })}
+                    aria-label={m(threadLabel({ title: thread.title }))}
                     disabled={pendingKeys.has(threadKey)}
                     onClick={() => void handleThreadAction(action, thread)}
                   />
@@ -335,30 +335,28 @@ export function ArchivedThreadsPanel() {
               icon={isLoadingArchive ? undefined : <ArchiveIcon />}
               title={
                 isLoadingArchive
-                  ? gt("Loading archived threads")
+                  ? gt`Loading archived threads`
                   : archiveError
-                    ? gt("Could not load archived threads")
-                    : gt("No archived threads")
+                    ? gt`Could not load archived threads`
+                    : gt`No archived threads`
               }
               description={
                 isLoadingArchive
-                  ? gt("Checking connected environments.")
+                  ? gt`Checking connected environments.`
                   : (archiveError ??
-                    gt(
-                      "Archive a thread from its menu in the sidebar to set it aside. It waits here until you restore it.",
-                    ))
+                    gt`Archive a thread from its menu in the sidebar to set it aside. It waits here until you restore it.`)
               }
               preview={
                 isLoadingArchive || archiveError ? undefined : (
                   <ArchiveGhost
                     rows={[
                       {
-                        title: gt("Fix flaky checkout test"),
-                        meta: gt("Archived 3 days ago"),
+                        title: gt`Fix flaky checkout test`,
+                        meta: gt`Archived 3 days ago`,
                       },
                       {
-                        title: gt("Try the new export"),
-                        meta: gt("Archived last month"),
+                        title: gt`Try the new export`,
+                        meta: gt`Archived last month`,
                       },
                     ]}
                   />

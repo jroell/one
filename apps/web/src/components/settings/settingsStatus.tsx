@@ -40,15 +40,15 @@ export function SettingsStatusChip({
 }) {
   const gt = useGT();
   const label = {
-    ready: gt("Ready", { $context: "status chip: it works" }),
-    attention: gt("Needs attention"),
-    failed: gt("Failed"),
-    off: gt("Off", { $context: "status chip: switched off" }),
-    soon: gt("Coming soon"),
-    connecting: gt("Connecting…"),
-    inUse: gt("In use", { $context: "status chip: this is the one being used now" }),
-    desktopOnly: gt("Desktop only"),
-    checking: gt("Checking", { $context: "status chip: the server has not reported yet" }),
+    ready: gt({ context: "status chip: it works" })`Ready`,
+    attention: gt`Needs attention`,
+    failed: gt`Failed`,
+    off: gt({ context: "status chip: switched off" })`Off`,
+    soon: gt`Coming soon`,
+    connecting: gt`Connecting…`,
+    inUse: gt({ context: "status chip: this is the one being used now" })`In use`,
+    desktopOnly: gt`Desktop only`,
+    checking: gt({ context: "status chip: the server has not reported yet" })`Checking`,
   }[status];
   return (
     <Badge

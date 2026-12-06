@@ -14,14 +14,14 @@ export function SidebarSearchEmpty({
     <div className="flex flex-col items-center gap-2 px-2 py-6 text-center text-xs text-sidebar-muted-foreground">
       <p role="status">
         {status === "pending"
-          ? gt("Searching thread messages…")
+          ? gt`Searching thread messages…`
           : status === "failed"
-            ? gt("Couldn't search thread messages")
-            : gt("No threads found")}
+            ? gt`Couldn't search thread messages`
+            : gt`No threads found`}
       </p>
       {status === "pending" ? null : (
         <Button size="xs" variant="outline" onClick={onClear}>
-          {gt("Clear search")}
+          {gt`Clear search`}
         </Button>
       )}
     </div>

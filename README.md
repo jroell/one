@@ -72,7 +72,7 @@ One runs the coding agents installed on your machine and puts every thread behin
   <tr>
     <td width="50%" valign="top">
       <h3>Multi-agent orchestration</h3>
-      Switch providers or models mid-thread without losing context. Run Claude Code, Codex, Cursor, OpenCode, Grok Build, Antigravity, Kiro, Pi, Muse Code, fx, and any ACP agent side by side instead of babysitting six terminal tabs.
+      Switch providers or models mid-thread without losing context. Run Claude Code, Codex, OpenCode, Grok Build, Antigravity, Kiro, Pi, Muse Code, fx, and any ACP agent side by side instead of babysitting six terminal tabs.
     </td>
     <td width="50%" valign="top">
       <h3>Bring your own subscriptions</h3>
@@ -130,7 +130,7 @@ flowchart LR
   end
 
   subgraph Agents["Local & ACP Agent CLIs"]
-    A1["Claude Code / Codex / Cursor"]
+    A1["Claude Code / Codex"]
     A2["OpenCode / Grok Build / Antigravity"]
     A3["Kiro / Pi / Muse Code / fx / ACP Registry"]
   end

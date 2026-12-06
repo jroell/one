@@ -267,16 +267,14 @@ function ActiveVoiceStage({
   const answerId = answer?.id ?? null;
   const answerRunId = answer?.runId ?? null;
   const engines = useSpeechEngines();
-  const tookTooLong = gt("Voice input took too long");
-  const notSent = gt("The question was not sent");
-  const sentToSideChat = gt("That went to a side chat, so there is no reply to read here");
+  const tookTooLong = gt`Voice input took too long`;
+  const notSent = gt`The question was not sent`;
+  const sentToSideChat = gt`That went to a side chat, so there is no reply to read here`;
   const notices = {
-    notAccepted: gt("The question was not accepted in time"),
-    held: gt("The question is held in the queue, so there is no reply to read yet"),
-    lost: gt("The reply is no longer available"),
-    disconnected: gt(
-      "Lost the connection. Your question was sent; the answer will appear in the thread.",
-    ),
+    notAccepted: gt`The question was not accepted in time`,
+    held: gt`The question is held in the queue, so there is no reply to read yet`,
+    lost: gt`The reply is no longer available`,
+    disconnected: gt`Lost the connection. Your question was sent; the answer will appear in the thread.`,
   };
   const latest = useRef({
     bridge,
@@ -352,8 +350,8 @@ function ActiveVoiceStage({
       draftToastShownRef.current = true;
       toastManager.add({
         type: "info",
-        title: gt("Voice chat ended"),
-        description: gt("The composer still holds a message. Send or clear it, then start again."),
+        title: gt`Voice chat ended`,
+        description: gt`The composer still holds a message. Send or clear it, then start again.`,
       });
     }
     dispatchVoiceSession({ type: "stop" });
@@ -467,12 +465,12 @@ function ActiveVoiceStage({
         toastManager.add({
           id: "voice-chat-ended-no-input",
           type: "info",
-          title: gt("Voice chat ended"),
-          description: gt("Voice input is no longer available."),
+          title: gt`Voice chat ended`,
+          description: gt`Voice input is no longer available.`,
           ...(stalled
             ? {
                 actionProps: {
-                  children: gt("Open Voice settings"),
+                  children: gt`Open Voice settings`,
                   onClick: () => openVoiceSettings(stalled, "voice-chat-ended-no-input"),
                 },
               }
@@ -1114,24 +1112,24 @@ function ActiveVoiceStage({
                   : "listening"
         : "thinking";
   const status = micFailed
-    ? gt("Voice input stopped")
+    ? gt`Voice input stopped`
     : waitingForThread
-      ? gt("Waiting for the current reply")
+      ? gt`Waiting for the current reply`
       : unavailable
-        ? gt("Voice input is not available")
+        ? gt`Voice input is not available`
         : look === "interrupted"
-          ? gt("Interrupted")
+          ? gt`Interrupted`
           : look === "muted"
-            ? gt("Muted")
+            ? gt`Muted`
             : look === "notice"
-              ? gt("Connection lost")
+              ? gt`Connection lost`
               : stage === "listening"
                 ? preparing
-                  ? gt("Getting the microphone ready")
-                  : gt("Listening")
+                  ? gt`Getting the microphone ready`
+                  : gt`Listening`
                 : stage === "speaking"
-                  ? gt("Speaking")
-                  : gt("Thinking");
+                  ? gt`Speaking`
+                  : gt`Thinking`;
   const waitingCaption = session.heard || bridge.heard;
   const caption =
     stage === "listening"
@@ -1148,13 +1146,13 @@ function ActiveVoiceStage({
   const orbLabel =
     stage === "listening"
       ? muted
-        ? gt("Unmute microphone")
-        : gt("Send what I said")
+        ? gt`Unmute microphone`
+        : gt`Send what I said`
       : stage === "speaking"
         ? isNotice
-          ? gt("Dismiss and listen")
-          : gt("Stop reading and listen")
-        : gt("Waiting for the reply");
+          ? gt`Dismiss and listen`
+          : gt`Stop reading and listen`
+        : gt`Waiting for the reply`;
   const orbAction =
     stage === "listening"
       ? muted

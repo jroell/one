@@ -126,6 +126,7 @@ import {
   buildProviderEnvironmentOptions,
   buildProviderInstanceOverridePatch,
   classifyProviderEnvironmentAccess,
+  compareProviderEnvironmentBaseOrder,
   isProviderSettingsEnvironmentAvailable,
   type ProviderEnvironmentAccess,
   type ProviderOperateAccess,
@@ -215,7 +216,7 @@ function ProviderLastChecked({ environmentId }: { environmentId: EnvironmentId }
           ago
         </T>
       ) : (
-        gt("Checked {time}", { time: lastCheckedRelative.value })
+        gt`Checked ${{ time: lastCheckedRelative.value }}`
       )}
     </span>
   );
@@ -288,14 +289,14 @@ function EnvironmentUnavailablePlaceholder({
   const m = useMessages();
   const isLoading = access.kind === "loading";
   const title = isLoading
-    ? gt("Loading provider settings")
+    ? gt`Loading provider settings`
     : access.kind === "error"
-      ? gt("Could not connect to this device")
-      : gt("Provider settings are unavailable");
+      ? gt`Could not connect to this device`
+      : gt`Provider settings are unavailable`;
   const description = isLoading
     ? access.reason === "permissions"
-      ? gt("Checking what this session is allowed to change.")
-      : gt("Waiting for {environment}''s configuration.", { environment: environment.label })
+      ? gt`Checking what this session is allowed to change.`
+      : gt`Waiting for ${{ environment: environment.label }}'s configuration.`
     : connectionStatusTitle(environment.connection, m);
   const error = isLoading ? null : connectionErrorText(environment.connection, m);
   // Wedged devices can remain here indefinitely; a spinner would continuously repaint.
@@ -373,12 +374,16 @@ function ProviderSettingsPanelContent(target: ProviderSettingsTarget) {
       connectionPhase: selectedEnvironment.connection.phase,
       hasServerConfig: selectedEnvironment.serverConfig !== null,
     });
-  const searchableEnvironmentId = options.find((environment) =>
-    isProviderSettingsEnvironmentAvailable({
-      connectionPhase: environment.connection.phase,
-      hasServerConfig: environment.serverConfig !== null,
-    }),
-  )?.environmentId;
+  const searchableEnvironmentId = options
+    .filter((environment) =>
+      isProviderSettingsEnvironmentAvailable({
+        connectionPhase: environment.connection.phase,
+        hasServerConfig: environment.serverConfig !== null,
+      }),
+    )
+    .toSorted((left, right) =>
+      compareProviderEnvironmentBaseOrder(left, right, primaryEnvironmentId),
+    )[0]?.environmentId;
   let searchRedirectEnvironmentId: EnvironmentId | undefined;
   {
     if (
@@ -403,7 +408,7 @@ function ProviderSettingsPanelContent(target: ProviderSettingsTarget) {
     !target.scoped && !onlyPrimaryDevice && options.length > 0 ? (
       <ScrollArea radius="none" hideScrollbars scrollFade className="h-11 min-w-0 flex-1">
         <ToggleGroup
-          aria-label={gt("Devices")}
+          aria-label={gt`Devices`}
           variant="segmented"
           className="my-2"
           value={effectiveEnvironmentId ? [effectiveEnvironmentId] : []}
@@ -456,20 +461,18 @@ function ProviderSettingsPanelContent(target: ProviderSettingsTarget) {
         <ProviderSettingsPlaceholder
           deviceTabs={deviceTabs}
           icon={<EnvironmentMachineIcon kind={resolveEnvironmentMachineKind(null)} />}
-          title={gt("Device unavailable")}
-          description={gt(
-            "Reconnect this device to set up its provider, or select another device.",
-          )}
+          title={gt`Device unavailable`}
+          description={gt`Reconnect this device to set up its provider, or select another device.`}
         />
       ) : null}
       {options.length === 0 && !targetEnvironmentMissing ? (
         <ProviderSettingsPlaceholder
           icon={<EnvironmentMachineIcon kind={resolveEnvironmentMachineKind(null)} />}
-          title={isReady ? gt("No connected devices") : gt("Loading devices")}
+          title={isReady ? gt`No connected devices` : gt`Loading devices`}
           description={
             isReady
-              ? gt("Connect an execution environment before configuring providers.")
-              : gt("Reading connected execution environments.")
+              ? gt`Connect an execution environment before configuring providers.`
+              : gt`Reading connected execution environments.`
           }
         />
       ) : null}
@@ -659,8 +662,8 @@ function EnvironmentProviderSettingsBody({
         if (result._tag === "Success" && !result.value.accepted) {
           toastManager.add({
             type: "warning",
-            title: gt("Authentication request expired"),
-            description: gt("Refresh the provider and start the authentication flow again."),
+            title: gt`Authentication request expired`,
+            description: gt`Refresh the provider and start the authentication flow again.`,
           });
           return;
         }
@@ -668,11 +671,11 @@ function EnvironmentProviderSettingsBody({
           const error = squashAtomCommandFailure(result);
           toastManager.add({
             type: "error",
-            title: gt("Could not continue authentication"),
+            title: gt`Could not continue authentication`,
             description:
               error instanceof Error
                 ? (thrownErrorMessage(error, resolveNow) ?? error.message)
-                : gt("The authentication request expired."),
+                : gt`The authentication request expired.`,
           });
         }
       });
@@ -744,13 +747,11 @@ function EnvironmentProviderSettingsBody({
         toastManager.add(
           stackedThreadToast({
             type: "error",
-            title: gt("Could not update {provider}", {
-              provider: PROVIDER_DISPLAY_NAMES[candidate.driver] ?? candidate.driver,
-            }),
+            title: gt`Could not update ${{ provider: PROVIDER_DISPLAY_NAMES[candidate.driver] ?? candidate.driver }}`,
             description:
               error instanceof Error
                 ? (errorDisplayMessage(error, resolveNow) ?? error.message)
-                : gt("The provider update command could not be started."),
+                : gt`The provider update command could not be started.`,
           }),
         );
       }
@@ -867,7 +868,7 @@ function EnvironmentProviderSettingsBody({
     selectedRow === null
       ? null
       : providerInstanceName(selectedRow.explicitInstance ?? { driver: selectedRow.driver }),
-    gt("Its account, setup, runtime and models on this device."),
+    gt`Its account, setup, runtime and models on this device.`,
     backToList,
     selectedRow !== null && String(selectedRow.driver) === "codex" ? "codex-provider" : undefined,
   );
@@ -901,10 +902,8 @@ function EnvironmentProviderSettingsBody({
   const deleteInstance = useStableCallback(
     async (instanceId: ProviderInstanceId, instance: ProviderInstanceConfig) => {
       const confirmed = await confirmProviderInstanceRemoval(
-        gt("Remove the {provider} provider instance?", {
-          provider: providerInstanceName(instance),
-        }),
-        gt("Remove instance"),
+        gt`Remove the ${{ provider: providerInstanceName(instance) }} provider instance?`,
+        gt`Remove instance`,
       );
       if (!confirmed) return;
       const updateResult = await persistProviderInstance({
@@ -915,11 +914,11 @@ function EnvironmentProviderSettingsBody({
         const error = squashAtomCommandFailure(updateResult);
         toastManager.add({
           type: "error",
-          title: gt("Could not delete provider instance"),
+          title: gt`Could not delete provider instance`,
           description:
             error instanceof Error
               ? (thrownErrorMessage(error, resolveNow) ?? error.message)
-              : gt("The settings update failed."),
+              : gt`The settings update failed.`,
         });
         return;
       }
@@ -938,11 +937,11 @@ function EnvironmentProviderSettingsBody({
         const error = squashAtomCommandFailure(uninstallResult);
         toastManager.add({
           type: "warning",
-          title: gt("Provider deleted, but managed files remain"),
+          title: gt`Provider deleted, but managed files remain`,
           description:
             error instanceof Error
               ? (thrownErrorMessage(error, resolveNow) ?? error.message)
-              : gt("Managed binary cleanup failed."),
+              : gt`Managed binary cleanup failed.`,
         });
       }
     },
@@ -955,11 +954,9 @@ function EnvironmentProviderSettingsBody({
       resolveProviderInstanceEnabled(instance) &&
       !resolveProviderInstanceEnabled({ driver: driverKind });
     const confirmed = await confirmProviderInstanceRemoval(
-      gt("Reset the {provider} provider to its defaults?", {
-        provider: providerInstanceName(instance),
-      }),
-      gt("Reset provider"),
-      turnsOff ? ` ${gt("It will also be turned off.")}` : "",
+      gt`Reset the ${{ provider: providerInstanceName(instance) }} provider to its defaults?`,
+      gt`Reset provider`,
+      turnsOff ? ` ${gt`It will also be turned off.`}` : "",
     );
     if (!confirmed) return;
     const result = await persistProviderInstance({ operation: "remove", instanceId });
@@ -967,11 +964,11 @@ function EnvironmentProviderSettingsBody({
       const error = squashAtomCommandFailure(result);
       toastManager.add({
         type: "error",
-        title: gt("Could not reset provider instance"),
+        title: gt`Could not reset provider instance`,
         description:
           error instanceof Error
             ? (thrownErrorMessage(error, resolveNow) ?? error.message)
-            : gt("The settings update failed."),
+            : gt`The settings update failed.`,
       });
     }
   });
@@ -1052,11 +1049,8 @@ function EnvironmentProviderSettingsBody({
   const readOnlyNotice = readOnly ? (
     <SettingsGroup divided={false} className="overflow-hidden">
       <SettingsRow
-        title={gt("Limited permissions")}
-        description={gt(
-          "This session can view {environment}''s providers but can't change their settings.",
-          { environment: environmentLabel },
-        )}
+        title={gt`Limited permissions`}
+        description={gt`This session can view ${{ environment: environmentLabel }}'s providers but can't change their settings.`}
       />
     </SettingsGroup>
   ) : null;
@@ -1110,7 +1104,7 @@ function EnvironmentProviderSettingsBody({
                   </span>
                   <span className="hidden min-w-0 truncate sm:inline">
                     {isRefreshingProviders ? (
-                      gt("Refreshing providers")
+                      gt`Refreshing providers`
                     ) : (
                       <ProviderLastChecked environmentId={environmentId} />
                     )}
@@ -1134,12 +1128,12 @@ function EnvironmentProviderSettingsBody({
           <div className="divide-y divide-border/50">
             {targetInstanceMissing ? (
               <p className="px-3 py-3 text-sm text-(--settings-description) sm:px-4">
-                {gt("This provider instance is no longer available on this device.")}
+                {gt`This provider instance is no longer available on this device.`}
               </p>
             ) : null}
             {rows.length === 0 && !targetInstanceMissing ? (
               <p className="px-3 py-3 text-sm text-(--settings-description) sm:px-4">
-                {gt("No providers configured.")}
+                {gt`No providers configured.`}
               </p>
             ) : null}
             {rows.map((row) => renderProviderInstance(row, "list"))}
@@ -1176,22 +1170,18 @@ function EnvironmentProviderSettingsBody({
         />
       ) : null}
 
-      <SettingsSection title={gt("Advanced")}>
+      <SettingsSection title={gt`Advanced`}>
         <SettingsRow
           id={searchableSetting("provider-health-check-interval").id}
           title={
             <span className="inline-flex items-center gap-1.5">
               {searchableSetting("provider-health-check-interval").title}
               <PolicyTooltip>
-                {gt(
-                  "This interval is configured here, then the shared Background activity policy decides whether provider probes may run when the timer fires. Custom intervals appear as Advanced in Maintenance settings.",
-                )}
+                {gt`This interval is configured here, then the shared Background activity policy decides whether provider probes may run when the timer fires. Custom intervals appear as Advanced in Maintenance settings.`}
               </PolicyTooltip>
             </span>
           }
-          description={gt(
-            "Refresh provider status, versions, and models in the background. Set to 0 to disable.",
-          )}
+          description={gt`Refresh provider status, versions, and models in the background. Set to 0 to disable.`}
           resetAction={
             providerHealthRefreshIntervalSeconds !== defaultProviderHealthRefreshIntervalSeconds ? (
               <span
@@ -1199,7 +1189,7 @@ function EnvironmentProviderSettingsBody({
                 className={!canWriteSettings ? "opacity-50" : undefined}
               >
                 <SettingResetButton
-                  ariaLabel={gt("Reset provider health check interval to default")}
+                  ariaLabel={gt`Reset provider health check interval to default`}
                   onClick={() =>
                     updateSettings(
                       backgroundActivityOverrideSettings(
@@ -1224,9 +1214,9 @@ function EnvironmentProviderSettingsBody({
             >
               <IntervalSecondsField
                 labels={{
-                  decrease: gt("Decrease provider health check interval"),
-                  input: gt("Provider health check interval in seconds"),
-                  increase: gt("Increase provider health check interval"),
+                  decrease: gt`Decrease provider health check interval`,
+                  input: gt`Provider health check interval in seconds`,
+                  increase: gt`Increase provider health check interval`,
                 }}
                 value={providerHealthRefreshIntervalSeconds}
                 min={0}
@@ -1459,10 +1449,8 @@ function ProviderInstanceRow({
           driver === "cursor" &&
           liveProvider?.setup?.canAuthenticate === false ? (
           <SettingsRow
-            title={gt("Grok Build account")}
-            description={gt(
-              "Using CURSOR_API_KEY. Remove it from this provider's environment to use browser sign-in.",
-            )}
+            title={gt`Grok Build account`}
+            description={gt`Using CURSOR_API_KEY. Remove it from this provider's environment to use browser sign-in.`}
           />
         ) : null
       }
@@ -1475,9 +1463,7 @@ function ProviderInstanceRow({
       headerAction={
         mode === "editor" && isDefault && isDirty ? (
           <SettingResetButton
-            ariaLabel={gt("Reset {provider} provider settings to default", {
-              provider: resetLabel,
-            })}
+            ariaLabel={gt`Reset ${{ provider: resetLabel }} provider settings to default`}
             onClick={() => actions.resetDefaultInstance(driver)}
           />
         ) : null

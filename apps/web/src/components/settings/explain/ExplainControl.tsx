@@ -80,7 +80,7 @@ function ExplainPopover({
   const reasonId = useId();
   const topic = explainTopic(topicId);
   const docsUrl = explainDocsUrl(topic);
-  const label = gt("What is this?");
+  const label = gt`What is this?`;
   // An answered topic reopens its thread, and the button says so.
   const reopens = availability.ok && "reopens" in availability && availability.reopens === true;
 
@@ -105,7 +105,7 @@ function ExplainPopover({
             returnTo: {
               href: router.state.location.href,
               // Names the page; the way back returns to Settings on that page.
-              label: returnLabel ?? pageTitle ?? gt("Settings"),
+              label: returnLabel ?? pageTitle ?? gt`Settings`,
             },
           }),
     };
@@ -119,7 +119,7 @@ function ExplainPopover({
       (error: unknown) => {
         // The person stays in Settings, with the reason in front of them.
         setAsking(false);
-        setFailure(error instanceof Error ? error.message : gt("Asking One did not work."));
+        setFailure(error instanceof Error ? error.message : gt`Asking One did not work.`);
       },
     );
   };
@@ -128,21 +128,17 @@ function ExplainPopover({
   const parts: ReactNode[] = [];
   if (whenToUse) {
     parts.push(
-      <PartList key="use" label={gt("Use it when")} items={whenToUse.map((item) => m(item))} />,
+      <PartList key="use" label={gt`Use it when`} items={whenToUse.map((item) => m(item))} />,
     );
   }
   if (skipWhen) {
     parts.push(
-      <PartList key="skip" label={gt("Skip it when")} items={skipWhen.map((item) => m(item))} />,
+      <PartList key="skip" label={gt`Skip it when`} items={skipWhen.map((item) => m(item))} />,
     );
   }
   if (youWillNeed) {
     parts.push(
-      <PartList
-        key="need"
-        label={gt("You will need")}
-        items={youWillNeed.map((item) => m(item))}
-      />,
+      <PartList key="need" label={gt`You will need`} items={youWillNeed.map((item) => m(item))} />,
     );
   }
   const hasDetail = Boolean(topic.terms) || parts.length > 0;
@@ -193,10 +189,10 @@ function ExplainPopover({
                 onClick={ask}
               >
                 {asking
-                  ? gt("Opening a conversation…")
+                  ? gt`Opening a conversation…`
                   : reopens
-                    ? gt("Continue with One")
-                    : gt("Ask One about this")}
+                    ? gt`Continue with One`
+                    : gt`Ask One about this`}
               </Button>
               {docsUrl === null ? null : (
                 <a
@@ -205,7 +201,7 @@ function ExplainPopover({
                   rel="noreferrer noopener"
                   className="rounded-sm text-xs text-(--settings-description) underline underline-offset-2 outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
                 >
-                  {gt("Read the docs")}
+                  {gt`Read the docs`}
                 </a>
               )}
             </div>
@@ -239,7 +235,7 @@ function ExplainPopover({
                   aria-hidden
                   className={cn("size-3.5 transition-transform", detailOpen && "rotate-90")}
                 />
-                {gt("More detail")}
+                {gt`More detail`}
               </button>
               {detailOpen ? (
                 <div id={detailId} data-explain-detail="" className="grid gap-3">

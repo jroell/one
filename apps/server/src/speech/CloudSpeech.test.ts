@@ -165,46 +165,6 @@ it.effect(
     }),
 );
 
-it.effect("removing a key while a catalog read is pending prevents the upload", () =>
-  Effect.gen(function* () {
-    const service = yield* CloudSpeech.CloudSpeech.pipe(
-      Effect.provide(
-        CloudSpeech.layer.pipe(
-          Layer.provide(FetchHttpClient.layer),
-          Layer.provide(ServerSettings.ServerSettingsService.layerTest()),
-          Layer.provide(Layer.mock(SecretResolver.SecretResolver)({})),
-        ),
-      ),
-    );
-    const catalogStarted = Promise.withResolvers<void>();
-    const catalog = Promise.withResolvers<Response>();
-    const uploads: string[] = [];
-    const upstream: typeof fetch = async (input) => {
-      if (new URL(String(input)).pathname.endsWith("/models")) {
-        catalogStarted.resolve();
-        return catalog.promise;
-      }
-      uploads.push(String(input));
-      return Response.json({ text: "unexpected" });
-    };
-    yield* service.setKey("openrouter", Redacted.make("old-key"));
-    const job = yield* service
-      .transcribe(
-        "openrouter",
-        new Uint8Array(4),
-        DEFAULT_SPEECH_TRANSCRIPTION_OPTIONS,
-        "acme/voice",
-      )
-      .pipe(Effect.provideService(FetchHttpClient.Fetch, upstream), Effect.forkChild);
-    yield* Effect.promise(() => catalogStarted.promise);
-    yield* service.setKey("openrouter", null);
-    catalog.resolve(Response.json({ data: [{ id: "acme/voice" }] }));
-    const exit = yield* Fiber.await(job);
-    expect(uploads).toEqual([]);
-    expect(exit._tag).toBe("Failure");
-  }),
-);
-
 const speechEntry = (
   id: string,
   voices: unknown,

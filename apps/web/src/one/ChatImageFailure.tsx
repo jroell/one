@@ -35,12 +35,12 @@ export function ChatImageFailure({
             <span className="one-chat-image-failure-caption">{caption}</span>
           ) : null}
           <span className="one-chat-image-failure-text" data-thread-find-ignore>
-            {detail ?? gt("The picture did not load")}
+            {detail ?? gt`The picture did not load`}
           </span>
         </span>
         {onRetry ? (
           <Button type="button" variant="outline" size="sm" onClick={onRetry}>
-            {gt("Retry")}
+            {gt`Retry`}
           </Button>
         ) : null}
       </span>

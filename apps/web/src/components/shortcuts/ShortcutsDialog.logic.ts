@@ -59,17 +59,17 @@ const NUMBERED_FAMILIES = [
     prefix: "thread.jump.",
     area: "thread",
     full: (first: string, last: string, resolve: MessageResolver) =>
-      resolve(msg("Thread: jump to thread {first} to {last}", { first, last })),
+      resolve(msg`Thread: jump to thread ${{ first }} to ${{ last }}`),
     short: (first: string, last: string, resolve: MessageResolver) =>
-      resolve(msg("Jump to thread {first} to {last}", { first, last })),
+      resolve(msg`Jump to thread ${{ first }} to ${{ last }}`),
   },
   {
     prefix: "modelPicker.jump.",
     area: "modelPicker",
     full: (first: string, last: string, resolve: MessageResolver) =>
-      resolve(msg("Model picker: jump to model {first} to {last}", { first, last })),
+      resolve(msg`Model picker: jump to model ${{ first }} to ${{ last }}`),
     short: (first: string, last: string, resolve: MessageResolver) =>
-      resolve(msg("Jump to model {first} to {last}", { first, last })),
+      resolve(msg`Jump to model ${{ first }} to ${{ last }}`),
   },
 ] as const;
 

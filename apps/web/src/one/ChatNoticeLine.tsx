@@ -1,4 +1,4 @@
-import { useGT } from "gt-react";
+import { part, plural, useGT } from "gt-react";
 import { CheckIcon, ChevronRightIcon, CopyIcon } from "lucide-react";
 import { use, useId, useState, type ReactNode } from "react";
 import * as DateTime from "effect/DateTime";
@@ -49,10 +49,8 @@ function ChatActionableNotice({ entry }: { readonly entry: WorkLogEntry }) {
     <ChatFailure
       headline={
         signIn !== null
-          ? gt("{server} could not start because it needs you to sign in.", {
-              server: signIn.server,
-            })
-          : gt("Something needs your attention.")
+          ? gt`${{ server: signIn.server }} could not start because it needs you to sign in.`
+          : gt`Something needs your attention.`
       }
       details={noticeText(entry)}
       warning={noticeLevel(entry) !== "error"}
@@ -115,12 +113,7 @@ function ChatSignInLine({ notices }: { readonly notices: ReadonlyArray<WorkLogEn
         onClick={() => setOpen((current) => !current)}
       >
         <span>
-          {gt(
-            "{count, plural, one {{count} tool needs sign-in} other {{count} tools need sign-in}}",
-            {
-              count: rows.length,
-            },
-          )}
+          {gt`${plural({ count: rows.length }, { one: part`${{ count: rows.length }} tool needs sign-in`, other: part`${{ count: rows.length }} tools need sign-in` })}`}
         </span>
         <ChevronRightIcon className="one-chat-notice-chevron size-3.5" aria-hidden />
       </button>
@@ -199,13 +192,13 @@ export function ChatFailure({
             data-scroll-anchor-ignore
             onClick={() => setOpen((current) => !current)}
           >
-            <span>{gt("Technical details")}</span>
+            <span>{gt`Technical details`}</span>
             <ChevronRightIcon className="one-chat-notice-chevron size-3.5" aria-hidden />
           </button>
           {open ? (
             <div id={bodyId} className="one-chat-notice-body">
               <p className="one-chat-notice-text">{details}</p>
-              <CopyDetailButton text={details} label={gt("Copy technical details")} />
+              <CopyDetailButton text={details} label={gt`Copy technical details`} />
             </div>
           ) : null}
         </>

@@ -11,9 +11,9 @@ export function SettingsNoEnvironments(props: { readonly detail: string }) {
   return (
     <EmptyState
       variant="plain"
-      title={gt("No environments connected")}
+      title={gt`No environments connected`}
       detail={props.detail}
-      actionLabel={gt("Add environment")}
+      actionLabel={gt`Add environment`}
       onAction={() => openSettings(navigation, "SettingsEnvironmentNew")}
     />
   );

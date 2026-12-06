@@ -27,15 +27,14 @@ export function UsageOverviewHeadline({
   readonly loading?: boolean;
 }) {
   const gt = useGT();
-  const parts = { provider, share, total, days };
   const sentence =
     metric === "tokens"
       ? days === 1
-        ? gt("{provider} did {share} of {total} tokens in the past 24 hours.", parts)
-        : gt("{provider} did {share} of {total} tokens in the last {days} days.", parts)
+        ? gt`${{ provider }} did ${{ share }} of ${{ total }} tokens in the past 24 hours.`
+        : gt`${{ provider }} did ${{ share }} of ${{ total }} tokens in the last ${{ days }} days.`
       : days === 1
-        ? gt("{provider} was {share} of {total} in the past 24 hours.", parts)
-        : gt("{provider} was {share} of {total} in the last {days} days.", parts);
+        ? gt`${{ provider }} was ${{ share }} of ${{ total }} in the past 24 hours.`
+        : gt`${{ provider }} was ${{ share }} of ${{ total }} in the last ${{ days }} days.`;
   return (
     <header className="usage-headline-block" data-loading={loading ? "" : undefined}>
       <h2 className="usage-headline">{sentence}</h2>
@@ -43,7 +42,7 @@ export function UsageOverviewHeadline({
         {loading ? (
           <>
             <WorkingArc size={12} />
-            {gt("Updating…")}
+            {gt`Updating…`}
           </>
         ) : null}
       </p>

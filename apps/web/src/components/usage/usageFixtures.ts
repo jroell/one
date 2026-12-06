@@ -73,6 +73,7 @@ export function status(
   return {
     environmentId: id as EnvironmentId,
     label: id,
+    pinned: false,
     isPending: false,
     canReadDiagnostics: true,
     accessRequests: [],

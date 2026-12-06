@@ -50,11 +50,11 @@ export function ExplainProviderFix({
             void router?.navigate({ to: "/settings/providers" });
           }}
         >
-          {gt("Open providers")}
+          {gt`Open providers`}
         </Button>
       ) : (
         <Button size="xs" variant="outline" disabled={busy} onClick={() => void turnOn()}>
-          {gt("Turn on {provider}", { provider: fix.name })}
+          {gt`Turn on ${{ provider: fix.name }}`}
         </Button>
       )}
     </div>

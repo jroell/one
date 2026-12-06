@@ -94,7 +94,7 @@ export function SettingsScopeNotice({
           const { primary, secondary } = environment
             ? settingsScopeEnvironmentLabels(environment, environments)
             : {
-                primary: member.environmentLabel ?? gt("Environment"),
+                primary: member.environmentLabel ?? gt`Environment`,
                 secondary: member.environmentId,
               };
           return {
@@ -118,13 +118,13 @@ export function SettingsScopeNotice({
               );
               return environment
                 ? settingsScopeEnvironmentLabels(environment, environments).primary
-                : (member?.environmentLabel ?? gt("this computer"));
+                : (member?.environmentLabel ?? gt`this computer`);
             })();
             return {
-              label: scratch ? gt("Scratch space on {machine}", { machine }) : group.displayName,
+              label: scratch ? gt`Scratch space on ${{ machine }}` : group.displayName,
               secondary: [
-                ...(scratch ? [gt("For chats without a project")] : []),
-                ...(group.archived ? [gt("Archived", { $context: "project state" })] : []),
+                ...(scratch ? [gt`For chats without a project`] : []),
+                ...(group.archived ? [gt({ context: "project state" })`Archived`] : []),
                 ...(projectGroups.some(
                   (other) =>
                     other.projectKey !== group.projectKey &&
@@ -156,7 +156,7 @@ export function SettingsScopeNotice({
               })
           : [
               {
-                label: gt("Open all environments"),
+                label: gt`Open all environments`,
                 icon: <LayersIcon aria-hidden className="size-4 shrink-0 text-muted-foreground" />,
                 search: {},
               },
@@ -211,10 +211,8 @@ export function SettingsScopeNotice({
     const empty = (
       <SettingsEmptyState
         icon={<FolderPlusIcon />}
-        title={gt("No projects yet")}
-        description={gt(
-          "A project is a folder with your code. Add one to start a thread in it, such as the repository you are working on.",
-        )}
+        title={gt`No projects yet`}
+        description={gt`A project is a folder with your code. Add one to start a thread in it, such as the repository you are working on.`}
         action={
           <Button onClick={() => openCommandPalette({ open: "add-project" })}>
             <PlusIcon />
@@ -229,7 +227,7 @@ export function SettingsScopeNotice({
       ) : (
         <div className="space-y-4">
           {empty}
-          <SettingsSection title={gt("Scratch space")}>{renderChoices(null)}</SettingsSection>
+          <SettingsSection title={gt`Scratch space`}>{renderChoices(null)}</SettingsSection>
         </div>
       );
     return inline ? body : <SettingsPageContainer>{body}</SettingsPageContainer>;
@@ -244,7 +242,7 @@ export function SettingsScopeNotice({
       </p>
       <div className="space-y-4">
         {withAddProject ? (
-          <SettingsSection title={gt("Your projects")} headerAction={addProject}>
+          <SettingsSection title={gt`Your projects`} headerAction={addProject}>
             {renderChoices(null)}
           </SettingsSection>
         ) : null}

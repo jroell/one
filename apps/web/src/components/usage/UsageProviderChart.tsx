@@ -63,7 +63,7 @@ function valueFor(
   return metric === "tokens" ? entry.totalTokens : entry.costUsd;
 }
 
-export function buildPeriodColumns(
+function buildPeriodColumns(
   periods: readonly string[],
   byPeriod: ReadonlyMap<string, DailyTotals | HourlyTotals>,
   metric: UsageChartMetric,
@@ -237,7 +237,7 @@ function bandValue(column: DayColumn, provider: UsageProviderKind) {
  * The bands of the stacked chart, biggest first. Providers with under 1% of the total fold into
  * one "Others" band on top, but only when at least two do: a lone minor provider keeps its name.
  */
-export function chartSeries(
+function chartSeries(
   providers: readonly UsageProviderKind[],
   columns: readonly DayColumn[],
   loadingProviders: ReadonlySet<UsageProviderKind>,
@@ -293,7 +293,7 @@ export interface BarSegment {
 }
 
 /** The stacked segments of one day's bar, bottom first. Series with nothing that day are left out. */
-export function barSegments(
+function barSegments(
   column: DayColumn,
   series: readonly ChartSeries[],
   max: number,
@@ -312,7 +312,7 @@ export function barSegments(
   }));
 }
 
-export function buildChart(
+function buildChart(
   periods: readonly string[],
   byPeriod: ReadonlyMap<string, DailyTotals | HourlyTotals>,
   metric: UsageChartMetric,
@@ -348,7 +348,7 @@ export function buildChart(
 }
 
 function seriesName(band: ChartSeries, gt: ReturnType<typeof useGT>): string {
-  return band.provider === null ? gt("Others") : PROVIDER_PRESENTATION[band.provider].label;
+  return band.provider === null ? gt`Others` : PROVIDER_PRESENTATION[band.provider].label;
 }
 
 function UsageChartTooltip({
@@ -385,7 +385,7 @@ function UsageChartTooltip({
         .filter((band) => seriesValue(band, column) > 0)
         .map((band) => {
           const presentation = band.provider === null ? null : PROVIDER_PRESENTATION[band.provider];
-          const bandLabel = presentation === null ? gt("Others") : presentation.label;
+          const bandLabel = presentation === null ? gt`Others` : presentation.label;
           return (
             <div key={band.key} className="flex items-center justify-between gap-3">
               <span className="flex items-center gap-1.5 text-muted-foreground">
@@ -458,12 +458,32 @@ function UsageChartPlot({
   // inside one period neither renders nor re-attaches observers; the keyboard's period has no
   // coordinates and is placed from the plot's current size each time. The keyboard's day is also
   // kept as an anchor: the pointer leaving the plot hands the tooltip back to it.
-  const [selected, setSelected] = useState<{
-    readonly index: number;
-    readonly by: "pointer" | "key";
-  } | null>(null);
+  const [selected, setSelected] = useState<
+    | { readonly by: "pointer"; readonly fraction: number }
+    | { readonly by: "key"; readonly index: number }
+    | null
+  >(null);
   const [keyIndex, setKeyIndex] = useState<number | null>(null);
-  const hoverIndex = selected?.index ?? null;
+  // A pointer selection keeps the pointer's x as a fraction of the plot, so a period change
+  // re-derives the hovered bucket instead of keeping the old index.
+  const periodAt = (fraction: number) =>
+    Math.min(
+      periods.length - 1,
+      Math.max(
+        0,
+        bars === undefined
+          ? Math.round(fraction * (periods.length - 1))
+          : Math.floor(fraction * periods.length),
+      ),
+    );
+  const hoverIndex =
+    selected === null
+      ? null
+      : selected.by === "key"
+        ? selected.index
+        : periods.length === 0
+          ? null
+          : periodAt(selected.fraction);
   const isOpen = selected !== null;
   // The tooltip leaves on the axis it arrived on, so it outlives the selection by its exit.
   const [shownTip, setShownTip] = useState<number | null>(null);
@@ -538,16 +558,11 @@ function UsageChartPlot({
     const localX = Math.min(bounds.width, Math.max(0, event.clientX - bounds.left));
     const localY = Math.min(bounds.height, Math.max(0, event.clientY - bounds.top));
     const fraction = localX / bounds.width;
-    const index =
-      bars === undefined
-        ? Math.round(fraction * (periods.length - 1))
-        : Math.floor(fraction * periods.length);
     pointerRef.current = { x: localX, y: localY };
-    const period = Math.min(periods.length - 1, Math.max(0, index));
     setSelected((current) =>
-      current?.index === period && current.by === "pointer"
+      current?.by === "pointer" && current.fraction === fraction
         ? current
-        : { index: period, by: "pointer" },
+        : { by: "pointer", fraction },
     );
     if (frameRef.current === 0) {
       frameRef.current = requestAnimationFrame(() => {
@@ -584,7 +599,7 @@ function UsageChartPlot({
               : null;
     if (next === null) return;
     event.preventDefault();
-    setSelected({ index: next, by: "key" });
+    setSelected({ by: "key", index: next });
     setKeyIndex(next);
   };
 
@@ -593,8 +608,7 @@ function UsageChartPlot({
   const announcement =
     keyPeriod === undefined || keyIndex === null
       ? ""
-      : gt("{period}: {values}. Total {total}", {
-          period: formatTooltipPeriod(keyPeriod),
+      : gt`${{ period: formatTooltipPeriod(keyPeriod) }}: ${{
           values: listFormat.format(
             series
               .filter((band) => seriesValue(band, columns[keyIndex]) > 0)
@@ -602,8 +616,7 @@ function UsageChartPlot({
                 (band) => `${seriesName(band, gt)} ${format(seriesValue(band, columns[keyIndex]))}`,
               ),
           ),
-          total: format(columns[keyIndex]?.total ?? 0),
-        });
+        }}. Total ${{ total: format(columns[keyIndex]?.total ?? 0) }}`;
 
   const hoveredPeriod = tipIndex === null ? undefined : periods[tipIndex];
 
@@ -614,8 +627,8 @@ function UsageChartPlot({
       aria-label={label}
       aria-description={
         unit === "hour"
-          ? gt("Use the left and right arrow keys to move between hours")
-          : gt("Use the left and right arrow keys to move between days")
+          ? gt`Use the left and right arrow keys to move between hours`
+          : gt`Use the left and right arrow keys to move between days`
       }
       tabIndex={0}
       className="usage-plot relative min-h-56 flex-1"
@@ -625,7 +638,7 @@ function UsageChartPlot({
           current?.by === "pointer"
             ? keyIndex === null
               ? null
-              : { index: keyIndex, by: "key" as const }
+              : { by: "key" as const, index: keyIndex }
             : current,
         );
       }}
@@ -757,11 +770,11 @@ export function UsageProviderChart({
   const chartLabel =
     resolution === "hour"
       ? metric === "tokens"
-        ? gt("Hourly processed tokens by provider")
-        : gt("Hourly cost by provider")
+        ? gt`Hourly processed tokens by provider`
+        : gt`Hourly cost by provider`
       : metric === "tokens"
-        ? gt("Daily processed tokens by provider")
-        : gt("Daily cost by provider");
+        ? gt`Daily processed tokens by provider`
+        : gt`Daily cost by provider`;
   // 30 discrete days read as stacked bars; only the 24 hours stay a continuous area.
   const bars =
     resolution === "day"
@@ -890,7 +903,7 @@ export function UsageProviderChart({
           <caption>{chartLabel}</caption>
           <thead>
             <tr>
-              <th scope="col">{resolution === "hour" ? gt("Hour") : gt("Day")}</th>
+              <th scope="col">{resolution === "hour" ? gt`Hour` : gt`Day`}</th>
               {providers.map((provider) => (
                 <th key={provider} scope="col">
                   {PROVIDER_PRESENTATION[provider].label}

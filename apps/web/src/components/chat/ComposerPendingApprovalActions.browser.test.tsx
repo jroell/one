@@ -9,7 +9,6 @@ it("offers Decline and Approve as buttons and names what each extra choice does"
   const respond = vi.fn().mockResolvedValue(undefined);
   await using _screen = await render(
     <ComposerPendingApprovalActions
-      presentation="inline"
       requestId={RuntimeRequestId.make("approval")}
       isResponding={false}
       canRespond

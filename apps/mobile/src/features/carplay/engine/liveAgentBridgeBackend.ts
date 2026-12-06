@@ -50,7 +50,7 @@ function statusBadgeLabel(status: BridgeThreadStatus, pendingApprovalCount: numb
     case "needs_approval":
       return pendingApprovalCount === 1
         ? m(msg("Needs approval"))
-        : m(msg("{count} Approvals"), { count: pendingApprovalCount });
+        : m(msg`${{ count: pendingApprovalCount }} Approvals`);
     case "running":
       return m(msg("Running"));
     case "error":
@@ -67,9 +67,7 @@ function summarizeApprovalKind(request: {
   const detail = request.detail ? sanitizeForSpeech(request.detail).slice(0, 140) : "";
   if (detail.length > 0) return detail;
   if (request.requestKind) {
-    return m(msg("Permission request for {kind}"), {
-      kind: request.requestKind.replace(/_/g, " "),
-    });
+    return m(msg`Permission request for ${{ kind: request.requestKind.replace(/_/g, " ") }}`);
   }
   return m(msg("Pending agent approval request"));
 }

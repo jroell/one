@@ -348,9 +348,7 @@ export function OneVoiceOrb({
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={
-        accessibilityLabel ?? gt("One voice ring, {state}", { state: m(visual.label) })
-      }
+      accessibilityLabel={accessibilityLabel ?? gt`One voice ring, ${{ state: m(visual.label) }}`}
       accessibilityHint={accessibilityHint ?? m(visual.sublabel)}
       accessibilityState={{ busy: state === "connecting" || state === "thinking" }}
       onPress={onPress}

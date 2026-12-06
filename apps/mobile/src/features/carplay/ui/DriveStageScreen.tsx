@@ -102,7 +102,7 @@ function PendingConfirmationCard(props: {
       <View style={styles.confirmButtons}>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={gt("Send pending message")}
+          accessibilityLabel={gt`Send pending message`}
           accessibilityState={{ disabled: !armed }}
           disabled={!armed}
           onPress={() => {
@@ -122,7 +122,7 @@ function PendingConfirmationCard(props: {
         </Pressable>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={gt("Cancel pending message")}
+          accessibilityLabel={gt`Cancel pending message`}
           onPress={() => {
             hapticTap();
             void props.onDismiss(proposal.id);
@@ -213,7 +213,7 @@ export function DriveStageView({
   // already explains a failure.
   const stateSublabel =
     snapshot.reconnectAttempt > 0
-      ? gt("Reconnecting (attempt {attempt})", { attempt: snapshot.reconnectAttempt })
+      ? gt`Reconnecting (attempt ${{ attempt: snapshot.reconnectAttempt }})`
       : snapshot.sessionState === "idle" || snapshot.errorMessage
         ? null
         : m(visual.sublabel);
@@ -280,8 +280,8 @@ export function DriveStageView({
           accessibilityRole="button"
           accessibilityLabel={
             snapshot.carPlayConnected
-              ? gt("CarPlay connected, open CarPlay preview and setup")
-              : gt("Phone Drive mode, open CarPlay preview and setup")
+              ? gt`CarPlay connected, open CarPlay preview and setup`
+              : gt`Phone Drive mode, open CarPlay preview and setup`
           }
           onPress={() => {
             hapticSelection();
@@ -309,14 +309,14 @@ export function DriveStageView({
             tintColor={snapshot.carPlayConnected ? "#86EFAC" : DRIVE_COLORS.goldBright}
           />
           <Text style={styles.connectionPillText}>
-            {snapshot.carPlayConnected ? gt("CarPlay connected") : gt("Phone Drive mode")}
+            {snapshot.carPlayConnected ? gt`CarPlay connected` : gt`Phone Drive mode`}
           </Text>
         </Pressable>
 
         <View style={styles.topRightActions}>
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel={gt("Open CarPlay preview and setup")}
+            accessibilityLabel={gt`Open CarPlay preview and setup`}
             onPress={() => {
               hapticSelection();
               setCarPlayPanelOpen(true);
@@ -328,7 +328,7 @@ export function DriveStageView({
 
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel={gt("Exit Drive mode")}
+            accessibilityLabel={gt`Exit Drive mode`}
             onPress={handleExit}
             style={({ pressed }) => [styles.iconCircleBtn, pressed && styles.pressed]}
           >
@@ -341,9 +341,7 @@ export function DriveStageView({
       <View style={styles.pillStrip}>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={gt("Active mode {name}, tap to switch", {
-            name: snapshot.activePersona.name,
-          })}
+          accessibilityLabel={gt`Active mode ${{ name: snapshot.activePersona.name }}, tap to switch`}
           onPress={() => {
             hapticSelection();
             setPersonaDrawerOpen(true);
@@ -364,9 +362,7 @@ export function DriveStageView({
 
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={gt("Active voice {name}, tap to open Voice studio", {
-            name: snapshot.activeVoice.displayName,
-          })}
+          accessibilityLabel={gt`Active voice ${{ name: snapshot.activeVoice.displayName }}, tap to open Voice studio`}
           onPress={() => {
             hapticSelection();
             setVoiceStudioOpen(true);
@@ -386,7 +382,7 @@ export function DriveStageView({
       {snapshot.activeThreadTitle ? (
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={gt("Linked thread {title}", { title: snapshot.activeThreadTitle })}
+          accessibilityLabel={gt`Linked thread ${{ title: snapshot.activeThreadTitle }}`}
           onPress={() => {
             hapticSelection();
             setCarPlayPanelOpen(true);
@@ -395,7 +391,7 @@ export function DriveStageView({
         >
           <SymbolView name="terminal" size={14} tintColor={DRIVE_COLORS.goldPrimary} />
           <Text numberOfLines={1} style={styles.threadBannerText}>
-            {gt("Thread: {title}", { title: snapshot.activeThreadTitle })}
+            {gt`Thread: ${{ title: snapshot.activeThreadTitle }}`}
           </Text>
         </Pressable>
       ) : null}
@@ -407,11 +403,11 @@ export function DriveStageView({
           level={liveLevel}
           accentColor={snapshot.activeVoice.accentColor}
           onPress={handleOrbPress}
-          accessibilityLabel={gt("One voice orb, {state}", { state: stateLabel })}
+          accessibilityLabel={gt`One voice orb, ${{ state: stateLabel }}`}
           accessibilityHint={
             snapshot.isActive
-              ? gt("Tap to interrupt speaking or toggle mute")
-              : gt("Tap to start hands-free voice chat")
+              ? gt`Tap to interrupt speaking or toggle mute`
+              : gt`Tap to start hands-free voice chat`
           }
         />
 
@@ -446,7 +442,7 @@ export function DriveStageView({
             </Text>
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel={gt("Retry hands-free voice session")}
+              accessibilityLabel={gt`Retry hands-free voice session`}
               onPress={() => {
                 hapticTap();
                 void onStartSession();
@@ -465,7 +461,7 @@ export function DriveStageView({
           <Pressable
             testID="caption-ticker"
             accessibilityRole="button"
-            accessibilityLabel={gt("Live spoken caption, tap to open full transcript")}
+            accessibilityLabel={gt`Live spoken caption, tap to open full transcript`}
             onPress={() => {
               hapticSelection();
               setTranscriptOpen(true);
@@ -475,7 +471,7 @@ export function DriveStageView({
             <View style={styles.captionHeader}>
               <Text style={styles.captionRole}>{m(SPEAKER_ROLE_LABELS[caption.role])}</Text>
               <Text style={styles.captionExpandHint}>
-                {gt("Transcript ({count})", { count: snapshot.transcript.length })}
+                {gt`Transcript (${{ count: snapshot.transcript.length }})`}
               </Text>
             </View>
             <Text numberOfLines={2} style={styles.captionText}>
@@ -491,9 +487,7 @@ export function DriveStageView({
           <View style={styles.activeDockGrid}>
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel={
-                snapshot.isMuted ? gt("Unmute microphone") : gt("Mute microphone")
-              }
+              accessibilityLabel={snapshot.isMuted ? gt`Unmute microphone` : gt`Mute microphone`}
               accessibilityState={{ selected: snapshot.isMuted }}
               onPress={() => {
                 hapticTap();
@@ -511,13 +505,13 @@ export function DriveStageView({
                 tintColor={snapshot.isMuted ? DRIVE_COLORS.textPrimary : DRIVE_COLORS.goldBright}
               />
               <Text numberOfLines={1} adjustsFontSizeToFit style={styles.dockTileLabel}>
-                {snapshot.isMuted ? gt("Unmute") : gt("Mute")}
+                {snapshot.isMuted ? gt`Unmute` : gt`Mute`}
               </Text>
             </Pressable>
 
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel={gt("Interrupt response")}
+              accessibilityLabel={gt`Interrupt response`}
               onPress={() => {
                 hapticHeavy();
                 void onInterrupt();
@@ -551,7 +545,7 @@ export function DriveStageView({
 
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel={gt("Switch voice")}
+              accessibilityLabel={gt`Switch voice`}
               onPress={() => {
                 hapticSelection();
                 setVoiceStudioOpen(true);
@@ -566,7 +560,7 @@ export function DriveStageView({
 
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel={gt("End call")}
+              accessibilityLabel={gt`End call`}
               onPress={() => {
                 hapticHeavy();
                 void onEndSession();
@@ -587,7 +581,7 @@ export function DriveStageView({
           <View style={styles.idleDockWrap}>
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel={gt("Start hands-free chat")}
+              accessibilityLabel={gt`Start hands-free chat`}
               onPress={() => {
                 hapticHeavy();
                 void onStartSession();
@@ -603,7 +597,7 @@ export function DriveStageView({
             <View style={styles.idleSecondaryRow}>
               <Pressable
                 accessibilityRole="button"
-                accessibilityLabel={gt("Open Voice studio")}
+                accessibilityLabel={gt`Open Voice studio`}
                 onPress={() => {
                   hapticSelection();
                   setVoiceStudioOpen(true);
@@ -618,7 +612,7 @@ export function DriveStageView({
 
               <Pressable
                 accessibilityRole="button"
-                accessibilityLabel={gt("Choose driving mode")}
+                accessibilityLabel={gt`Choose driving mode`}
                 onPress={() => {
                   hapticSelection();
                   setPersonaDrawerOpen(true);
@@ -633,7 +627,7 @@ export function DriveStageView({
 
               <Pressable
                 accessibilityRole="button"
-                accessibilityLabel={gt("Open CarPlay preview and setup")}
+                accessibilityLabel={gt`Open CarPlay preview and setup`}
                 onPress={() => {
                   hapticSelection();
                   setCarPlayPanelOpen(true);
@@ -717,7 +711,7 @@ export function DriveStageView({
             </Text>
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel={gt("Close driving modes")}
+              accessibilityLabel={gt`Close driving modes`}
               onPress={() => setPersonaDrawerOpen(false)}
               style={styles.iconCircleBtn}
             >
@@ -732,7 +726,7 @@ export function DriveStageView({
                 <Pressable
                   key={persona.id}
                   accessibilityRole="button"
-                  accessibilityLabel={gt("Select mode {name}", { name: persona.name })}
+                  accessibilityLabel={gt`Select mode ${{ name: persona.name }}`}
                   accessibilityState={{ selected }}
                   onPress={() => {
                     hapticTap();
@@ -793,7 +787,7 @@ export function DriveStageView({
             </Text>
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel={gt("Close transcript")}
+              accessibilityLabel={gt`Close transcript`}
               onPress={() => setTranscriptOpen(false)}
               style={styles.iconCircleBtn}
             >
@@ -831,8 +825,8 @@ export function DriveStageView({
 
           <View style={styles.transcriptInputRow}>
             <TextInput
-              accessibilityLabel={gt("Send a text turn to voice session")}
-              placeholder={gt("Type a turn to test voice response...")}
+              accessibilityLabel={gt`Send a text turn to voice session`}
+              placeholder={gt`Type a turn to test voice response...`}
               placeholderTextColor={DRIVE_COLORS.textMuted}
               value={promptDraft}
               onChangeText={setPromptDraft}
@@ -842,7 +836,7 @@ export function DriveStageView({
             />
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel={gt("Send text turn")}
+              accessibilityLabel={gt`Send text turn`}
               disabled={promptDraft.trim().length === 0}
               onPress={handleSendDraft}
               style={({ pressed }) => [

@@ -47,8 +47,8 @@ function ShortcutsDialogPopup() {
           role="searchbox"
           value={query}
           onChange={(event) => setQuery(event.currentTarget.value)}
-          placeholder={gt("Filter shortcuts")}
-          aria-label={gt("Filter shortcuts")}
+          placeholder={gt`Filter shortcuts`}
+          aria-label={gt`Filter shortcuts`}
         />
       </DialogHeader>
       <DialogPanel>

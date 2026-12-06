@@ -94,23 +94,21 @@ export function UsageProviderSettings({
         {entries.length === 0 ? (
           <SettingsEmptyState
             className="min-h-40"
-            title={gt("No usage sources configured")}
-            description={gt(
-              "See how much of your AI subscriptions is left when your accounts live on a server you run yourself, under Usage.",
-            )}
+            title={gt`No usage sources configured`}
+            description={gt`See how much of your AI subscriptions is left when your accounts live on a server you run yourself, under Usage.`}
             learnMore={<ExplainControl topic="usage-providers" />}
             preview={
               <QuotaGhost
                 sources={[
-                  { name: gt("Shared proxy"), window: gt("Resets in 3 hours"), used: 62 },
-                  { name: gt("Team gateway"), window: gt("Resets Monday"), used: 31 },
+                  { name: gt`Shared proxy`, window: gt`Resets in 3 hours`, used: 62 },
+                  { name: gt`Team gateway`, window: gt`Resets Monday`, used: 31 },
                 ]}
               />
             }
           />
         ) : (
           entries.map(([id, source]) => {
-            const kindLabel = source.kind === "http" ? gt("HTTP quota source") : CLI_PROXY_NAME;
+            const kindLabel = source.kind === "http" ? gt`HTTP quota source` : CLI_PROXY_NAME;
             const label = source.label?.trim() || source.url;
             return (
               <SettingsRow
@@ -118,7 +116,7 @@ export function UsageProviderSettings({
                 title={label}
                 description={
                   <span className="break-all">
-                    {source.enabled ? kindLabel : gt("{name} · Disabled", { name: kindLabel })}
+                    {source.enabled ? kindLabel : gt`${{ name: kindLabel }} · Disabled`}
                     {label !== source.url ? ` · ${source.url}` : ""}
                   </span>
                 }

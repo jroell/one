@@ -54,7 +54,7 @@ export function MicrophoneOrderList(props: {
     >
       <SortableContext items={keys} strategy={verticalListSortingStrategy}>
         <ol
-          aria-label={gt("Microphones, preferred first")}
+          aria-label={gt`Microphones, preferred first`}
           className="divide-y divide-border/60 rounded-lg border border-border/60"
         >
           {order.map((entry, index) => {
@@ -69,8 +69,8 @@ export function MicrophoneOrderList(props: {
                 id={key}
                 name={
                   entry.kind === "default"
-                    ? gt("System default")
-                    : entry.label || device?.label || gt("Saved microphone")
+                    ? gt`System default`
+                    : entry.label || device?.label || gt`Saved microphone`
                 }
                 position={index + 1}
                 count={order.length}
@@ -166,7 +166,7 @@ function MicrophoneRow(props: {
                 size="icon-xs"
                 variant="ghost-muted"
                 disabled={props.position === 1}
-                aria-label={gt("Move {name} up", { name })}
+                aria-label={gt`Move ${{ name }} up`}
                 onClick={() => props.onMove(-1)}
               >
                 <ArrowUpIcon />
@@ -176,7 +176,7 @@ function MicrophoneRow(props: {
                 size="icon-xs"
                 variant="ghost-muted"
                 disabled={props.position === props.count}
-                aria-label={gt("Move {name} down", { name })}
+                aria-label={gt`Move ${{ name }} down`}
                 onClick={() => props.onMove(1)}
               >
                 <ArrowDownIcon />
@@ -188,7 +188,7 @@ function MicrophoneRow(props: {
               type="button"
               size="icon-xs"
               variant="ghost-muted"
-              aria-label={gt("Forget {name}", { name })}
+              aria-label={gt`Forget ${{ name }}`}
               onClick={props.onForget}
             >
               <XIcon />

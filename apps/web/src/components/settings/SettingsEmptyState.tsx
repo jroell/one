@@ -30,7 +30,8 @@ export function SettingsEmptyState({
   readonly preview?: ReactNode;
   readonly className?: string;
 }) {
-  const exampleLabel = useGT()("Example");
+  const gt = useGT();
+  const exampleLabel = gt`Example`;
   return (
     <div data-settings-empty-card="" className="m-raised @container/empty">
       <div

@@ -69,8 +69,8 @@ function PullRequestGroupHeader({
     naming === "label"
       ? resolve(group.label)
       : naming === "all"
-        ? gt("All pull requests")
-        : gt("Everyone else");
+        ? gt`All pull requests`
+        : gt`Everyone else`;
   return (
     <div data-one-panel-head="" className="flex items-center gap-2 text-xs font-medium">
       <Icon aria-hidden className="size-3.5 shrink-0" />

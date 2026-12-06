@@ -33,22 +33,12 @@ export function ChatUsageLimitFailure({
   const provider = alternative?.providerName ?? "";
   const headline =
     time !== "" && alternative !== null
-      ? gt(
-          "{model} could not answer: its usage limit is reached until {time}. {provider} is ready.",
-          {
-            model,
-            time,
-            provider,
-          },
-        )
+      ? gt`${{ model }} could not answer: its usage limit is reached until ${{ time }}. ${{ provider }} is ready.`
       : time !== ""
-        ? gt("{model} could not answer: its usage limit is reached until {time}.", { model, time })
+        ? gt`${{ model }} could not answer: its usage limit is reached until ${{ time }}.`
         : alternative !== null
-          ? gt("{model} could not answer: its usage limit is reached. {provider} is ready.", {
-              model,
-              provider,
-            })
-          : gt("{model} could not answer: its usage limit is reached.", { model });
+          ? gt`${{ model }} could not answer: its usage limit is reached. ${{ provider }} is ready.`
+          : gt`${{ model }} could not answer: its usage limit is reached.`;
   return (
     <div className="chat-content-lane">
       <div role="alert" className="one-chat-failure" data-chat-usage-limit="" data-tone="warning">
@@ -57,12 +47,12 @@ export function ChatUsageLimitFailure({
           {alternative !== null && onTryAgain !== null ? (
             <Button type="button" size="xs" variant="outline" disabled={busy} onClick={onTryAgain}>
               {busy
-                ? gt("Trying again...")
-                : gt("Try again with {provider}", { provider: alternative.providerName })}
+                ? gt`Trying again...`
+                : gt`Try again with ${{ provider: alternative.providerName }}`}
             </Button>
           ) : null}
           <Button type="button" size="xs" variant="ghost-muted" onClick={onChangeModel}>
-            {gt("Change model")}
+            {gt`Change model`}
           </Button>
         </div>
       </div>

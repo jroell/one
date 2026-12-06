@@ -39,8 +39,6 @@ export interface WindowIdentity {
   readonly native: boolean;
 }
 
-const NAME_CONTEXT = { $context: "usage window name inside a sentence" } as const;
-
 /**
  * The windows the app's own providers name, by the label they send together with the window's
  * identity (its id or kind), as they read inside a sentence. Anything else is a name the source
@@ -53,20 +51,51 @@ const BUILT_IN_WINDOWS: ReadonlyArray<{
   readonly kind?: string;
   readonly name: Parameters<MessageResolver>[0];
 }> = [
-  { label: "Session", kind: "session", name: msg("session", NAME_CONTEXT) },
-  { label: "Weekly", kind: "weekly", name: msg("weekly", NAME_CONTEXT) },
-  { label: "Monthly", kind: "monthly", name: msg("monthly", NAME_CONTEXT) },
-  { label: "Monthly spend", kind: "monthly", name: msg("monthly spend", NAME_CONTEXT) },
+  {
+    label: "Session",
+    kind: "session",
+    name: msg({ context: "usage window name inside a sentence" })`session`,
+  },
+  {
+    label: "Weekly",
+    kind: "weekly",
+    name: msg({ context: "usage window name inside a sentence" })`weekly`,
+  },
+  {
+    label: "Monthly",
+    kind: "monthly",
+    name: msg({ context: "usage window name inside a sentence" })`monthly`,
+  },
+  {
+    label: "Monthly spend",
+    kind: "monthly",
+    name: msg({ context: "usage window name inside a sentence" })`monthly spend`,
+  },
   {
     label: "Monthly credit limit",
     id: "individual",
     kind: "monthly",
-    name: msg("monthly credit limit", NAME_CONTEXT),
+    name: msg({ context: "usage window name inside a sentence" })`monthly credit limit`,
   },
-  { label: "Overall", id: "totalPercentUsed", name: msg("overall", NAME_CONTEXT) },
-  { label: "Cursor Models", id: "autoPercentUsed", name: msg("Cursor models", NAME_CONTEXT) },
-  { label: "Other Models", id: "apiPercentUsed", name: msg("other models", NAME_CONTEXT) },
-  { label: "Subscription", name: msg("subscription", NAME_CONTEXT) },
+  {
+    label: "Overall",
+    id: "totalPercentUsed",
+    name: msg({ context: "usage window name inside a sentence" })`overall`,
+  },
+  {
+    label: "Cursor Models",
+    id: "autoPercentUsed",
+    name: msg({ context: "usage window name inside a sentence" })`Cursor models`,
+  },
+  {
+    label: "Other Models",
+    id: "apiPercentUsed",
+    name: msg({ context: "usage window name inside a sentence" })`other models`,
+  },
+  {
+    label: "Subscription",
+    name: msg({ context: "usage window name inside a sentence" })`subscription`,
+  },
 ];
 /* oxlint-enable t3code/no-untranslated-copy */
 

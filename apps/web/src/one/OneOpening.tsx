@@ -147,7 +147,7 @@ export function OneOpening() {
       aria-modal={phase === "playing" ? "true" : undefined}
       aria-hidden={phase === "leaving" ? "true" : undefined}
       inert={phase === "leaving"}
-      aria-label={gt("One is opening")}
+      aria-label={gt`One is opening`}
     >
       <OneOrb key={play} opening className="one-opening-ring" />
       <p className="one-opening-name">One</p>
@@ -158,7 +158,7 @@ export function OneOpening() {
         className="one-opening-skip"
         onClick={() => setPhase("leaving")}
       >
-        {gt("Skip")}
+        {gt`Skip`}
       </button>
     </div>,
     document.body,

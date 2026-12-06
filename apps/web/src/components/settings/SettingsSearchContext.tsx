@@ -92,7 +92,7 @@ export function SettingsSearchEmptyState() {
         </p>
       </div>
       <Button variant="outline" size="sm" onClick={clearSearch}>
-        {gt("Clear search")}
+        {gt`Clear search`}
       </Button>
     </div>
   );

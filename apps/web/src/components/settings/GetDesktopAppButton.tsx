@@ -18,7 +18,7 @@ export function GetDesktopAppButton({
       size={size}
       render={<a href={DESKTOP_DOWNLOAD_URL} target="_blank" rel="noreferrer noopener" />}
     >
-      {gt("Get the desktop app")}
+      {gt`Get the desktop app`}
     </Button>
   );
 }

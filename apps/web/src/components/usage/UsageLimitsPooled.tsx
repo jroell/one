@@ -16,7 +16,7 @@ import {
   type ResetCreditChoice,
 } from "@t3tools/shared/usageLimits";
 import type { ServerProviderUsageWindow } from "@t3tools/contracts";
-import { T, Var, useGT, useMessages } from "gt-react";
+import { T, Var, useGT, useMessages, plural, part } from "gt-react";
 import type { Popover as PopoverPrimitive } from "@base-ui/react/popover";
 import { normalizeProviderAccentColor } from "@t3tools/client-runtime/state/provider-instance-display";
 import { AlertTriangleIcon, ExternalLinkIcon, RotateCwIcon, TicketIcon } from "lucide-react";
@@ -89,7 +89,7 @@ function AccountChip({ email }: { readonly email: string }) {
   return (
     <span
       role="img"
-      aria-label={gt("Account {initials}", { initials: accountInitials(email) })}
+      aria-label={gt`Account ${{ initials: accountInitials(email) }}`}
       className="inline-flex size-4 shrink-0 items-center justify-center rounded-full text-3xs leading-none font-semibold"
       style={{ backgroundColor: `oklch(0.85 0.08 ${hue})`, color: `oklch(0.35 0.1 ${hue})` }}
     >
@@ -198,23 +198,23 @@ function SegmentPopover({
         {account.email ? (
           <RedactedSensitiveText
             value={account.email}
-            ariaLabel={gt("Toggle account email visibility")}
-            revealTooltip={gt("Click to reveal email")}
-            hideTooltip={gt("Click to hide email")}
+            ariaLabel={gt`Toggle account email visibility`}
+            revealTooltip={gt`Click to reveal email`}
+            hideTooltip={gt`Click to hide email`}
             className="w-fit"
           />
         ) : null}
       </div>
       <div className="flex flex-col gap-1 border-t border-border/60 pt-2.5">
         {account.plan ? (
-          <Row label={gt("Plan", { $context: "subscription plan" })}>{account.plan}</Row>
+          <Row label={gt({ context: "subscription plan" })`Plan`}>{account.plan}</Row>
         ) : null}
         {where ? (
           <Row
             label={
               account.environments.length > 0
-                ? gt("Signed in")
-                : gt("Via", { $context: "signed in through a source" })
+                ? gt`Signed in`
+                : gt({ context: "signed in through a source" })`Via`
             }
           >
             {where}
@@ -222,19 +222,19 @@ function SegmentPopover({
         ) : null}
       </div>
       <div className="flex flex-col gap-1 border-t border-border/60 pt-2.5">
-        <Row label={gt("Left", { $context: "remaining usage" })}>{remaining}%</Row>
+        <Row label={gt({ context: "remaining usage" })`Left`}>{remaining}%</Row>
         {window.resetsAt ? (
-          <Row label={gt("Resets", { $context: "when the usage window resets" })}>
+          <Row label={gt({ context: "when the usage window resets" })`Resets`}>
             {formatUpcomingTimestamp(window.resetsAt, timestampFormat, now, undefined, m)}
             {resetsIn ? ` · ${resetsIn}` : ""}
           </Row>
         ) : null}
         {timeLeft !== null ? (
-          <Row label={gt("Even pace")}>{gt("{timeLeft}% left by now", { timeLeft })}</Row>
+          <Row label={gt`Even pace`}>{gt`${{ timeLeft }}% left by now`}</Row>
         ) : null}
         {reset && reset.restoresPercent > 0 ? (
-          <Row label={gt("Restores", { $context: "a reset credit restores part of the pool" })}>
-            {gt("+{percent}% of pool", { percent: reset.restoresPercent })}
+          <Row label={gt({ context: "a reset credit restores part of the pool" })`Restores`}>
+            {gt`+${{ percent: reset.restoresPercent }}% of pool`}
           </Row>
         ) : null}
         <ProjectionLine projection={accountProjection} />
@@ -252,7 +252,7 @@ function SegmentPopover({
                   className="ms-auto"
                   onClick={() => onRedeem(choice)}
                 >
-                  {redeem.busy ? gt("Using…") : choice.actionLabel}
+                  {redeem.busy ? gt`Using…` : choice.actionLabel}
                 </Button>
               ) : null}
             </span>
@@ -365,7 +365,7 @@ function RedeemableSegment({
       {redeem.busy || redeem.status ? (
         <span role="status" className="col-span-full text-xs text-muted-foreground">
           <AccountName account={props.account} className="font-medium text-foreground" />{" "}
-          {redeem.busy ? gt("Using reset credit…") : redeem.status}
+          {redeem.busy ? gt`Using reset credit…` : redeem.status}
         </span>
       ) : null}
     </>
@@ -399,14 +399,17 @@ function SegmentTriggers({
   const name =
     account.displayName ?? (account.email ? accountInitials(account.email) : account.driver);
   const segmentLabel = [
-    gt("{name}: {remaining}% left", { name, remaining }),
+    gt`${{ name }}: ${{ remaining }}% left`,
     resetsIn,
-    timeLeft === null ? null : gt("{timeLeft}% of the window left", { timeLeft }),
+    timeLeft === null ? null : gt`${{ timeLeft }}% of the window left`,
     credits
-      ? gt(
-          "{count, plural, one {{count} reset credit banked} other {{count} reset credits banked}}",
+      ? gt`${plural(
           { count: credits },
-        )
+          {
+            one: part`${{ count: credits }} reset credit banked`,
+            other: part`${{ count: credits }} reset credits banked`,
+          },
+        )}`
       : null,
   ]
     .filter(Boolean)
@@ -440,9 +443,7 @@ function SegmentTriggers({
                     {resetsIn ? <span aria-hidden>·</span> : null}
                     <span aria-hidden className="inline-flex items-center gap-1 font-semibold">
                       <TicketIcon className="size-3" aria-hidden />
-                      {gt("{count, plural, one {{count} credit} other {{count} credits}}", {
-                        count: credits,
-                      })}
+                      {gt`${plural({ count: credits }, { one: part`${{ count: credits }} credit`, other: part`${{ count: credits }} credits` })}`}
                     </span>
                   </>
                 ) : null}
@@ -490,7 +491,7 @@ function LegendRow({
       render={<button type="button" className="usage-legend" />}
     >
       <span className="usage-legend-badge" style={{ "--usage-accent": color } as CSSProperties}>
-        <span className="sr-only">{`${gt("Segment")} `}</span>
+        <span className="sr-only">{`${gt`Segment`} `}</span>
         <span>{index}</span>
       </span>
       <AccountName account={account} className="min-w-0 truncate font-medium text-foreground" />
@@ -505,15 +506,16 @@ function LegendRow({
               className="inline-flex items-center gap-1 font-semibold text-foreground"
             >
               <TicketIcon className="size-3" aria-hidden />
-              {gt("{count, plural, one {{count} credit} other {{count} credits}}", {
-                count: credits,
-              })}
+              {gt`${plural({ count: credits }, { one: part`${{ count: credits }} credit`, other: part`${{ count: credits }} credits` })}`}
             </span>
             <span className="sr-only">
-              {gt(
-                "{count, plural, one {{count} reset credit banked} other {{count} reset credits banked}}",
+              {gt`${plural(
                 { count: credits },
-              )}
+                {
+                  one: part`${{ count: credits }} reset credit banked`,
+                  other: part`${{ count: credits }} reset credits banked`,
+                },
+              )}`}
             </span>
           </>
         ) : null}
@@ -543,7 +545,7 @@ function ZeroCapSegment({
           </span>
           <span className="usage-seg-name">
             <AccountName account={account} className="min-w-0 truncate font-medium" />
-            <span className="usage-seg-percent">{gt("$0 cap")}</span>
+            <span className="usage-seg-percent">{gt`$0 cap`}</span>
           </span>
         </div>
       </div>
@@ -552,11 +554,11 @@ function ZeroCapSegment({
         style={{ gridColumn: "1 / -1", gridRow: index + 1 }}
       >
         <span className="usage-legend-badge" style={{ "--usage-accent": color } as CSSProperties}>
-          <span className="sr-only">{`${gt("Segment")} `}</span>
+          <span className="sr-only">{`${gt`Segment`} `}</span>
           <span>{index}</span>
         </span>
         <AccountName account={account} className="min-w-0 truncate font-medium text-foreground" />
-        <span className="shrink-0 font-semibold text-foreground">{gt("$0 cap")}</span>
+        <span className="shrink-0 font-semibold text-foreground">{gt`$0 cap`}</span>
       </div>
     </>
   );
@@ -645,15 +647,15 @@ function MeterLegend() {
     <p className="usage-key">
       <span className="usage-key-item">
         <span aria-hidden className="usage-key-fill" />
-        {gt("Quota left")}
+        {gt`Quota left`}
       </span>
       <span className="usage-key-item">
         <span aria-hidden className="usage-key-tick" />
-        {gt("Even pace")}
+        {gt`Even pace`}
       </span>
       <span className="usage-key-item">
         <span aria-hidden className="usage-key-hatch" />
-        {gt("Shortfall")}
+        {gt`Shortfall`}
       </span>
     </p>
   );
@@ -727,13 +729,8 @@ function PoolWindowCard({
     : null;
   const resetsAtIn = loneWindow ? formatResetsIn(loneWindow, now, m, "in") : null;
   const credits = lone?.account.limits.resetCredits?.availableCount ?? 0;
-  const creditsLabel = gt(
-    "{count, plural, one {{count} reset credit banked. Use it to refill this limit now, before its window ends.} other {{count} reset credits banked. Use one to refill this limit now, before its window ends.}}",
-    { count: credits },
-  );
-  const creditsShort = gt("{count, plural, one {{count} credit} other {{count} credits}}", {
-    count: credits,
-  });
+  const creditsLabel = gt`${plural({ count: credits }, { one: part`${{ count: credits }} reset credit banked. Use it to refill this limit now, before its window ends.`, other: part`${{ count: credits }} reset credits banked. Use one to refill this limit now, before its window ends.` })}`;
+  const creditsShort = gt`${plural({ count: credits }, { one: part`${{ count: credits }} credit`, other: part`${{ count: credits }} credits` })}`;
   const projection = projectPool(pool, now);
   const name = label === null ? null : (label ?? pool.label);
   return (
@@ -756,10 +753,10 @@ function PoolWindowCard({
         {projection.kind === "runs-out" ? (
           <Tooltip>
             <TooltipTrigger render={<span className="usage-pace-chip" tabIndex={0} />}>
-              {gt("Runs out early")}
+              {gt`Runs out early`}
             </TooltipTrigger>
             <TooltipPopup side="top">
-              {gt("Compared with how much of the window has passed")}
+              {gt`Compared with how much of the window has passed`}
             </TooltipPopup>
           </Tooltip>
         ) : null}
@@ -790,11 +787,8 @@ function PoolWindowCard({
                     {resetsAt ? (
                       <TooltipPopup side="top">
                         {resetsAtIn
-                          ? gt("Resets {resetsAt} · {resetsIn}", {
-                              resetsAt,
-                              resetsIn: resetsAtIn,
-                            })
-                          : gt("Resets {resetsAt}", { resetsAt })}
+                          ? gt`Resets ${{ resetsAt }} · ${{ resetsIn: resetsAtIn }}`
+                          : gt`Resets ${{ resetsAt }}`}
                       </TooltipPopup>
                     ) : null}
                   </Tooltip>
@@ -995,19 +989,13 @@ function LimitsSummary({
     tightest.projection.kind === "runs-out" ||
     tightest.projection.kind === "exhausted" ||
     meterState(tightest.remainingPercent) !== "comfortable";
-  const parts = {
-    provider,
-    window: inlineWindowName(window, m),
-    remaining: tightest.subject.remainingPercent,
-  };
+  const windowName = inlineWindowName(window, m);
+  const remaining = tightest.subject.remainingPercent;
   const headline = !watching
-    ? gt("All limits are comfortable.")
+    ? gt`All limits are comfortable.`
     : resetInMs === null
-      ? gt("{provider} {window} is the one to watch: {remaining}% left.", parts)
-      : gt("{provider} {window} is the one to watch: {remaining}% left, {duration} to go.", {
-          ...parts,
-          duration: formatDuration(resetInMs, m),
-        });
+      ? gt`${{ provider }} ${{ window: windowName }} is the one to watch: ${{ remaining }}% left.`
+      : gt`${{ provider }} ${{ window: windowName }} is the one to watch: ${{ remaining }}% left, ${{ duration: formatDuration(resetInMs, m) }} to go.`;
   const providers =
     pools.length +
     quotaSources.filter((source) =>
@@ -1017,10 +1005,7 @@ function LimitsSummary({
     <header className="usage-headline-block">
       <h2 className="usage-headline">{headline}</h2>
       <p className="usage-count">
-        {gt(
-          "{limits, plural, one {{limits} limit} other {{limits} limits}} across {providers, plural, one {{providers} provider} other {{providers} providers}}",
-          { limits: candidates.length, providers },
-        )}
+        {gt`${plural({ limits: candidates.length }, { one: part`${{ limits: candidates.length }} limit`, other: part`${{ limits: candidates.length }} limits` })} across ${plural({ providers }, { one: part`${{ providers }} provider`, other: part`${{ providers }} providers` })}`}
       </p>
     </header>
   );
@@ -1120,7 +1105,7 @@ export function UsageLimitsPooled({
                   >
                     <span>{window.label}</span>
                     <span>
-                      {gt("{remaining}% left", { remaining: remainingPercent(window) })}
+                      {gt`${{ remaining: remainingPercent(window) }}% left`}
                       {reset ? ` · ${reset}` : ""}
                     </span>
                   </div>
@@ -1158,7 +1143,7 @@ export function UsageLimitsPooled({
             size="xs"
             onClick={() => void ensureLocalApi().shell.openExternal(link.url)}
           >
-            {gt("Manage usage")}
+            {gt`Manage usage`}
             <ExternalLinkIcon className="size-3.5" aria-hidden="true" />
           </Button>
         </section>
@@ -1203,12 +1188,10 @@ function LimitSetupRow({
         <p className="usage-setup-text">
           <span>
             {showEnvironment
-              ? gt("Sign in to see limits on {environment}.", {
-                  environment: prompt.environmentLabel,
-                })
-              : gt("Sign in to see limits.")}
+              ? gt`Sign in to see limits on ${{ environment: prompt.environmentLabel }}.`
+              : gt`Sign in to see limits.`}
           </span>{" "}
-          <ExplainControl topic="usage-sign-in" returnLabel={gt("Usage")} />
+          <ExplainControl topic="usage-sign-in" returnLabel={gt`Usage`} />
         </p>
         <Button
           variant="outline"
@@ -1224,7 +1207,7 @@ function LimitSetupRow({
             })
           }
         >
-          {gt("Sign in with Google")}
+          {gt`Sign in with Google`}
         </Button>
       </div>
     </section>
@@ -1253,11 +1236,11 @@ function LimitNotices({
       {onRetry || explainNoAccounts ? (
         <AlertAction>
           {explainNoAccounts ? (
-            <ExplainControl topic="usage-no-accounts" returnLabel={gt("Usage")} />
+            <ExplainControl topic="usage-no-accounts" returnLabel={gt`Usage`} />
           ) : null}
           {onRetry ? (
             <Button variant="outline" size="xs" onClick={onRetry}>
-              {gt("Retry")}
+              {gt`Retry`}
             </Button>
           ) : null}
         </AlertAction>

@@ -28,7 +28,7 @@ export function LimitedFallbackPopover(props: {
     <Popover>
       <PopoverTrigger
         render={<button type="button" className="inline-flex cursor-pointer items-center" />}
-        aria-label={gt("Usage limit: what to do")}
+        aria-label={gt`Usage limit: what to do`}
         onClick={(event) => event.stopPropagation()}
         onKeyDown={(event) => event.stopPropagation()}
       >

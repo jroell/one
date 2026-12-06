@@ -16,7 +16,7 @@ export function ChatWaitingLine({ since }: { readonly since: string | null }) {
     <div className="border-b border-border/60 pb-2 pt-1" data-chat-waiting>
       <div className="flex h-6 min-w-0 items-center gap-2 px-1 text-sm leading-relaxed text-muted-foreground tabular-nums">
         <span aria-hidden="true" className="one-chat-waiting-dot" />
-        <span className="shrink-0 whitespace-nowrap">{gt("Waiting for you")}</span>
+        <span className="shrink-0 whitespace-nowrap">{gt`Waiting for you`}</span>
         {since ? (
           <>
             <span aria-hidden="true">·</span>

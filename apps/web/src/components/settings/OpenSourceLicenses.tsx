@@ -7,7 +7,7 @@ import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import { FetchHttpClient, HttpClient } from "effect/http";
 import { Atom } from "effect/reactivity";
-import { msg, T, useGT, useMessages } from "gt-react";
+import { msg, T, useGT, useMessages, plural, part } from "gt-react";
 import { useState } from "react";
 
 import {
@@ -42,9 +42,7 @@ const licenseManifestAtom = Atom.make(
     if (response.status < 200 || response.status >= 300) {
       return yield* new LicenseManifestLoadError({
         message: m(
-          msg("The license manifest request failed with status {status}.", {
-            status: String(response.status),
-          }),
+          msg`The license manifest request failed with status ${{ status: String(response.status) }}.`,
         ),
       });
     }
@@ -89,8 +87,7 @@ function LicenseNoticeRow({
   const gt = useGT();
   const messages = useMessages();
   const label = licenseLabel(entry.license);
-  const license =
-    label.kind === "custom" ? gt("Custom (see {file})", { file: label.file }) : label.text;
+  const license = label.kind === "custom" ? gt`Custom (see ${{ file: label.file }})` : label.text;
   return (
     <Collapsible open={open} onOpenChange={onOpenChange}>
       <article className="@container/license">
@@ -118,11 +115,11 @@ function LicenseNoticeRow({
           </CollapsibleTrigger>
           {entry.sourceUrl ? (
             <Button
-              aria-label={gt("View project source for {name}", { name: entry.name })}
+              aria-label={gt`View project source for ${{ name: entry.name }}`}
               className="me-3 shrink-0 sm:me-4"
               render={<a href={entry.sourceUrl} rel="noreferrer noopener" target="_blank" />}
               size="icon-micro"
-              title={gt("Project source")}
+              title={gt`Project source`}
               variant="ghost-muted"
             >
               <ExternalLinkIcon aria-hidden className="size-3" />
@@ -154,13 +151,14 @@ function LicenseCount({
   return (
     <p className="whitespace-nowrap text-xs font-normal text-muted-foreground tabular-nums">
       {filteredCount === totalCount
-        ? gt("{count, plural, one {{count} notices} other {{count} notices}}", {
-            count: totalCount,
-          })
-        : gt("{filtered} of {total}", {
-            filtered: String(filteredCount),
-            total: String(totalCount),
-          })}
+        ? gt`${plural(
+            { count: totalCount },
+            {
+              one: part`${{ count: totalCount }} notices`,
+              other: part`${{ count: totalCount }} notices`,
+            },
+          )}`
+        : gt`${{ filtered: String(filteredCount) }} of ${{ total: String(totalCount) }}`}
     </p>
   );
 }
@@ -187,7 +185,7 @@ function LicenseHeaderAction({
           <SearchIcon aria-hidden className="size-3.5" />
         </InputGroupAddon>
         <InputGroupInput
-          aria-label={gt("Search open-source licenses")}
+          aria-label={gt`Search open-source licenses`}
           onChange={(event) => onQueryChange(event.currentTarget.value)}
           onKeyDown={(event) => {
             if (event.key !== "Escape") return;
@@ -200,7 +198,7 @@ function LicenseHeaderAction({
             // Leaving the field lets the dialog take focus; the surface keeps Esc closing Settings.
             event.currentTarget.closest<HTMLElement>("[data-app-modal]")?.focus();
           }}
-          placeholder={gt("Search licenses")}
+          placeholder={gt`Search licenses`}
           size="sm"
           type="search"
           value={query}
@@ -238,7 +236,7 @@ const OUTLINE_ROWS = Array.from({ length: 14 }, (_, row) => `outline-${row}`);
 function LicenseRowsOutline() {
   const gt = useGT();
   return (
-    <div role="status" aria-label={gt("Loading open-source notices")}>
+    <div role="status" aria-label={gt`Loading open-source notices`}>
       {OUTLINE_ROWS.map((key, row) => (
         <div
           key={key}
@@ -279,7 +277,7 @@ export function OpenSourceLicensesPanel() {
   const errorMessage =
     result._tag === "Failure" && !result.waiting
       ? Option.match(Cause.findErrorOption(result.cause), {
-          onNone: () => gt("The license manifest could not load."),
+          onNone: () => gt`The license manifest could not load.`,
           onSome: (error) => error.message,
         })
       : null;
@@ -287,7 +285,7 @@ export function OpenSourceLicensesPanel() {
   return (
     <SettingsPageContainer>
       <SettingsSection
-        title={gt("Third-party notices")}
+        title={gt`Third-party notices`}
         headerAction={
           manifest ? (
             <LicenseHeaderAction

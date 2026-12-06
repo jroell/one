@@ -51,7 +51,7 @@ function ChatQuickReplies({
     <div
       className="one-chat-followups one-chat-replies"
       role="group"
-      aria-label={gt("Reply")}
+      aria-label={gt`Reply`}
       data-ready={ready ? "" : undefined}
       inert={!ready}
     >
@@ -81,20 +81,20 @@ function ChatFollowUpTrio({
   const askForQuiz = useAskForQuiz("first");
   const actions = [
     {
-      label: gt("Go deeper"),
-      hint: gt("Take one part further"),
-      stem: gt("Go deeper on "),
-      preview: gt("Go deeper on …"),
+      label: gt`Go deeper`,
+      hint: gt`Take one part further`,
+      stem: gt`Go deeper on `,
+      preview: gt`Go deeper on …`,
     },
     {
-      label: gt("Challenge this"),
-      hint: gt("Argue the other side"),
-      stem: gt("Challenge this: what is the strongest case against it?"),
-      preview: gt("Challenge this: what is the strongest case against it?"),
+      label: gt`Challenge this`,
+      hint: gt`Argue the other side`,
+      stem: gt`Challenge this: what is the strongest case against it?`,
+      preview: gt`Challenge this: what is the strongest case against it?`,
     },
     {
-      label: gt("Quiz me on this"),
-      hint: gt("Check what stuck"),
+      label: gt`Quiz me on this`,
+      hint: gt`Check what stuck`,
       // Sent at once: the reply's format travels beside this line, out of sight.
       stem: null,
       preview: m(QUIZ_REQUEST),
@@ -116,7 +116,7 @@ function ChatFollowUpTrio({
     <div
       className="one-chat-followups"
       role="group"
-      aria-label={gt("Follow up")}
+      aria-label={gt`Follow up`}
       data-ready={ready ? "" : undefined}
       inert={!ready}
     >
