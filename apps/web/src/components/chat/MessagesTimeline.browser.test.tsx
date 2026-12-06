@@ -1418,7 +1418,8 @@ describe("MessagesTimeline work rows", () => {
     await click(output);
     expect(toggle.getAttribute("aria-expanded")).toBe("true");
     await click(toggle);
-    expect(screen.container.contains(output)).toBe(false);
+    // The details stay mounted until their closing animation ends.
+    await vi.waitFor(() => expect(screen.container.contains(output)).toBe(false));
   });
 
   it("shows the absolute path once in an expanded missing-file error", async () => {
