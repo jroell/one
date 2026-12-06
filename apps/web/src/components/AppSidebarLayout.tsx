@@ -154,7 +154,7 @@ function readRoutePanelsOpen(router: AnyRouter) {
   };
 }
 
-export function registerNavigationHistoryCommands(router: AnyRouter): () => void {
+function registerNavigationHistoryCommands(router: AnyRouter): () => void {
   const goBack = () => window.history.back();
   const goForward = () => window.history.forward();
   const disposeKeys = registerCommands(
