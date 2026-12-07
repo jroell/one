@@ -335,7 +335,11 @@ export function UsagePage() {
               environmentId,
               refreshUsageLimits(
                 environmentId,
-                () => refreshProviders({ environmentId, input: { limitsOnly: true } }),
+                () =>
+                  refreshProviders({
+                    environmentId,
+                    input: { limitsOnly: true, fresh: !automatic },
+                  }),
                 automatic,
               ),
             );
@@ -808,7 +812,9 @@ function UsageOverview({
           provider={PROVIDER_PRESENTATION[leader.provider].label}
           share={wholePercent(leader.share)}
           total={
-            metric === "cost" ? formatUsd(merged.costUsd, locale) : formatTokens(merged.totalTokens)
+            metric === "cost"
+              ? formatUsd(merged.costUsd, locale)
+              : formatTokens(merged.totalTokens, locale)
           }
           days={shownHourly ? 1 : days.length}
           loading={loadingPartial}
@@ -821,7 +827,7 @@ function UsageOverview({
             <p className="usage-hero">
               {metric === "cost"
                 ? formatUsd(merged.costUsd, locale)
-                : formatTokens(merged.totalTokens)}
+                : formatTokens(merged.totalTokens, locale)}
             </p>
             <p className="usage-hero-meta inline-flex items-center gap-1 text-xs">
               <span>
@@ -917,7 +923,7 @@ function UsageOverview({
                       ? "-"
                       : metric === "cost"
                         ? formatUsd(totals?.costUsd ?? 0, locale)
-                        : formatTokens(totals?.totalTokens ?? 0)}
+                        : formatTokens(totals?.totalTokens ?? 0, locale)}
                   </dd>
                 </dl>
                 <span
@@ -935,7 +941,7 @@ function UsageOverview({
                   <span aria-hidden>·</span>
                   <span>
                     {metric === "cost"
-                      ? gt`${{ share: formatPercent(share, undefined, locale) }} of cost · ${{ tokens: formatTokens(totals?.totalTokens ?? 0) }} ${plural({ n: Math.round(totals?.totalTokens ?? 0) }, { one: "token", other: "tokens" })}`
+                      ? gt`${{ share: formatPercent(share, undefined, locale) }} of cost · ${{ tokens: formatTokens(totals?.totalTokens ?? 0, locale) }} ${plural({ n: Math.round(totals?.totalTokens ?? 0) }, { one: "token", other: "tokens" })}`
                       : gt`${{ share: formatPercent(share, undefined, locale) }} of tokens · ${{ cost: formatUsd(totals?.costUsd ?? 0, locale) }}`}
                   </span>
                 </p>
@@ -984,12 +990,15 @@ function UsageOverview({
         </h2>
         {/* The same five tiles on every tab; the tab's own metric stands forward. */}
         <dl className="usage-panel usage-metrics">
-          <Metric label={gt`Processed tokens`} value={formatTokens(merged.totalTokens)} />
-          <Metric label={gt`Cached input`} value={formatTokens(merged.cachedInputTokens)} />
-          <Metric label={gt`Uncached input`} value={formatTokens(merged.uncachedInputTokens)} />
+          <Metric label={gt`Processed tokens`} value={formatTokens(merged.totalTokens, locale)} />
+          <Metric label={gt`Cached input`} value={formatTokens(merged.cachedInputTokens, locale)} />
+          <Metric
+            label={gt`Uncached input`}
+            value={formatTokens(merged.uncachedInputTokens, locale)}
+          />
           <Metric
             label={gt({ context: "output tokens" })`Output`}
-            value={formatTokens(merged.outputTokens)}
+            value={formatTokens(merged.outputTokens, locale)}
           />
           <Metric
             label={gt`Cache savings`}
@@ -1005,7 +1014,7 @@ function UsageOverview({
             <UsageShareBar
               label={gt`Tokens by type`}
               segments={tokenTypeSegments(merged)}
-              format={formatTokens}
+              format={(value) => formatTokens(value, locale)}
             />
           ) : (
             <>
@@ -1133,7 +1142,7 @@ function UsageOverview({
                                   formatUsd(model.costUsd, locale)
                                 )
                               ) : column === "tokens" ? (
-                                formatTokens(model.totalTokens)
+                                formatTokens(model.totalTokens, locale)
                               ) : share === null ? (
                                 ""
                               ) : (
@@ -1158,11 +1167,13 @@ function UsageOverview({
                       one: part`${{ count: unpricedModels.length }} model has no known price, so its ${{
                         tokens: formatTokens(
                           unpricedModels.reduce((sum, model) => sum + model.totalTokens, 0),
+                          locale,
                         ),
                       }} tokens are not in the cost.`,
                       other: part`${{ count: unpricedModels.length }} models have no known price, so their ${{
                         tokens: formatTokens(
                           unpricedModels.reduce((sum, model) => sum + model.totalTokens, 0),
+                          locale,
                         ),
                       }} tokens are not in the cost.`,
                     },
@@ -1240,7 +1251,7 @@ function UsageOverview({
                         {formatUsd(period.costUsd, locale)}
                       </td>
                       <td className="py-2 pr-2 pl-4 text-right text-muted-foreground tabular-nums">
-                        {formatTokens(period.totalTokens)}
+                        {formatTokens(period.totalTokens, locale)}
                       </td>
                     </tr>
                   ))

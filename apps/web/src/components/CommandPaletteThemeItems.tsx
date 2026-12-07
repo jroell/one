@@ -30,7 +30,7 @@ import {
 } from "./settings/ThemePreviewCircles";
 import { stackedThreadToast, toastManager } from "./ui/toast";
 import { toggleVoiceChat } from "../one/startVoiceChat";
-import { stopReadingAloud, useIsAnyReadingAloud } from "../speech/readAloud";
+import { stopReadingAloud, useIsAnyReadingAloud } from "../speech/readAloudReply";
 import { toggleWorkspaceMode, useWorkspaceMode } from "../one/workspaceMode";
 
 export const APPEARANCE_OPTIONS = [

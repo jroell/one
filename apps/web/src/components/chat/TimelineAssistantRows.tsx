@@ -1,3 +1,10 @@
+import { ReadAloudButton, toastReadAloudError } from "./ReadAloudButton";
+import {
+  clearReadAloudHover,
+  hoverReadAloudWord,
+  jumpReadAloudOnClick,
+  readAloudHighlightRoot,
+} from "../../speech/readAloudHighlight";
 import { shouldPreserveAssistantLineBreaks } from "@t3tools/shared/assistantInsights";
 import { MessageId, type TurnItemId } from "@t3tools/contracts";
 import { canForkProjectedAssistantItem } from "@t3tools/client-runtime/state/thread-workflows";
@@ -24,12 +31,13 @@ import { useV2ItemSupport } from "../../state/v2ItemSupport";
 import { TimelineRowCtx, TimelineRowActivityCtx, type TimelineRow } from "./timelineRowContext";
 import { MESSAGE_HEADING_LEVEL, MessageAuthorHeading } from "./TimelineRowParts";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
+import { useClientSettings } from "../../hooks/useSettings";
 import {
   readAloud,
   stopReadingAloud,
   useIsReadingAloud,
   useSpeechEngines,
-} from "~/speech/readAloud";
+} from "~/speech/readAloudReply";
 
 export function AssistantTimelineRow({ row }: { row: Extract<TimelineRow, { kind: "message" }> }) {
   const ctx = use(TimelineRowCtx);
@@ -40,6 +48,7 @@ export function AssistantTimelineRow({ row }: { row: Extract<TimelineRow, { kind
     row.projectedItem?.item.id,
   );
   const text = liveText ?? row.message.text;
+  const readAloudId = `${ctx.routeThreadKey}:${row.message.id}`;
   const messageText =
     !row.message.streaming && !row.suppressEmptyResponse && text.trim().length === 0
       ? gt`(empty response)`
@@ -53,7 +62,17 @@ export function AssistantTimelineRow({ row }: { row: Extract<TimelineRow, { kind
         data-one-answer={row.startsTurn ? "" : undefined}
       >
         <MessageAuthorHeading>One</MessageAuthorHeading>
-        <div data-thread-find-text="true">
+        <div
+          data-thread-find-text="true"
+          ref={readAloudHighlightRoot(readAloudId)}
+          onMouseMove={(event) => hoverReadAloudWord(readAloudId, event.nativeEvent)}
+          onMouseLeave={() => clearReadAloudHover(readAloudId)}
+          onClick={(event) => {
+            const reading = jumpReadAloudOnClick(readAloudId, text, event.nativeEvent);
+            if (reading)
+              void reading.then(() => toastReadAloudError(readAloudId, gt`Could not read aloud`));
+          }}
+        >
           <AssistantCitationSource
             messageId={row.message.id}
             {...(ctx.threadRef ? { threadRef: ctx.threadRef } : {})}
@@ -251,6 +270,9 @@ function AssistantMessageMeta({
       {!message.streaming && projectedItem ? (
         <AssistantReplyButton message={message} itemId={projectedItem.sourceItemId} />
       ) : null}
+      {!copyStreaming && message.text?.trim() && (
+        <ReadAloudButton id={`${ctx.routeThreadKey}:${message.id}`} text={message.text} />
+      )}
       {!message.streaming && (
         <SharedTooltipTrigger
           render={<p className="text-muted-foreground text-xs tabular-nums" />}
@@ -263,10 +285,13 @@ function AssistantMessageMeta({
   );
 }
 
+/** One's Read aloud. It steps aside when the Read aloud setting picks a voice, which has its own button. */
 function AssistantReadAloudButton({ message }: { message: ChatMessage }) {
   const gt = useGT();
   const reading = useIsReadingAloud(message.id);
   const engines = useSpeechEngines();
+  const settingsVoiceOn = useClientSettings((settings) => settings.readAloud.provider !== "off");
+  if (settingsVoiceOn) return null;
   const label = reading ? gt`Stop reading` : gt`Read aloud`;
   return (
     <SharedTooltipTrigger

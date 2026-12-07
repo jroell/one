@@ -1,19 +1,25 @@
 import { useGT } from "gt-react";
 import { memo } from "react";
+import { useFormattingLocale } from "~/i18n/I18nProvider";
 import { cn } from "~/lib/utils";
 
-export function formatCompactDiffCount(value: number): string {
+const ENGLISH_DECIMAL = new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 });
+
+export function formatCompactDiffCount(
+  value: number,
+  decimal: Intl.NumberFormat = ENGLISH_DECIMAL,
+): string {
   if (value < 1000) return String(value);
   if (value < 999_500) {
     const k = value / 1000;
-    return `${k < 10 ? k.toFixed(1).replace(/\.0$/, "") : Math.round(k)}k`;
+    return `${k < 10 ? decimal.format(Math.round(value / 100) / 10) : Math.round(k)}k`;
   }
   if (value < 999_500_000) {
     const m = value / 1_000_000;
-    return `${m < 10 ? m.toFixed(1).replace(/\.0$/, "") : Math.round(m)}m`;
+    return `${m < 10 ? decimal.format(Math.round(value / 100_000) / 10) : Math.round(m)}m`;
   }
   const b = value / 1_000_000_000;
-  return `${b < 10 ? b.toFixed(1).replace(/\.0$/, "") : Math.round(b)}b`;
+  return `${b < 10 ? decimal.format(Math.round(value / 100_000_000) / 10) : Math.round(b)}b`;
 }
 
 export const DiffStatLabel = memo(function DiffStatLabel(props: {
@@ -25,6 +31,7 @@ export const DiffStatLabel = memo(function DiffStatLabel(props: {
 }) {
   const { additions, deletions, binary = false, className, layout = "aligned" } = props;
   const gt = useGT();
+  const decimal = new Intl.NumberFormat(useFormattingLocale(), { maximumFractionDigits: 1 });
   if (binary) {
     return (
       <span
@@ -54,14 +61,14 @@ export const DiffStatLabel = memo(function DiffStatLabel(props: {
     >
       {additions > 0 ? (
         <span aria-hidden="true" className="font-mono text-diff-addition-foreground">
-          +{formatCompactDiffCount(additions)}
+          +{formatCompactDiffCount(additions, decimal)}
         </span>
       ) : layout === "aligned" ? (
         <span aria-hidden="true" />
       ) : null}
       {deletions > 0 ? (
         <span aria-hidden="true" className="font-mono text-diff-deletion-foreground">
-          -{formatCompactDiffCount(deletions)}
+          -{formatCompactDiffCount(deletions, decimal)}
         </span>
       ) : null}
     </span>

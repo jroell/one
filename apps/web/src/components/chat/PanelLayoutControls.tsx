@@ -20,6 +20,7 @@ import { ChatStatusDot } from "~/one/ChatStatusDot";
 import { VoiceChatButton } from "~/one/VoiceChatButton";
 import { WorkspaceModeSwitch } from "~/one/WorkspaceModeSwitch";
 import { useWorkspaceMode } from "~/one/workspaceMode";
+import { preloadThreadTerminalDrawer } from "../PersistentThreadTerminals";
 
 /** Matches the right inset of `ThreadPanelHeaderControl`. */
 const THREAD_PANEL_HEADER_INSET_PX = 12;
@@ -130,6 +131,8 @@ export const PanelLayoutControls = memo(function PanelLayoutControls({
           <Toggle
             className="shrink-0 [-webkit-app-region:no-drag]"
             pressed={terminalOpen}
+            onPointerEnter={terminalAvailable ? preloadThreadTerminalDrawer : undefined}
+            onFocus={terminalAvailable ? preloadThreadTerminalDrawer : undefined}
             onPressedChange={onToggleTerminal}
             aria-label={gt`Toggle terminal drawer`}
             variant="ghost"

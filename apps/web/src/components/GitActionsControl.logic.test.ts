@@ -5,6 +5,7 @@ import {
   buildMenuItems,
   requiresDefaultBranchConfirmation,
   shortBaseRefName,
+  resolveChangesTotals,
   resolveLiveThreadBranchUpdate,
   resolveQuickAction,
   getMenuActionDisabledReason,
@@ -213,5 +214,24 @@ describe("shortBaseRefName", () => {
     assert.equal(shortBaseRefName("origin/release/2026"), "release/2026");
     assert.equal(shortBaseRefName("upstream/main"), "upstream/main");
     assert.equal(shortBaseRefName("main"), "main");
+  });
+});
+
+describe("resolveChangesTotals", () => {
+  it("omits the file breakdown when workingTree.files are omitted and no branch preview is cached", () => {
+    assert.deepEqual(
+      resolveChangesTotals(
+        status({
+          workingTree: {
+            files: [],
+            filesOmitted: true,
+            fileCount: 3,
+            insertions: 7,
+            deletions: 2,
+          },
+        }),
+      ),
+      { insertions: 7, deletions: 2, baseRef: null, breakdown: null },
+    );
   });
 });

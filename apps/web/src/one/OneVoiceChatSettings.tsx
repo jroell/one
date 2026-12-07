@@ -23,7 +23,7 @@ import {
   stopReadingAloud,
   useIsReadingAloud,
   useSpeechEngines,
-} from "~/speech/readAloud";
+} from "~/speech/readAloudReply";
 import {
   READ_ALOUD_RATES,
   setReadAloudRate,

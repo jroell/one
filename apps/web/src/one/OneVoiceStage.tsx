@@ -24,7 +24,7 @@ import {
   voiceLevel,
   type VoiceBridge,
 } from "./voiceBridge";
-import { speakWith, useSpeechEngines } from "~/speech/readAloud";
+import { speakWith, useSpeechEngines } from "~/speech/readAloudReply";
 import { settledMarkdown, type SpeechChunk } from "~/speech/speechChunks";
 import type { SpeechPlayback } from "~/speech/speechOutput";
 import {

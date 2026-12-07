@@ -1,7 +1,11 @@
 import type { EnvironmentId, PullRequestLinkedThreadsResult } from "@t3tools/contracts";
 
 import type { DraftId } from "./composerDraftStore";
-import { dispatchCommandPalette, isCommandPaletteMounted } from "./commandPaletteStore";
+import {
+  dispatchCommandPalette,
+  isCommandPaletteMounted,
+  isCommandPalettePopupMounted,
+} from "./commandPaletteStore";
 
 export interface CommandPaletteLinkedThreads {
   readonly environmentId: EnvironmentId;
@@ -44,7 +48,7 @@ export function openCommandPalette(detail: CommandPaletteOpenDetail = {}): void 
  */
 export function isCommandPaletteOpen(): boolean {
   return (
-    typeof document !== "undefined" &&
-    document.querySelector("[data-command-palette], [data-shortcuts-sheet]") !== null
+    isCommandPalettePopupMounted() ||
+    (typeof document !== "undefined" && document.querySelector("[data-shortcuts-sheet]") !== null)
   );
 }

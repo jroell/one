@@ -1,149 +1,156 @@
-import { synthesizeCloudSpeech } from "@t3tools/client-runtime/voice-input";
-import type { EnvironmentId } from "@t3tools/contracts";
-import * as Option from "effect/Option";
-import { useGT } from "gt-react";
-import { useSyncExternalStore } from "react";
-
-import { useStableCallback } from "~/hooks/useStableCallback";
-import { speakableText } from "~/one/voiceSession";
-import { toastManager } from "../components/ui/toast";
-import { useEnvironment } from "../state/environments";
-import { usePreparedConnection } from "../state/session";
-import { useReadAloudRate, useReadAloudVoice } from "./readAloudVoice";
-import { runEnvironmentSpeech } from "./runEnvironmentSpeech";
+import { m } from "~/i18n/messages";
+import { prepareReadAloudMath } from "./readAloudMath";
 import {
-  claimSpeech,
-  createCloudEngine,
-  createSystemEngine,
-  startSpeech,
-  type SpeechEngine,
+  createEnvironmentReadAloud,
+  createReadAloudController,
   type SpeechPlayback,
-  type SpeechPlaybackHandlers,
-} from "./speechOutput";
+  type SpokenWord,
+} from "@t3tools/client-runtime/read-aloud";
+import { spokenWordAt } from "@t3tools/shared/read-aloud";
+import { readPreparedConnection } from "../state/session";
+import { canCapturePlayback, playbackLevels } from "./playbackLevels";
+import { runEnvironmentSpeech } from "./runEnvironmentSpeech";
 
-export type SpeechEngines = Readonly<{
-  primary: SpeechEngine | null;
-  fallback: SpeechEngine | null;
-  /** Says once per reading that the cloud voice failed and the device voice took over. */
-  onFallback: (error: unknown) => void;
-}>;
-
-function errorMessage(error: unknown): string {
-  return error instanceof Error && error.message ? error.message : String(error);
-}
-
-/**
- * Builds the engines for the voice chosen in Settings: a cloud voice through the environment that
- * holds the OpenRouter key, with the device voice as its fallback, or the device voice alone.
- */
-export function useSpeechEngines(): () => SpeechEngines {
-  const gt = useGT();
-  const voice = useReadAloudVoice();
-  const rate = useReadAloudRate();
-  const cloudEnvironmentId = voice.kind === "cloud" ? (voice.environmentId as EnvironmentId) : null;
-  const environment = useEnvironment(cloudEnvironmentId);
-  const prepared = Option.getOrNull(usePreparedConnection(cloudEnvironmentId));
-  const cloudReady =
-    environment?.serverConfig?.environment.capabilities.cloudSpeechSynthesis === true &&
-    prepared !== null;
-  return useStableCallback((): SpeechEngines => {
-    const device = createSystemEngine({
-      voiceURI: voice.kind === "system" ? voice.voiceURI : null,
-      rate,
-    });
-    const onFallback = (error: unknown) =>
-      toastManager.add({
-        type: "warning",
-        title: gt`Reading with this device’s voice`,
-        description: gt`The OpenRouter voice failed: ${{ reason: errorMessage(error) }}`,
-      });
-    if (voice.kind !== "cloud" || !cloudReady || prepared === null) {
-      return { primary: device, fallback: null, onFallback };
-    }
-    const { model, format } = voice;
-    const cloud = createCloudEngine({
-      format,
-      rate,
-      synthesize: (text, signal) =>
-        runEnvironmentSpeech(
-          synthesizeCloudSpeech(
-            prepared,
-            { model, voice: voice.voice, text },
-            () => !signal.aborted,
-          ),
-          { signal },
-        ),
-    });
-    return { primary: cloud, fallback: device, onFallback };
+function systemPlayback(
+  text: string,
+  voice: string,
+  speed: number,
+  language: string,
+): SpeechPlayback {
+  if (!("speechSynthesis" in window))
+    throw new Error("System voices are not available in this browser.");
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.rate = speed;
+  if (language !== "auto") utterance.lang = language;
+  utterance.voice = speechSynthesis.getVoices().find((entry) => entry.voiceURI === voice) ?? null;
+  let done: () => void = () => {};
+  let reject: (error: Error) => void = () => {};
+  const finished = new Promise<void>((resolve, fail) => {
+    done = resolve;
+    reject = fail;
   });
+  utterance.onend = done;
+  utterance.onerror = () => reject(new Error("The system voice could not read this response."));
+  const listeners = new Set<(word: SpokenWord | null) => void>();
+  // Some voices, such as Chrome's network voices, send no boundaries; those read unhighlighted.
+  utterance.onboundary = (event) => {
+    if (event.name !== "word") return;
+    const word = spokenWordAt(text, event.charIndex);
+    for (const listener of listeners) listener(word);
+  };
+  let started = false;
+  return {
+    play: async () => {
+      if (started) speechSynthesis.resume();
+      else {
+        started = true;
+        speechSynthesis.resume();
+        speechSynthesis.speak(utterance);
+      }
+    },
+    pause: () => speechSynthesis.pause(),
+    stop: () => {
+      utterance.onerror = null;
+      speechSynthesis.cancel();
+      done();
+    },
+    finished,
+    words: (listener) => {
+      listeners.add(listener);
+      return () => {
+        listeners.delete(listener);
+      };
+    },
+  };
 }
 
-/** Starts reading `text` with these engines as the only reading; null when no engine can speak. */
-export function speakWith(
-  engines: SpeechEngines,
-  handlers: SpeechPlaybackHandlers = {},
-): SpeechPlayback | null {
-  if (engines.primary === null) return null;
-  return claimSpeech(
-    startSpeech(engines.primary, engines.fallback, {
-      ...handlers,
-      onFallback: (error) => {
-        engines.onFallback(error);
-        handlers.onFallback?.(error);
+// Each one moves the media clock or starts or stops it.
+const CLOCK_EVENTS = ["play", "playing", "pause", "seeked", "ratechange", "waiting"] as const;
+
+const environmentReadAloud = createEnvironmentReadAloud({
+  connection: readPreparedConnection,
+  run: (effect, signal) => runEnvironmentSpeech(effect, signal && { signal }),
+});
+
+export const warmReadAloud = environmentReadAloud.warm;
+
+export const readAloudController = createReadAloudController(
+  async (text, settings, signal, from) => {
+    if (settings.provider === "system")
+      return systemPlayback(text, settings.voice, settings.speed, settings.language);
+    const speech = await environmentReadAloud.start(text, settings, signal, from);
+    const audio = new Audio();
+    // CORS mode, like the environment's API requests, so the waveform can read what plays.
+    audio.crossOrigin = "anonymous";
+    audio.src = speech.url;
+    audio.defaultPlaybackRate = audio.playbackRate = speech.rate(settings.speed);
+    // Where in the speech the element's audio starts, once a seek opened it again.
+    let opensAt = 0;
+    let done: () => void = () => {};
+    const finished = new Promise<void>((resolve, reject) => {
+      done = resolve;
+      audio.onended = () => resolve();
+      audio.onerror = () => reject(new Error("Could not play the generated speech."));
+    });
+    let timed: ReturnType<typeof speech.timedWords> | null = null;
+    // Safari cannot capture the audio element's output, so the meter follows the loudness the
+    // environment measured instead.
+    const measured = !canCapturePlayback(audio);
+    const timedWords = () => {
+      if (timed) return timed;
+      const created = speech.timedWords(
+        () => ({
+          seconds: opensAt + audio.currentTime,
+          rate: audio.playbackRate,
+          playing: !audio.paused,
+        }),
+        measured,
+      );
+      for (const type of CLOCK_EVENTS) audio.addEventListener(type, created.refresh);
+      return (timed = created);
+    };
+    return {
+      play: () => audio.play(),
+      pause: () => audio.pause(),
+      stop: () => {
+        if (timed) for (const type of CLOCK_EVENTS) audio.removeEventListener(type, timed.refresh);
+        timed?.stop();
+        audio.pause();
+        audio.removeAttribute("src");
+        audio.load();
+        done();
       },
-    }),
-  );
-}
+      finished,
+      words: (listener) => timedWords().subscribe(listener),
+      seek: (at) => {
+        const seconds = timed?.secondsAt(at);
+        if (seconds === undefined) return false;
+        if (seekable(audio, seconds - opensAt)) audio.currentTime = seconds - opensAt;
+        else {
+          // A live stream ignores seeks beyond what the browser can seek; the environment opens
+          // the audio there instead.
+          const playing = !audio.paused;
+          opensAt = seconds;
+          audio.src = speech.urlAt(seconds);
+          if (playing) void audio.play().catch(() => {});
+        }
+        timed?.refresh();
+        return true;
+      },
+      setSpeed: (speed) => {
+        audio.defaultPlaybackRate = audio.playbackRate = speech.rate(speed);
+        timed?.refresh();
+      },
+      levels: (listener) =>
+        measured ? timedWords().followLevels(listener) : playbackLevels(audio, listener),
+    };
+  },
+  m,
+  prepareReadAloudMath,
+);
 
-let readingId: string | null = null;
-let reading: SpeechPlayback | null = null;
-const listeners = new Set<() => void>();
-
-function setReading(id: string | null, playback: SpeechPlayback | null): void {
-  readingId = id;
-  reading = playback;
-  for (const listener of listeners) listener();
-}
-
-function subscribe(listener: () => void): () => void {
-  listeners.add(listener);
-  return () => listeners.delete(listener);
-}
-
-/** Whether the message with this id is being read aloud. */
-export function useIsReadingAloud(id: string): boolean {
-  return useSyncExternalStore(
-    subscribe,
-    () => readingId === id,
-    () => false,
-  );
-}
-
-/** Whether any reply is being read aloud with the Read aloud button. */
-export function useIsAnyReadingAloud(): boolean {
-  return useSyncExternalStore(
-    subscribe,
-    () => readingId !== null,
-    () => false,
-  );
-}
-
-export function stopReadingAloud(): void {
-  reading?.stop();
-  setReading(null, null);
-}
-
-/** Reads a reply aloud as the device reads it in voice chat: no code, no addresses. */
-export function readAloud(id: string, markdown: string, engines: SpeechEngines): boolean {
-  stopReadingAloud();
-  const text = speakableText(markdown);
-  if (!text) return false;
-  const playback = speakWith(engines);
-  if (playback === null) return false;
-  setReading(id, playback);
-  playback.update(text, true);
-  void playback.done.finally(() => {
-    if (reading === playback) setReading(null, null);
-  });
-  return true;
+function seekable(audio: HTMLAudioElement, seconds: number) {
+  for (let index = 0; index < audio.seekable.length; index++)
+    if (audio.seekable.start(index) <= seconds && seconds <= audio.seekable.end(index)) return true;
+  return false;
 }

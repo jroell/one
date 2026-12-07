@@ -764,9 +764,10 @@ export function UsageProviderChart({
   );
 
   const toY = (value: number) => valueToY(value, scale.max);
-  const format = metric === "tokens" ? formatTokens : (value: number) => formatUsd(value, locale);
-  const axisFormat =
-    metric === "tokens" ? formatTokens : (value: number) => formatAxisUsd(value, locale);
+  const format = (value: number) =>
+    metric === "tokens" ? formatTokens(value, locale) : formatUsd(value, locale);
+  const axisFormat = (value: number) =>
+    metric === "tokens" ? formatTokens(value, locale) : formatAxisUsd(value, locale);
   const chartLabel =
     resolution === "hour"
       ? metric === "tokens"
