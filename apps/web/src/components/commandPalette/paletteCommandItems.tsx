@@ -15,6 +15,7 @@ import {
   HashIcon,
   InfoIcon,
   KeyboardIcon,
+  ListTreeIcon,
   MailOpenIcon,
   MessageSquarePlusIcon,
   MicIcon,
@@ -26,6 +27,7 @@ import {
   RefreshCwIcon,
   SquareTerminalIcon,
   Undo2Icon,
+  UngroupIcon,
   type LucideIcon,
 } from "lucide-react";
 import { msg } from "gt-react";
@@ -243,6 +245,8 @@ const THREAD_ACTION_ROWS: Partial<
     keywords: ["new thread", "branch", "same branch", "start"],
     icon: MessageSquarePlusIcon,
   },
+  group: { keywords: ["group", "new group", "organize", "related"], icon: ListTreeIcon },
+  ungroup: { keywords: ["ungroup", "remove from group", "group"], icon: UngroupIcon },
   archive: { keywords: ["archive", "close", "remove", "hide"], icon: ArchiveIcon },
 };
 
@@ -318,6 +322,31 @@ export function buildThreadCommandItems(input: {
               searchTerms: [preset.label],
               icon: <ClockIcon className={ITEM_ICON_CLASS} />,
               run: () => run(preset.id),
+            })),
+          },
+        ],
+      });
+    } else if (entry.id === "groups") {
+      const choices = (entry.children ?? []).filter((child) => !child.disabled);
+      items.push({
+        kind: "submenu",
+        value: "thread-action:groups",
+        section,
+        title: entry.label,
+        searchTerms: ["group", "add to group", "move to group", "organize"],
+        icon: <ListTreeIcon className={ITEM_ICON_CLASS} />,
+        addonIcon: <ListTreeIcon className={ADDON_ICON_CLASS} />,
+        groups: [
+          {
+            value: "thread-groups",
+            label: entry.label,
+            items: choices.map((choice) => ({
+              kind: "action" as const,
+              value: `thread-action:${choice.id}`,
+              title: choice.label,
+              searchTerms: [choice.label],
+              icon: <ListTreeIcon className={ITEM_ICON_CLASS} />,
+              run: () => run(choice.id),
             })),
           },
         ],
