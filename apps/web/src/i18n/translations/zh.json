@@ -5195,10 +5195,10 @@
   "5edffe5111715a81": "此链接指向 One 无法读取的拉取请求。",
   "7e2a2a42f64ae9aa": "此链接不包含提示词。",
   "51dd25d99cbc381b": "此链接指向 One 无法读取的仓库。",
-  "f6dd82054d2c8b75": [
+  "98a2c2c3fb2acc4b": [
     "停止录音后，",
     ["environment"],
-    " 会将录音发送至 OpenRouter。OpenRouter 决定由谁运行模型。T3 会请求不保留数据；你的 OpenRouter 账户可能允许出于安全目的保留数据。"
+    " 会将录音发送至 OpenRouter。OpenRouter 决定由谁运行模型。One 会请求不保留数据；你的 OpenRouter 账户可能允许出于安全目的保留数据。"
   ],
   "3dddfb8a85fbfab9": [
     "停止后，",
@@ -7929,7 +7929,7 @@
   "5bbacca51fb6de81": ["无法准备 SSH 环境：", ["message"]],
   "7961921fa0027283": "SSH 环境没有签发配对凭据。",
   "5f186df546f1f73c": ["该主机连接到的是另一台机器 ", ["label"], "。请将其作为单独的环境添加。"],
-  "7fe6ee1a16a6fad6": [
+  "d49bf02242062354": [
     ["label"],
     " 运行的是 One ",
     ["serverVersion"],
@@ -7937,7 +7937,7 @@
     ["appVersion"],
     "，该服务器无法接受其配对。请重启 ",
     ["label"],
-    " 上的 T3 服务器使其运行 ",
+    " 上的 One 服务器使其运行 ",
     ["appVersion"],
     "，然后重试。"
   ],

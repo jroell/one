@@ -5714,10 +5714,10 @@
   "5edffe5111715a81": "Länken pekar på en pull request som One inte kan läsa.",
   "7e2a2a42f64ae9aa": "Den här länken har ingen prompt.",
   "51dd25d99cbc381b": "Länken pekar på ett arkiv som One inte kan läsa.",
-  "f6dd82054d2c8b75": [
+  "98a2c2c3fb2acc4b": [
     "När du stoppar skickar ",
     ["environment"],
-    " inspelningen till OpenRouter. OpenRouter väljer vem som kör din modell. T3 begär att ingen data sparas; ditt OpenRouter-konto kan tillåta lagring av säkerhetsskäl."
+    " inspelningen till OpenRouter. OpenRouter väljer vem som kör din modell. One begär att ingen data sparas; ditt OpenRouter-konto kan tillåta lagring av säkerhetsskäl."
   ],
   "3dddfb8a85fbfab9": [
     "När du stoppar skickar ",
@@ -8634,13 +8634,13 @@
     ["label"],
     ", en annan dator. Lägg till den som en egen miljö i stället."
   ],
-  "7fe6ee1a16a6fad6": [
+  "d49bf02242062354": [
     ["label"],
     " kör One ",
     ["serverVersion"],
     ", men den här skrivbordsappen är ",
     ["appVersion"],
-    ", och servern kunde inte ta emot parkopplingen. Starta om T3-servern på ",
+    ", och servern kunde inte ta emot parkopplingen. Starta om One-servern på ",
     ["label"],
     " så att den kör ",
     ["appVersion"],

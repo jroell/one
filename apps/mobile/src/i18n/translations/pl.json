@@ -2750,6 +2750,8 @@
   "305873990baf4738": "Grupuj wątki panelu bocznego w foldery projektów. Przypięte wątki zostają na górze, a Uśpione i Dokończone pod folderami.",
   "ccc1e5c173b087a2": "Nieciekawy panel boczny (grupowanie po projekcie)",
   "7f4410b72f4ab572": ["Beta: ", ["feature"]],
+  "2f50aa20dc2b1bf0": "Grupy wątków",
+  "af6b4f3907152a1f": "Trzymaj powiązane wątki komputera razem na liście wątków, z wątkami z innych projektów i komputerów. Jego agenci mogą odczytywać i zmieniać grupy. Włącz to dla każdego komputera. Grupy twórz i edytuj w wersji internetowej lub na komputerze.",
   "1c1929d5704758d3": "Powiązane środowiska",
   "c7bf5f50c9f01bd4": "Pozwól agentom na maszynie pracować na Twoich innych maszynach, a ich agentom na niej. Włącz to dla każdej maszyny. Gdy wyłączone, nic nowego nie startuje przez łącze; działające zadania się kończą.",
   "eaa192350a5a77de": "Szybki checkout worktree",
@@ -8404,6 +8406,7 @@
   ],
   "0711643f9d3fb731": "Relay odrzucił wygasły dowód publikacji aktywności agenta.",
   "57a2b2f0a8bbe64e": ["Relay odrzucił dowód publikacji aktywności agenta (", ["reason"], ")."],
+  "8aa9ad39cfb09049": "Relay ogranicza aktualizacje aktywności agenta z tego środowiska.",
   "60b223a4ed49fb07": "Klucz tego komputera się zmienił. Odśwież i ponownie porównaj kod.",
   "93cd1976850fed52": ["Relay odrzucił żądanie komputera (", ["reason"], ")."],
   "2bd26446508bc312": "To żądanie komputera już nie istnieje.",
@@ -9003,6 +9006,7 @@
     ]
   ],
   "e9f7bbee69f6ff6b": [["items"], " i ", ["last"]],
+  "9cbfb8fc9be6b579": ["Obserwowanie pull requestów ", ["references"]],
   "6c9cb181dee397d3": ["Oczekiwanie · ", ["label"]],
   "d6e16bc660376879": ["Działa · ", ["label"]],
   "82aeb2358dc16045": ["Oczekiwanie na ", ["groups"]],
@@ -11139,10 +11143,10 @@
   "5edffe5111715a81": "Ten link wskazuje pull request, którego One nie może odczytać.",
   "7e2a2a42f64ae9aa": "Ten link nie ma promptu.",
   "51dd25d99cbc381b": "Ten link wskazuje repozytorium, którego One nie może odczytać.",
-  "f6dd82054d2c8b75": [
+  "98a2c2c3fb2acc4b": [
     "Po zatrzymaniu ",
     ["environment"],
-    " wysyła nagranie do OpenRouter. OpenRouter wybiera, kto uruchamia Twój model. T3 żąda zerowego przechowywania danych; Twoje konto OpenRouter może zezwalać na przechowywanie ze względów bezpieczeństwa."
+    " wysyła nagranie do OpenRouter. OpenRouter wybiera, kto uruchamia Twój model. One żąda zerowego przechowywania danych; Twoje konto OpenRouter może zezwalać na przechowywanie ze względów bezpieczeństwa."
   ],
   "3dddfb8a85fbfab9": [
     "Po zatrzymaniu ",
@@ -14278,6 +14282,8 @@
       }
     ]
   ],
+  "de533f3b7a625f7b": "Model niedostępny",
+  "a7a253c5faa4cd0d": "Skonfiguruj tego dostawcę na webie lub desktopie albo wybierz inny model.",
   "eb063890f20c2cbb": "Katalog",
   "a146ee1d9ef69ff7": "Zarządzaj ukrytymi modelami",
   "645c4ef157beeaf7": "Nie udało się odświeżyć modeli",
@@ -14285,10 +14291,13 @@
   "0492d000917ad57f": "Twój prompt zawiera w tekście „ultrathink”. Usuń to, aby zmienić tę opcję.",
   "cd31d4062208981f": "Wszyscy dostawcy",
   "fd0e3dabf28f6c06": "Ustawienia wątku",
+  "92482884b20a2264": "Anuluj ustawienia wątku",
   "686ff5c5493e3e5b": "Filtry modeli",
   "056a7d2d40da10d3": "Tylko ulubione",
   "c1899370994a56c8": "Dostawca",
   "3810eda57e4cf9bb": "Pokaż starsze modele",
+  "6981a79a41fb2188": "Zapisz",
+  "58ca2fa0558f5710": "Gotowe",
   "44e006e05711cd76": "Opcja",
   "7e1628e78b2e4870": "Opcje",
   "33b3a991b631fde5": ["Otwórz czat boczny ", ["title"]],
@@ -15287,14 +15296,5 @@
   "1ab119761e56e578": "Ustawia zarówno jasny, jak i ciemny wygląd",
   "24acaf6376f08666": ["Motyw ", ["theme"]],
   "fc81bc22e1922b68": ["Wygląd ", ["mode"]],
-  "8d545d54c0a9e950": "Ukrywa polecenia, edycje i wyszukiwania uruchamiane przez agentów. Ukryj udane zachowuje niepowodzenia. Zen pokazuje tylko końcowe odpowiedzi. Zatwierdzenia, pytania i błędy są zawsze widoczne.",
-  "de533f3b7a625f7b": "Model niedostępny",
-  "a7a253c5faa4cd0d": "Skonfiguruj tego dostawcę na webie lub desktopie albo wybierz inny model.",
-  "92482884b20a2264": "Anuluj ustawienia wątku",
-  "6981a79a41fb2188": "Zapisz",
-  "58ca2fa0558f5710": "Gotowe",
-  "af6b4f3907152a1f": "Trzymaj powiązane wątki komputera razem na liście wątków, z wątkami z innych projektów i komputerów. Jego agenci mogą odczytywać i zmieniać grupy. Włącz to dla każdego komputera. Grupy twórz i edytuj w wersji internetowej lub na komputerze.",
-  "2f50aa20dc2b1bf0": "Grupy wątków",
-  "9cbfb8fc9be6b579": ["Obserwowanie pull requestów ", ["references"]],
-  "8aa9ad39cfb09049": "Relay ogranicza aktualizacje aktywności agenta z tego środowiska."
+  "8d545d54c0a9e950": "Ukrywa polecenia, edycje i wyszukiwania uruchamiane przez agentów. Ukryj udane zachowuje niepowodzenia. Zen pokazuje tylko końcowe odpowiedzi. Zatwierdzenia, pytania i błędy są zawsze widoczne."
 }

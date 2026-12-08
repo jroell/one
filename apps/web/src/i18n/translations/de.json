@@ -5801,10 +5801,10 @@
   "5edffe5111715a81": "Dieser Link verweist auf einen Pull Request, den One nicht lesen kann.",
   "7e2a2a42f64ae9aa": "Dieser Link enthält keinen Prompt.",
   "51dd25d99cbc381b": "Dieser Link verweist auf ein Repository, das One nicht lesen kann.",
-  "f6dd82054d2c8b75": [
+  "98a2c2c3fb2acc4b": [
     "Wenn du stoppst, sendet ",
     ["environment"],
-    " die Aufnahme an OpenRouter. OpenRouter wählt aus, wer dein Modell ausführt. T3 fordert keine Datenspeicherung an; dein OpenRouter-Konto erlaubt möglicherweise eine Speicherung aus Sicherheitsgründen."
+    " die Aufnahme an OpenRouter. OpenRouter wählt aus, wer dein Modell ausführt. One fordert keine Datenspeicherung an; dein OpenRouter-Konto erlaubt möglicherweise eine Speicherung aus Sicherheitsgründen."
   ],
   "3dddfb8a85fbfab9": [
     "Wenn du stoppst, sendet ",
@@ -8745,13 +8745,13 @@
     ["label"],
     ", einen anderen Rechner. Füge ihn stattdessen als eigene Umgebung hinzu."
   ],
-  "7fe6ee1a16a6fad6": [
+  "d49bf02242062354": [
     ["label"],
     " verwendet One ",
     ["serverVersion"],
     ", dieser Desktop aber ",
     ["appVersion"],
-    ", und der Server konnte die Kopplung nicht annehmen. Starte den T3-Server auf ",
+    ", und der Server konnte die Kopplung nicht annehmen. Starte den One-Server auf ",
     ["label"],
     " neu, damit er ",
     ["appVersion"],

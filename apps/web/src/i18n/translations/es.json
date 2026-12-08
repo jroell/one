@@ -5739,10 +5739,10 @@
   "5edffe5111715a81": "Este enlace nombra un pull request que One no puede leer.",
   "7e2a2a42f64ae9aa": "Este enlace no tiene prompt.",
   "51dd25d99cbc381b": "Este enlace nombra un repositorio que One no puede leer.",
-  "f6dd82054d2c8b75": [
+  "98a2c2c3fb2acc4b": [
     "Cuando te detengas, ",
     ["environment"],
-    " envía la grabación a OpenRouter. OpenRouter elige quién ejecuta tu modelo. T3 solicita retención de datos cero; tu cuenta de OpenRouter puede permitir la retención por seguridad."
+    " envía la grabación a OpenRouter. OpenRouter elige quién ejecuta tu modelo. One solicita retención de datos cero; tu cuenta de OpenRouter puede permitir la retención por seguridad."
   ],
   "3dddfb8a85fbfab9": [
     "Cuando te detengas, ",
@@ -8684,13 +8684,13 @@
     ["label"],
     ", otra máquina. Añádelo como un entorno propio."
   ],
-  "7fe6ee1a16a6fad6": [
+  "d49bf02242062354": [
     ["label"],
     " ejecuta One ",
     ["serverVersion"],
     ", pero este escritorio tiene la ",
     ["appVersion"],
-    ", y ese servidor no pudo aceptar su emparejamiento. Reinicia el servidor T3 en ",
+    ", y ese servidor no pudo aceptar su emparejamiento. Reinicia el servidor One en ",
     ["label"],
     " para que ejecute la ",
     ["appVersion"],

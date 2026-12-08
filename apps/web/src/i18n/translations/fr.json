@@ -5772,10 +5772,10 @@
   "5edffe5111715a81": "Ce lien désigne une pull request que One ne peut pas lire.",
   "7e2a2a42f64ae9aa": "Ce lien ne contient aucun prompt.",
   "51dd25d99cbc381b": "Ce lien désigne un dépôt que One ne peut pas lire.",
-  "f6dd82054d2c8b75": [
+  "98a2c2c3fb2acc4b": [
     "Une fois l’enregistrement arrêté, ",
     ["environment"],
-    " l’envoie à OpenRouter. OpenRouter choisit qui exécute votre modèle. T3 demande une conservation nulle des données ; votre compte OpenRouter peut autoriser une conservation à des fins de sécurité."
+    " l’envoie à OpenRouter. OpenRouter choisit qui exécute votre modèle. One demande une conservation nulle des données ; votre compte OpenRouter peut autoriser une conservation à des fins de sécurité."
   ],
   "3dddfb8a85fbfab9": [
     "Une fois l’enregistrement arrêté, ",
@@ -8735,13 +8735,13 @@
     ["label"],
     ", une autre machine. Ajoutez-la plutôt comme environnement à part entière."
   ],
-  "7fe6ee1a16a6fad6": [
+  "d49bf02242062354": [
     ["label"],
     " exécute One ",
     ["serverVersion"],
     ", mais cette app desktop est en ",
     ["appVersion"],
-    ", et ce serveur n’a pas pu accepter l’appairage. Redémarrez le serveur T3 sur ",
+    ", et ce serveur n’a pas pu accepter l’appairage. Redémarrez le serveur One sur ",
     ["label"],
     " pour qu’il exécute ",
     ["appVersion"],

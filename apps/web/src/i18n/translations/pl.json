@@ -6454,10 +6454,10 @@
   "5edffe5111715a81": "Ten link wskazuje pull request, którego One nie może odczytać.",
   "7e2a2a42f64ae9aa": "Ten link nie ma promptu.",
   "51dd25d99cbc381b": "Ten link wskazuje repozytorium, którego One nie może odczytać.",
-  "f6dd82054d2c8b75": [
+  "98a2c2c3fb2acc4b": [
     "Po zatrzymaniu ",
     ["environment"],
-    " wysyła nagranie do OpenRouter. OpenRouter wybiera, kto uruchamia Twój model. T3 żąda zerowego przechowywania danych; Twoje konto OpenRouter może zezwalać na przechowywanie ze względów bezpieczeństwa."
+    " wysyła nagranie do OpenRouter. OpenRouter wybiera, kto uruchamia Twój model. One żąda zerowego przechowywania danych; Twoje konto OpenRouter może zezwalać na przechowywanie ze względów bezpieczeństwa."
   ],
   "3dddfb8a85fbfab9": [
     "Po zatrzymaniu ",
@@ -9603,13 +9603,13 @@
     ["label"],
     ", innego komputera. Dodaj go zamiast tego jako osobne środowisko."
   ],
-  "7fe6ee1a16a6fad6": [
+  "d49bf02242062354": [
     ["label"],
     " uruchamia One ",
     ["serverVersion"],
     ", ale ten desktop to ",
     ["appVersion"],
-    " i tamten serwer nie mógł przyjąć parowania. Uruchom ponownie serwer T3 na ",
+    " i tamten serwer nie mógł przyjąć parowania. Uruchom ponownie serwer One na ",
     ["label"],
     ", aby działał w wersji ",
     ["appVersion"],

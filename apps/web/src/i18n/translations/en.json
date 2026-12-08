@@ -5644,10 +5644,10 @@
   "5edffe5111715a81": "This link names a pull request One cannot read.",
   "7e2a2a42f64ae9aa": "This link has no prompt.",
   "51dd25d99cbc381b": "This link names a repository One cannot read.",
-  "f6dd82054d2c8b75": [
+  "98a2c2c3fb2acc4b": [
     "After you stop, ",
     ["environment"],
-    " sends the recording to OpenRouter. OpenRouter chooses who runs your model. T3 requests zero data retention; your OpenRouter account may allow safety retention."
+    " sends the recording to OpenRouter. OpenRouter chooses who runs your model. One requests zero data retention; your OpenRouter account may allow safety retention."
   ],
   "3dddfb8a85fbfab9": [
     "After you stop, ",
@@ -8538,13 +8538,13 @@
     ["label"],
     ", a different machine. Add it as its own environment instead."
   ],
-  "7fe6ee1a16a6fad6": [
+  "d49bf02242062354": [
     ["label"],
     " runs One ",
     ["serverVersion"],
     ", but this desktop is ",
     ["appVersion"],
-    ", and that server could not accept its pairing. Restart the T3 server on ",
+    ", and that server could not accept its pairing. Restart the One server on ",
     ["label"],
     " so it runs ",
     ["appVersion"],
