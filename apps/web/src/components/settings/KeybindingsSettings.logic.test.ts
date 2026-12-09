@@ -464,8 +464,7 @@ describe("spokenShortcutLabel", () => {
 
   it("builds the short name from its own message, so a language that words the full name differently still gets it", () => {
     // A resolver standing for another language: every message comes back marked.
-    const marked = ((message, variables) =>
-      typeof message === "string" ? `xx ${m(message, variables)}` : message) as MessageResolver;
+    const marked = ((message, variables) => `xx ${m(message, variables)}`) as MessageResolver;
     expect(commandActionLabel("thread.next" as never, marked, "thread")).toBe("xx Next");
     expect(commandActionLabel("thread.jump.3" as never, marked, "thread")).toBe("xx Jump to 3");
     expect(commandActionLabel("thread.next" as never, marked)).toBe("xx Thread: next");
