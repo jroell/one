@@ -67,6 +67,7 @@ function ThreadHeader({ fixture }: { fixture: ReturnType<typeof setup> }) {
     rightPanelMaximized: false,
     supportsPullRequests: false,
     pullRequestsSurfaceAvailable: false,
+    subagentsSurfaceAvailable: false,
     gitCwd: null,
     activeProjectCwd: null,
     onDiffPanelOpen: undefined,
