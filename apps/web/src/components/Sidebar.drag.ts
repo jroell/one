@@ -172,7 +172,7 @@ export function createSidebarCollisionDetection(
  * What every row does when nothing is being dragged. One function for the whole app: a new one per
  * render would change the SortableContext value, and every row that reads it would render again.
  */
-export const idleSidebarSortingStrategy: SortingStrategy = () => stationary;
+const idleSidebarSortingStrategy: SortingStrategy = () => stationary;
 
 export function createSidebarSortingStrategy(input: {
   items: readonly SidebarListItem[];
