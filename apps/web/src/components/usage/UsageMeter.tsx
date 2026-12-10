@@ -1,4 +1,4 @@
-import type { LimitPace } from "@t3tools/shared/usageLimits";
+import { type LimitPace, usageLimitDisplayPercent } from "@t3tools/shared/usageLimits";
 import { T, useGT } from "gt-react";
 import type { CSSProperties } from "react";
 
@@ -16,19 +16,26 @@ export function LimitMeter({
   pace,
   color,
   label,
+  showUsed = false,
 }: {
   readonly remaining: number;
   readonly timeLeft: number | null;
   readonly pace: LimitPace | null;
   readonly color: string;
   readonly label: string;
+  /** Fill by the share used instead of the share left (the "Show usage consumed" setting). */
+  readonly showUsed?: boolean;
 }) {
   const gt = useGT();
   const state = meterState(remaining);
   const gap = behindPaceGap(remaining, timeLeft, pace);
+  const displayed = usageLimitDisplayPercent(remaining, showUsed);
+  const marker = timeLeft === null ? null : usageLimitDisplayPercent(timeLeft, showUsed);
+  // Showing use mirrors the channel: the stretch between the share left and even pace flips with it.
+  const gapSpan = gap ? (showUsed ? { from: 100 - gap.to, to: 100 - gap.from } : gap) : null;
   const style = {
     "--usage-accent": color,
-    "--usage-shift": `${remaining - 100}%`,
+    "--usage-shift": `${displayed - 100}%`,
   } as CSSProperties;
 
   return (
@@ -37,27 +44,27 @@ export function LimitMeter({
       aria-label={label}
       aria-valuemin={0}
       aria-valuemax={100}
-      aria-valuenow={remaining}
-      aria-valuetext={gt`${{ remaining }}% left`}
+      aria-valuenow={displayed}
+      aria-valuetext={showUsed ? gt`${{ used: displayed }}% used` : gt`${{ remaining }}% left`}
       className="usage-meter"
       data-state={state}
       style={style}
     >
       <div className="usage-meter-channel">
-        {gap ? (
+        {gapSpan ? (
           <span
             aria-hidden
             className="usage-meter-gap"
-            style={{ left: `${gap.from}%`, width: `${gap.to - gap.from}%` }}
+            style={{ left: `${gapSpan.from}%`, width: `${gapSpan.to - gapSpan.from}%` }}
           />
         ) : null}
-        {remaining > 0 ? <span aria-hidden className="usage-meter-fill" /> : null}
+        {displayed > 0 ? <span aria-hidden className="usage-meter-fill" /> : null}
       </div>
-      {timeLeft === null ? null : (
+      {timeLeft === null || marker === null ? null : (
         <Tooltip>
           <TooltipTrigger
             render={
-              <span aria-hidden className="usage-meter-marker" style={{ left: `${timeLeft}%` }} />
+              <span aria-hidden className="usage-meter-marker" style={{ left: `${marker}%` }} />
             }
           >
             <span className="usage-meter-caret" />
@@ -65,7 +72,11 @@ export function LimitMeter({
           </TooltipTrigger>
           <TooltipPopup side="top">
             <div className="flex flex-col gap-0.5">
-              <span className="text-foreground">{gt`Even pace: ${{ timeLeft }}% left by now`}</span>
+              <span className="text-foreground">
+                {showUsed
+                  ? gt`Even pace: ${{ elapsed: marker }}% used by now`
+                  : gt`Even pace: ${{ timeLeft }}% left by now`}
+              </span>
               <span className="text-muted-foreground">
                 <T>The line is where even spending would be.</T>
               </span>

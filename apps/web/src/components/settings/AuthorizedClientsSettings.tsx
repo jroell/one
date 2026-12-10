@@ -777,13 +777,18 @@ export const AuthorizedClientsHeaderAction = memo(function AuthorizedClientsHead
 
   return (
     <div className="flex flex-wrap items-center justify-end gap-2">
-      <Button size="sm" variant="outline" onClick={() => openUseInAnotherApp(environmentId)}>
+      <Button
+        size="sm-multiline"
+        className="max-w-full"
+        variant="outline"
+        onClick={() => openUseInAnotherApp(environmentId)}
+      >
         <PlugIcon className="size-3.5" />
         <T>Use in another app (MCP)</T>
       </Button>
       {pairingDenial !== undefined ? (
         <ManagedControl reason={pairingDenial}>
-          <Button size="sm" variant="default" disabled>
+          <Button size="sm-multiline" className="max-w-full" variant="default" disabled>
             <PlusIcon className="size-3.5" />
             <T>Create link</T>
           </Button>
@@ -796,7 +801,7 @@ export const AuthorizedClientsHeaderAction = memo(function AuthorizedClientsHead
         {pairingDenial === undefined ? (
           <DialogTrigger
             render={
-              <Button size="sm" variant="default">
+              <Button size="sm-multiline" className="max-w-full" variant="default">
                 <PlusIcon className="size-3.5" />
                 <T>Create link</T>
               </Button>

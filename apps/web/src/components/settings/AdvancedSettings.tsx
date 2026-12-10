@@ -34,7 +34,7 @@ export function AdvancedSettings({
         <T>Advanced</T>
       </CollapsibleTrigger>
       <CollapsiblePanel>
-        <div className="border-t border-(--settings-hairline) *:not-first:border-t *:not-first:border-(--settings-hairline)">
+        <div className="border-t border-(--settings-hairline) *:not-first:border-t *:not-first:border-(--settings-hairline) [&_[data-slot=settings-row]]:rounded-none">
           {children}
         </div>
       </CollapsiblePanel>

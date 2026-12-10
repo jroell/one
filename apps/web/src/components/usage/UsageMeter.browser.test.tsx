@@ -93,6 +93,21 @@ describe("LimitMeter", () => {
     expect(screen.container.querySelector(".usage-meter-gap")).toBeNull();
   });
 
+  it("with Show usage consumed on, fills by the share used and mirrors the pace marker and hatch", async () => {
+    await using screen = await render(
+      <LimitMeter remaining={17} timeLeft={60} pace="ahead" color="red" label="Weekly" showUsed />,
+      { router: false },
+    );
+    const meter = screen.getByRole("meter", { name: "Weekly" });
+    await expect.element(meter).toHaveAttribute("aria-valuenow", "83");
+    await expect.element(meter).toHaveAttribute("aria-valuetext", "83% used");
+    const marker = screen.container.querySelector<HTMLElement>(".usage-meter-marker");
+    expect(marker?.style.left).toBe("40%");
+    const gap = screen.container.querySelector<HTMLElement>(".usage-meter-gap");
+    expect(gap?.style.left).toBe("40%");
+    expect(gap?.style.width).toBe("43%");
+  });
+
   it("draws the fill matte: one flat colour with no gradient and no highlight band", async () => {
     await using screen = await render(
       <LimitMeter remaining={60} timeLeft={null} pace={null} color="red" label="Weekly" />,

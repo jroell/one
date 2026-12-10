@@ -119,7 +119,7 @@ export function useOpenFavoriteEditorShortcut({
     }
     void openInEditorMutation({
       environmentId,
-      input: target,
+      input: { ...target, position: {} },
     }).then((result) => {
       if (result._tag === "Success") announce(m(msg`Opened in ${{ editor: label }}`));
     });

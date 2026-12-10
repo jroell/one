@@ -21,6 +21,7 @@ import { useSettingsScope } from "./SettingsScopeContext";
 import { useSettingsPathname } from "./useSettingsPathname";
 import type { SettingsScopeSearch } from "./settingsScope";
 import {
+  countProjectDisplayNames,
   projectScopeMenuGroups,
   selectProjectAxis,
   settingsScopeEnvironmentAddress,
@@ -73,7 +74,9 @@ export function SettingsScopeNotice({
     target === "checkout"
       ? groups.filter((group) => !search.project || group.projectKey === search.project)
       : [null];
-  const projectGroups = projectScopeMenuGroups(groups, search);
+  const projectGroups = target === "project" ? projectScopeMenuGroups(groups, search) : [];
+  const projectNameCounts =
+    target === "project" ? countProjectDisplayNames(projectGroups) : undefined;
   // The scratch space is where chats with no project work. It is a project for the app and not one
   // the person added, so a list holding only it is still empty.
   const isScratchGroup = (group: SidebarProjectSnapshot) =>
@@ -125,16 +128,12 @@ export function SettingsScopeNotice({
               secondary: [
                 ...(scratch ? [gt`For chats without a project`] : []),
                 ...(group.archived ? [gt({ context: "project state" })`Archived`] : []),
-                ...(projectGroups.some(
-                  (other) =>
-                    other.projectKey !== group.projectKey &&
-                    other.displayName === group.displayName,
-                )
+                ...((projectNameCounts?.get(group.displayName) ?? 0) > 1
                   ? settingsScopeProjectMachines(group, environments)
                   : []),
                 displayPath(group.workspaceRoot),
               ].join(" · "),
-              icon: <ProjectFavicon project={group} className="size-4 shrink-0" />,
+              icon: <ProjectFavicon project={group} className="size-4 shrink-0" defer />,
               search: selectProjectAxis(search, group.projectKey),
             };
           })
@@ -169,6 +168,8 @@ export function SettingsScopeNotice({
         className={cn(
           ITEM_ROW_CLASSNAME,
           "flex w-full min-w-0 cursor-pointer items-center gap-3 text-left outline-none hover:bg-accent/50 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
+          target === "project" &&
+            "[content-visibility:auto] [contain-intrinsic-block-size:auto_60px]",
         )}
         onClick={() => {
           if (targetId)
