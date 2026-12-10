@@ -248,6 +248,28 @@ it("scrolls the open section into view after the first paint, not while the shee
   }
 });
 
+it("navigates from a section label in the compact search overlay and closes on blank space", async () => {
+  setup();
+  const viewport = { width: window.innerWidth, height: window.innerHeight };
+  await using _viewport = {
+    [Symbol.asyncDispose]: () => page.viewport(viewport.width, viewport.height),
+  };
+  await page.viewport(640, 800);
+  await using screen = await renderNav();
+  await page.getByRole("button", { name: "Search settings" }).click();
+  await expect.element(page.getByRole("combobox", { name: "Search settings" })).toHaveFocus();
+
+  await page.getByText("Appearance").click();
+  await vi.waitFor(() =>
+    expect(screen.router?.state.location.pathname).toBe("/settings/appearance"),
+  );
+  await expect.element(page.getByRole("button", { name: "Search settings" })).toBeVisible();
+
+  await page.getByRole("button", { name: "Search settings" }).click();
+  await page.getByRole("heading", { name: "Agents" }).click();
+  await expect.element(page.getByRole("button", { name: "Search settings" })).toBeVisible();
+});
+
 it("loads a page's route as the pointer reaches its rail item, and every page once the sheet is idle", async () => {
   await using screen = await render(
     <SidebarProvider defaultOpen>

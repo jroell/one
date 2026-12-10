@@ -2757,7 +2757,10 @@ export function deriveMessagesTimelineRows(
       const waitingOn =
         unsettledRunId === null
           ? 0
-          : runningSubagentsAtRunTail(input.timelineEntries, unsettledRunId);
+          : runningSubagentsAtRunTail(
+              withoutSubagentDelegationRows(input.timelineEntries),
+              unsettledRunId,
+            );
       // Chat mode has one status line: the working row says it, so a bare Thinking row only repeats it.
       if (!chatSingleStatus || waitingOn > 0) {
         nextRows.push({
