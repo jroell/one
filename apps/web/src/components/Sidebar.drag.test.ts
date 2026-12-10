@@ -547,9 +547,8 @@ describe("a drop while one pinned thread waits on the person", () => {
 
   it("writes nothing for a drop in place when the planner is given the list that is drawn", () => {
     expect(planFor("A", "A", ["A", "C"]).kind).toBe("none");
-    // Given the pinned list with the waiting thread in it, the same drop looked like a move and
-    // wrote a new key for A.
-    expect(planFor("A", "A", ["A", "B", "C"]).kind).toBe("reorder-pinned");
+    // A row that keeps its place writes nothing even when the pinned list still holds the waiting thread.
+    expect(planFor("A", "A", ["A", "B", "C"]).kind).toBe("none");
   });
 
   it("moves a row among the drawn rows and leaves the waiting thread's saved key alone", () => {
