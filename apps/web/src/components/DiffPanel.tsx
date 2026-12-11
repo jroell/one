@@ -170,6 +170,7 @@ const NO_TURN_DIFF_SECTIONS: ReadonlyArray<TurnDiffSection> = [];
 /** From this many files the folder tree opens by default, since a flat list of them cannot be scanned. */
 const LARGE_DIFF_FILE_COUNT = 100;
 const FILE_TREE_CHOICE_SCHEMA = Schema.NullOr(Schema.Boolean);
+const EMPTY_FILE_TREE_ENTRIES: ReturnType<typeof diffFileTreeEntries> = [];
 const DIFF_FILE_TREE_STORAGE_KEY = "t3code.diffFileTreeOpen";
 
 const EMPTY_COLLAPSED_DIFF_FILE_KEYS: ReadonlySet<string> = new Set();
@@ -219,14 +220,16 @@ const DiffFileCollapseToggle = memo(function DiffFileCollapseToggle({
   filePath,
   fileKey,
   collapsed,
+  needsLoad,
   onToggle,
-  load,
+  onLoadFile,
 }: {
   filePath: string;
   fileKey: string;
   collapsed: boolean;
-  load?: () => void;
+  needsLoad: boolean;
   onToggle: (fileKey: string) => void;
+  onLoadFile: (filePath: string) => void;
 }) {
   const gt = useGT();
   return (
@@ -241,11 +244,11 @@ const DiffFileCollapseToggle = memo(function DiffFileCollapseToggle({
           }
           aria-expanded={!collapsed}
           ref={(node) => {
-            if (!node || !load) return;
+            if (!node || !needsLoad) return;
             return observeIntersection(
               node,
               (entry) => {
-                if (entry.isIntersecting) load();
+                if (entry.isIntersecting) onLoadFile(filePath);
               },
               { rootMargin: "600px" },
             );
@@ -359,6 +362,7 @@ export default function DiffPanel({
   const [hideTestFiles, setHideTestFiles] = useHideTestFiles();
   const [baseRefQuery, setBaseRefQuery] = useState("");
   const [baseRefPickerOpen, setBaseRefPickerOpen] = useState(false);
+  const [scopeMenuOpen, setScopeMenuOpen] = useState(false);
   // The open commit menu keeps the list it opened with, so rows do not move under the pointer.
   const [openCommitMenu, setOpenCommitMenu] = useState<ReviewBranchCommitsResult | null>(null);
 
@@ -707,7 +711,7 @@ export default function DiffPanel({
   const workerPoolReady = useDiffWorkerPoolReady(useDiffWorkerPool());
   const branchDiffPreviewIsPending = useEnvironmentQueryRefresh(branchDiffPreviewAtom).isPending;
   const branchCommitsQuery = useEnvironmentQuery(
-    visible && isGitRepo && canReadFiles && activeThread && gitCwd
+    visible && scopeMenuOpen && isGitRepo && canReadFiles && activeThread && gitCwd
       ? reviewEnvironment.branchCommits({
           environmentId: activeThread.environmentId,
           input: {
@@ -1101,9 +1105,10 @@ export default function DiffPanel({
   const summaryFileCount = lazySource?.files?.length ?? renderableFiles.length;
   const fileTreeOpen =
     fileTreeChoice ?? (!isPhoneViewport && summaryFileCount >= LARGE_DIFF_FILE_COUNT);
-  const shownFiles = renderableFiles.filter(isFileShown);
-  const shownFileCount = summaryFileCount - (renderableFiles.length - shownFiles.length);
-  const fileTreeEntries = diffFileTreeEntries(shownFiles);
+  const shownFileCount = summaryFileCount - (renderableFiles.length - shownFileEntries.length);
+  const fileTreeEntries = fileTreeOpen
+    ? diffFileTreeEntries(shownFileEntries.map((entry) => entry.fileDiff))
+    : EMPTY_FILE_TREE_ENTRIES;
   const codeViewReveal = useCodeViewFileReveal();
   // Lazy files that sat above the saved position load again only when asked for.
   const codeViewScroll = useCodeViewScrollRestore(
@@ -1377,7 +1382,12 @@ export default function DiffPanel({
   const headerRow = (
     <>
       <div className="@container/diff-refs flex min-w-0 flex-1 items-center gap-3 [-webkit-app-region:no-drag]">
-        <DropdownMenu>
+        <DropdownMenu
+          onOpenChange={(open) => {
+            setScopeMenuOpen(open);
+            if (!open) setOpenCommitMenu(null);
+          }}
+        >
           <DropdownMenuTrigger
             render={<Button size="xs" variant="secondary" />}
             className={cn(
@@ -1474,7 +1484,7 @@ export default function DiffPanel({
               <DropdownMenuSub
                 onOpenChange={(open) => {
                   setOpenCommitMenu(open ? (branchCommitsQuery.data ?? null) : null);
-                  if (!open) return;
+                  if (!open || branchCommitsQuery.isPending) return;
                   // The menu keeps the list it opened with; the refreshed one shows next time.
                   branchCommitsQuery.refresh();
                 }}
@@ -2103,13 +2113,12 @@ export default function DiffPanel({
                           filePath={resolveFileDiffPath(fileDiff)}
                           fileKey={fileKey}
                           collapsed={collapsed}
+                          needsLoad={Boolean(
+                            fileDiff.cacheKey?.endsWith(":pending") &&
+                            !collapsedDiffFileKeys.has(fileKey),
+                          )}
                           onToggle={toggleDiffFileCollapsed}
-                          {...(fileDiff.cacheKey?.endsWith(":pending") &&
-                          !collapsedDiffFileKeys.has(fileKey)
-                            ? {
-                                load: () => requestFile(resolveFileDiffPath(fileDiff)),
-                              }
-                            : {})}
+                          onLoadFile={requestFile}
                         />
                       );
                     }}

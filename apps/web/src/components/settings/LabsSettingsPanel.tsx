@@ -41,13 +41,11 @@ export function LabsSettingsPanel() {
       <SettingsSection id="beta" title={gt`Sidebar and composer`}>
         <BoringSidebarRow />
         <ThreadGroupsRow />
-        <PromptSuggestionsRow />
         {threadPopoutsSupported ? <ThreadPopoutWindowsRow /> : null}
       </SettingsSection>
       <SettingsSection title={gt`Sharing and linking`}>
         {/* Clerk is only mounted when this build has T3 Connect. */}
         {hasCloudPublicConfig() ? <GuestLinksRowWithSignIn /> : <GuestLinksRow />}
-        <LinkedEnvironmentsRow />
       </SettingsSection>
       <SettingsSection title={gt`Agents and workflows`}>
         <WorkflowsRow />
@@ -227,41 +225,6 @@ function GuestLinksRow() {
   );
 }
 
-function LinkedEnvironmentsRow() {
-  const searchableSetting = useSearchableSetting();
-  const settings = useScopedSettings();
-  const updateSettings = useUpdateScopedSettings();
-  const gt = useGT();
-  return (
-    <SettingsRow
-      serverScoped
-      {...searchableSetting("linked-environments-beta")}
-      explain="linked-environments"
-      settingKeys={["linkedEnvironmentsEnabled"]}
-      description={
-        <T>
-          Let agents here work on your other machines, and theirs here. Turn it on for each machine,
-          then link them in{" "}
-          <Link to="/settings/connections" className="underline underline-offset-2">
-            Environments
-          </Link>
-          . While off, nothing new starts over a link; running tasks finish.
-        </T>
-      }
-      control={
-        <ScopedSwitch
-          settingKeys={["linkedEnvironmentsEnabled"]}
-          checked={settings.linkedEnvironmentsEnabled}
-          onCheckedChange={(checked) =>
-            updateSettings({ linkedEnvironmentsEnabled: Boolean(checked) })
-          }
-          aria-label={gt`Linked environments`}
-        />
-      }
-    />
-  );
-}
-
 function WorkflowsRow() {
   const searchableSetting = useSearchableSetting();
   const settings = useScopedSettings();
@@ -334,40 +297,6 @@ function WorkflowSkippedRunsRow() {
             </NumberFieldGroup>
           </NumberField>
         </div>
-      }
-    />
-  );
-}
-
-function PromptSuggestionsRow() {
-  const searchableSetting = useSearchableSetting();
-  const settings = useScopedSettings();
-  const updateSettings = useUpdateScopedSettings();
-  const gt = useGT();
-  return (
-    <SettingsRow
-      serverScoped
-      {...searchableSetting("prompt-suggestions-beta")}
-      settingKeys={["promptSuggestionsEnabled"]}
-      description={
-        <T>
-          Shows a predicted next message after a turn; Tab uses it. Each one is an extra request on
-          your plan. Codex must be 0.165 or newer: update it in{" "}
-          <Link to="/settings/providers" className="underline underline-offset-2">
-            Providers
-          </Link>
-          . Claude threads use it from their next start.
-        </T>
-      }
-      control={
-        <ScopedSwitch
-          settingKeys={["promptSuggestionsEnabled"]}
-          checked={settings.promptSuggestionsEnabled}
-          onCheckedChange={(checked) =>
-            updateSettings({ promptSuggestionsEnabled: Boolean(checked) })
-          }
-          aria-label={gt`Suggest next prompt`}
-        />
       }
     />
   );

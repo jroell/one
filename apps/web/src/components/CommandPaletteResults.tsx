@@ -238,12 +238,21 @@ function ThreadRowContext({
 
 function CommandPaletteResultContent({
   item,
+  descriptionBelow,
 }: {
   item: CommandPaletteActionItem | CommandPaletteSubmenuItem;
+  descriptionBelow?: boolean;
 }) {
   const content = resolveItemContent(item);
   const { title } = item;
-  const description = item.threadContentMatch ? (
+  const inlineDescription =
+    content.description &&
+    !item.threadContentMatch &&
+    !item.matchHint &&
+    !(descriptionBelow ?? item.descriptionBelow)
+      ? content.description
+      : null;
+  const description = inlineDescription ? null : item.threadContentMatch ? (
     <ThreadSearchMatchExcerpt match={item.threadContentMatch} />
   ) : content.description ? (
     item.matchHint ? (
@@ -267,6 +276,11 @@ function CommandPaletteResultContent({
             {title}
           </span>
           {content.titleSuffixContent}
+          {inlineDescription ? (
+            <span className="min-w-0 max-w-[45%] shrink-0 truncate text-muted-foreground/70 text-xs">
+              {inlineDescription}
+            </span>
+          ) : null}
           {description ? <ThreadRowContext item={item} /> : null}
         </>
       }
@@ -281,7 +295,8 @@ function DisabledCommandPaletteResultRow(props: {
   const content = resolveItemContent(props.item);
   return (
     <div className="flex min-h-8 select-none items-center gap-2 rounded-sm px-2 py-1.5 text-base opacity-64 sm:min-h-7 sm:text-sm">
-      <CommandPaletteResultContent item={props.item} />
+      {/* A disabled row's description says why; keep all of it. */}
+      <CommandPaletteResultContent item={props.item} descriptionBelow />
       {content.titleTrailingContent}
     </div>
   );

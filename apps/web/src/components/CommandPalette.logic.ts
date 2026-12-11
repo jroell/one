@@ -275,6 +275,8 @@ export interface CommandPaletteItem {
    * when it is drawn; read it through `resolveItemContent`.
    */
   readonly lazyContent?: () => PaletteItemContent;
+  /** Keeps the description on its own line (a project's path) instead of beside the title. */
+  readonly descriptionBelow?: boolean;
   readonly threadContentMatch?: CommandPaletteThreadContentMatch;
   readonly timestamp?: string;
   /**
@@ -508,6 +510,7 @@ export function buildProjectActionItems(input: {
       ],
       title: project.displayName,
       description: input.renderDescription?.(project) ?? project.workspaceRoot,
+      descriptionBelow: true,
       icon: input.icon(project),
       ...(input.shortcutCommand !== undefined ? { shortcutCommand: input.shortcutCommand } : {}),
       ...(pin ? { pin } : {}),

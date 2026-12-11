@@ -122,6 +122,8 @@ function ComboboxSearchInput(props: React.ComponentProps<typeof ComboboxInput>) 
   return (
     <SearchFieldFrame inset="combobox">
       <ComboboxInput
+        // The search frame has no text, so without this the field has no accessible name.
+        aria-label={props.placeholder}
         {...props}
         className="flex w-full [&_input]:h-6.5 [&_input]:ps-5 [&_input]:font-sans [&_input]:leading-6.5"
         showTrigger={false}

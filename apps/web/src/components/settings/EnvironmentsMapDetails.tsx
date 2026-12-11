@@ -17,7 +17,6 @@ import { cn } from "~/lib/utils";
 import type { EnvironmentPresentation } from "~/state/environments";
 import type { AddEnvironmentPrefill } from "~/state/linkedThreadView";
 import { peerLinkEnvironment } from "~/state/peerLinks";
-import { useUpdateEnvironmentSettings } from "~/hooks/useSettings";
 import { useAtomCommand } from "~/state/use-atom-command";
 import { useClientSettings } from "../../hooks/useSettings";
 import { accessConfig } from "../auth/ConnectAgentSurface";
@@ -587,19 +586,6 @@ function LinkAnother({
   );
 }
 
-function TurnOnLinking({ node }: { readonly node: FleetEnvironmentNode }) {
-  const gt = useGT();
-  const updateEnvironmentSettings = useUpdateEnvironmentSettings(node.environmentId);
-  return (
-    <Button
-      size="xs"
-      onClick={() => void updateEnvironmentSettings({ linkedEnvironmentsEnabled: true })}
-    >
-      {gt`Turn on linking`}
-    </Button>
-  );
-}
-
 function Reconnect({ environment }: { readonly environment: EnvironmentPresentation }) {
   const gt = useGT();
   const m = useMessages();
@@ -796,7 +782,6 @@ function NodeDetails({
       <div className={cn(SECTION, "space-y-3 border-t border-border/60")}>
         {environment && saved !== null ? <Reconnect environment={environment} /> : null}
         {note ? <p className="max-w-2xl text-muted-foreground">{note}</p> : null}
-        {node.outgoing === "off" ? <TurnOnLinking node={node} /> : null}
         <LinkList
           title={
             loaded
