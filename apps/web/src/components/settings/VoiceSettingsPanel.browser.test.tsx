@@ -541,6 +541,8 @@ it("turns off the settings that shape transcription while transcription is off, 
       <VoiceSettingsPanel />
     </SettingsScopeProvider>,
   );
+  // Both switches sit under the Advanced fold.
+  await userEvent.click(screen.getByRole("button", { name: "Advanced", exact: true }));
   await expect.element(screen.getByRole("switch", { name: "Silence filtering" })).toBeDisabled();
   await expect.element(screen.getByRole("switch", { name: "Remove filler words" })).toBeDisabled();
   // The page says voice input is off and offers the control that fixes it: the menu opens.

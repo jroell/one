@@ -297,11 +297,12 @@ describe("CommandPalette commands", () => {
     openCommandPalette({});
 
     for (const [query, title, keys] of [
-      ["diff", "Toggle diff panel", "Ctrl+D"],
-      ["term", "Toggle terminal", "Ctrl+Alt+9"],
-      ["model", "Open model picker", "Ctrl+Shift+M"],
-      ["pin", "Pin thread", "Ctrl+Shift+P"],
-      ["settle", "Settle thread", "Ctrl+Shift+S"],
+      // Each key sits in its own keycap so the text has no "+".
+      ["diff", "Toggle diff panel", "CtrlD"],
+      ["term", "Toggle terminal", "CtrlAlt9"],
+      ["model", "Open model picker", "CtrlShiftM"],
+      ["pin", "Pin thread", "CtrlShiftP"],
+      ["settle", "Settle thread", "CtrlShiftS"],
       ["snooze", "Snooze$", null],
     ] as const) {
       await userEvent.fill(searchInput(), query);

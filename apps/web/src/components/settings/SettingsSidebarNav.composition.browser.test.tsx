@@ -182,6 +182,12 @@ function SettingsModalStandIn() {
 }
 
 it("Esc on Clear settings search clears the search and keeps Settings open until the next Esc", async () => {
+  // Below 48rem the next Esc first closes the search overlay; this checks the wide layout.
+  const viewport = { width: window.innerWidth, height: window.innerHeight };
+  await using _viewport = {
+    [Symbol.asyncDispose]: () => page.viewport(viewport.width, viewport.height),
+  };
+  await page.viewport(1280, 800);
   await using _screen = await render(
     <SettingsSearchProvider>
       <SettingsModalStandIn />
@@ -230,23 +236,36 @@ it("spells the snapshots section in one case in the rail", async () => {
 });
 
 it("scrolls the open section into view after the first paint, not while the sheet is mounting", async () => {
-  const scroll = vi.spyOn(Element.prototype, "scrollIntoView");
-  try {
-    await using screen = await render(
-      <SidebarProvider defaultOpen>
-        <SettingsSidebarNav pathname="/settings/maintenance" />
-      </SidebarProvider>,
-      { router: "/settings/maintenance" },
-    );
-    const scrolledHere = () =>
-      scroll.mock.contexts.some((element) => screen.container.contains(element as Node));
-    // Scrolling forces a layout; done in the mounting commit it would lengthen the sheet's opening.
-    expect(scrolledHere()).toBe(false);
-    // The scroll waits for an animation frame, which a loaded machine can delay past the default 1 s.
-    await vi.waitFor(() => expect(scrolledHere()).toBe(true), { timeout: 10_000 });
-  } finally {
-    scroll.mockRestore();
-  }
+  // Marks scrolls made inside an animation frame callback, so the check does not race the clock.
+  let inFrame = false;
+  const nativeFrame = window.requestAnimationFrame.bind(window);
+  using _frames = vi.spyOn(window, "requestAnimationFrame").mockImplementation((callback) =>
+    nativeFrame((time) => {
+      inFrame = true;
+      try {
+        callback(time);
+      } finally {
+        inFrame = false;
+      }
+    }),
+  );
+  const scrolls: Array<{ element: Element; inFrame: boolean }> = [];
+  using _scroll = vi.spyOn(Element.prototype, "scrollIntoView").mockImplementation(function (
+    this: Element,
+  ) {
+    scrolls.push({ element: this, inFrame });
+  });
+  await using screen = await render(
+    <SidebarProvider defaultOpen>
+      <SettingsSidebarNav pathname="/settings/maintenance" />
+    </SidebarProvider>,
+    { router: "/settings/maintenance" },
+  );
+  const scrolledHere = () => scrolls.filter(({ element }) => screen.container.contains(element));
+  // The scroll waits for an animation frame, which a loaded machine can delay past the default 1 s.
+  await vi.waitFor(() => expect(scrolledHere().length).toBeGreaterThan(0), { timeout: 10_000 });
+  // Scrolling forces a layout; done in the mounting commit it would lengthen the sheet's opening.
+  expect(scrolledHere().every((scroll) => scroll.inFrame)).toBe(true);
 });
 
 it("keeps the query after opening a result on a wide layout and clears it when narrowed", async () => {
