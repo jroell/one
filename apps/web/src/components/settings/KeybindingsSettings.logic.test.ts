@@ -456,7 +456,7 @@ describe("spokenShortcutLabel", () => {
     expect(label("composer.sendBackground", "composer")).toBe("Start in background");
     // The heading names another area, or none: the full name stays.
     expect(label("modelPicker.toggle", "composer")).toBe("Model picker: toggle");
-    expect(label("thread.copyReference", "thread")).toBe("Pull request: copy link or thread");
+    expect(label("thread.copyReference", "thread")).toBe("Copy link: right panel or thread");
     expect(label("chat.new", "thread")).toBe("Chat: new");
     expect(label("thread.next")).toBe("Thread: next");
     expect(commandLabel("thread.next" as never)).toBe("Thread: next");
