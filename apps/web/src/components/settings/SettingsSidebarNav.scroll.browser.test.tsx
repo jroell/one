@@ -9,6 +9,7 @@ import { SettingsSidebarNav } from "./SettingsSidebarNav";
 vi.mock("./useAvailableSettingsSearchItems", () => ({
   useAvailableSettingsSearchItems: () => [],
   useHasSecretProvidersEnvironment: () => false,
+  useHasMcpGatewayEnvironment: () => false,
 }));
 
 it("scrolls the active section into the rail's visible box when Settings opens on a late page", async () => {
