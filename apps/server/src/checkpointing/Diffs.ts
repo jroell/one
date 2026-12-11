@@ -33,7 +33,7 @@ export function parseTurnDiffFilesFromNumstat(numstat: string): ReadonlyArray<Tu
       ...(previousPath === undefined ? {} : { previousPath }),
       additions: binary ? 0 : Number(counts[1]),
       deletions: binary ? 0 : Number(counts[2]),
-      ...(binary ? { binary: true as const } : {}),
+      ...(counts[1] === "-" && counts[2] === "-" ? { binary: true as const } : {}),
     });
   }
 

@@ -371,7 +371,7 @@ export function parseReviewNumstatWithMeta(stdout: string): ParsedReviewNumstat 
       ...(changeType === undefined ? {} : { changeType }),
       additions: binary ? 0 : Number(match[1]),
       deletions: binary ? 0 : Number(match[2]),
-      ...(binary ? { binary: true } : {}),
+      ...(match[1] === "-" && match[2] === "-" ? { binary: true } : {}),
     });
   }
   return { files, rawByPath, binaryPaths };
