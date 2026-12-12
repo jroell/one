@@ -44,9 +44,11 @@ export function openCommandPalette(detail: CommandPaletteOpenDetail = {}): void 
 
 /**
  * True while the palette popup or the keyboard shortcuts sheet it hosts is on screen, including
- * the closing animation. Both own the keyboard, so app shortcuts stand down for either.
+ * the closing animation. Both own the keyboard, so app shortcuts stand down for either. They open
+ * in the main window only, so they never cover `view` when that is a thread pop-out.
  */
-export function isCommandPaletteOpen(): boolean {
+export function isCommandPaletteOpen(view?: Window): boolean {
+  if (view !== undefined && view !== window) return false;
   return (
     isCommandPalettePopupMounted() ||
     (typeof document !== "undefined" && document.querySelector("[data-shortcuts-sheet]") !== null)

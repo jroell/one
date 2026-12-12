@@ -1,4 +1,4 @@
-// @effect-diagnostics nodeBuiltinImport:off - reads the stylesheet on disk.
+// oxlint-disable effecttsgo/node-builtin-import -- reads the stylesheet on disk.
 import * as NodeFS from "node:fs";
 import * as NodePath from "node:path";
 import * as NodeURL from "node:url";

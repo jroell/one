@@ -114,7 +114,11 @@ function PullRequestRowImpl({
       data-pull-request-key={statsKey}
       data-one-row=""
       {...(selected ? { "data-selected": "" } : {})}
-      className="flex items-center [content-visibility:auto] [contain-intrinsic-block-size:60px]"
+      className={cn(
+        "flex items-center [content-visibility:auto] [contain-intrinsic-block-size:60px]",
+        selected &&
+          "forced-colors:outline-2 forced-colors:outline-solid forced-colors:-outline-offset-2",
+      )}
     >
       <button
         type="button"

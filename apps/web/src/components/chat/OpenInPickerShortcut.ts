@@ -13,6 +13,7 @@ import { isOpenFavoriteEditorShortcut } from "../../keybindings";
 import { m } from "../../i18n/messages";
 import { announce } from "../../lib/announce";
 import { observeResize } from "../../lib/observeResize";
+import { useOwnerWindow } from "../../lib/ownerWindow";
 import { openRemoteEditorUrl, useRemoteCapableEditors, useRemoteOpenState } from "../../remoteOpen";
 import { registerCommandHandlers } from "../../shortcuts/commandRegistry";
 import { isCommandPaletteOpen } from "../../commandPaletteBus";
@@ -97,6 +98,8 @@ export function useOpenFavoriteEditorShortcut({
   const [preferredEditor] = usePreferredEditor(
     remote.mode === "local-exec" ? availableEditors : remoteCapableEditors,
   );
+  // Each chat opens its own checkout, so it hears the chord in the window that shows it only.
+  const view = useOwnerWindow();
 
   const target =
     enabled && remote.mode !== "remote-unavailable" && openInCwd && preferredEditor
@@ -135,7 +138,7 @@ export function useOpenFavoriteEditorShortcut({
         event.repeat ||
         event.defaultPrevented ||
         isOpeningPlaying() ||
-        isCommandPaletteOpen() ||
+        isCommandPaletteOpen(view) ||
         !isOpenFavoriteEditorShortcut(event, keybindings)
       )
         return;
@@ -144,7 +147,7 @@ export function useOpenFavoriteEditorShortcut({
       event.preventDefault();
       openFavorite();
     };
-    window.addEventListener("keydown", handler);
+    view.addEventListener("keydown", handler);
     // The newest registration is tried first, so the fallback steps aside while a button is usable.
     const disposeRow = registerCommandHandlers({
       "editor.openFavorite": {
@@ -153,8 +156,8 @@ export function useOpenFavoriteEditorShortcut({
       },
     });
     return () => {
-      window.removeEventListener("keydown", handler);
+      view.removeEventListener("keydown", handler);
       disposeRow();
     };
-  }, [canOpenFavorite, enabled, keybindings, remote.mode]);
+  }, [canOpenFavorite, enabled, keybindings, remote.mode, view]);
 }

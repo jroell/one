@@ -1,4 +1,3 @@
-// @effect-diagnostics globalTimers:off - the speech engines are browser callbacks with their own watchdog timers.
 import { applyVoiceChatStyle, getVoiceChatStyle, replyLanguage } from "~/one/voiceChatPreferences";
 import { speechDeadlineMs } from "~/one/voiceSession";
 import { speechChunks, spokenForm, type SpeechChunk } from "./speechChunks";

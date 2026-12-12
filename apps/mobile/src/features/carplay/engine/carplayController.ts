@@ -1242,7 +1242,7 @@ export class CarPlayDriveController {
       voices: orderedVoices.map((voice) => ({
         id: voice.id,
         name: voice.displayName,
-        detail: `${voice.tagline}`,
+        detail: voice.tagline,
         vibe: voice.vibe,
         isFavorite: favoriteSet.has(voice.id),
         isSelected: voice.id === snap.activeVoice.id,

@@ -12,20 +12,23 @@ export function BackgroundGatedShortcuts(props: {
   readonly chatShortcuts: ChatShortcutsInput;
   readonly openFavoriteEditor: Parameters<typeof useOpenFavoriteEditorShortcut>[0];
   readonly embedded: boolean;
+  /** A thread pop-out is not the main chat, so it takes no desktop menu actions. */
+  readonly poppedOut: boolean;
   readonly onMenuAction: (action: string) => void;
 }) {
   const background = use(BackgroundThreadContext);
-  const { onMenuAction, embedded } = props;
+  const { onMenuAction, embedded, poppedOut } = props;
   useOpenFavoriteEditorShortcut({
     ...props.openFavoriteEditor,
     enabled: props.openFavoriteEditor.enabled && !background,
   });
   useChatShortcuts({ ...props.chatShortcuts, enabled: props.chatShortcuts.enabled && !background });
-  // A focused desktop browser page forwards chords as menu actions.
+  // A focused desktop browser page forwards chords as menu actions. The page is in the main
+  // window, so they are the main chat's.
   // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- subscribes to desktop bridge menu actions
   useEffect(() => {
-    if (embedded || background) return;
+    if (embedded || background || poppedOut) return;
     return window.desktopBridge?.onMenuAction(onMenuAction);
-  }, [embedded, background, onMenuAction]);
+  }, [embedded, background, poppedOut, onMenuAction]);
   return null;
 }

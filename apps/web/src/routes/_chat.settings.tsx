@@ -1,12 +1,5 @@
 import { workspaceAreaProps } from "../lib/workspaceFocus";
-import {
-  Navigate,
-  Outlet,
-  createFileRoute,
-  redirect,
-  useLocation,
-  useRouter,
-} from "@tanstack/react-router";
+import { Navigate, Outlet, createFileRoute, useLocation, useRouter } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
 import { T, useGT, useMessages, Var } from "gt-react";
 import { RotateCcwIcon } from "lucide-react";
@@ -37,6 +30,7 @@ import { SETTINGS_DEVICE_ONLY_PATHS } from "../components/settings/SettingsScope
 import { SettingsPageContainer } from "../components/settings/settingsLayout";
 import { useHoldOutgoingSettingsPage } from "../components/settings/settingsPageCrossfade";
 import {
+  redirectSettingsEntry,
   retainSettingsScope,
   validateSettingsRouteSearch,
 } from "../components/settings/settingsScopeNavigation";
@@ -44,7 +38,6 @@ import {
   getSettingsSearchTargetScope,
   getThreadAutoSettlementSearchAvailability,
   isSettingsSearchScopeAvailable,
-  movedSettingsPath,
 } from "../components/settings/settingsSearch";
 
 function RestoreDeviceDefaultsButton({ onRestored }: { onRestored: () => void }) {
@@ -276,15 +269,6 @@ export const Route = createFileRoute("/_chat/settings")({
   notFoundComponent: SettingsAddressNotFound,
   validateSearch: validateSettingsRouteSearch,
   search: { middlewares: [retainSettingsScope] },
-  beforeLoad: async ({ location }) => {
-    // The router matches these addresses in any case and with a trailing slash, so the
-    // redirects must too.
-    const address = trimTrailingSlashes(location.pathname).toLowerCase();
-    if (address === "/settings") {
-      throw redirect({ to: "/settings/general", replace: true });
-    }
-    const moved = movedSettingsPath(address, location.hash);
-    if (moved) throw redirect({ to: moved, search: true, hash: true, replace: true });
-  },
+  beforeLoad: redirectSettingsEntry,
   component: SettingsRouteLayout,
 });

@@ -6,6 +6,7 @@ import type {
 import type { ReactNode } from "react";
 
 import { cn } from "~/lib/utils";
+import { textDirection } from "~/textDirection";
 import { RelativeTime } from "~/components/RelativeTime";
 
 import { MiddleTruncate } from "../ui/middle-truncate";
@@ -70,7 +71,7 @@ function RowTitle({ title, clipWords }: { title: ReactNode; clipWords: boolean }
       ref={ref}
       data-one-row-title
       className="min-w-0 truncate text-sm"
-      {...(typeof title === "string" ? { title } : {})}
+      {...(typeof title === "string" ? { title, dir: textDirection(title) } : {})}
     >
       {clipped ? (
         <>
@@ -98,7 +99,7 @@ export function PullRequestRowLines({
   /** Ends a string title that does not fit at a whole word, with the ellipsis after it. */
   clipWords?: boolean;
   number: ReactNode;
-  title: ReactNode;
+  title: string;
   status?: ReactNode;
   signals?: ReactNode;
   meta?: ReactNode;

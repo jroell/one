@@ -49,7 +49,7 @@ vi.mock("../../connection/runtime", async () => {
         readonly expectedEnvironmentId: AuthorizedHttp["environmentId"];
       }) => Effect.Effect<AuthorizedHttp>;
     }
-    // @effect-diagnostics-next-line deterministicKeys:off
+    // oxlint-disable-next-line effecttsgo/deterministic-keys -- the key must equal client-runtime's unexported service key so this fake resolves in its place
   >()("@t3tools/client-runtime/authorization/service/RemoteEnvironmentAuthorization") {}
   return {
     connectionAtomRuntime: Atom.runtime(
@@ -339,6 +339,7 @@ it("tests the selected model after download and preserves its transcript across 
           openSetup: () => {},
           submitAfterDictation: () => {},
           stop: async () => {},
+          prewarm: () => {},
           bindRecording: () => ({ stop: async () => {}, cancel: () => {} }),
           cancel: () => {},
           skipPostProcessing: () => {},

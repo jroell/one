@@ -8,12 +8,12 @@ import { ProjectActionsSettings } from "./ProjectActionsSettings";
 import { ProjectSettingsPanel } from "./ProjectSettingsPanel";
 import { useSettingsScope } from "./SettingsScopeContext";
 import { SettingsScopeNotice } from "./SettingsScopeNotice";
-import { SettingsPageContainer, SettingsRow } from "./settingsLayout";
+import { SettingsPageContainer, SettingsRow, SettingsSection } from "./settingsLayout";
 import { ALL_ENVIRONMENTS_VALUE, selectEnvironmentAxis } from "./settingsScopeAxis";
 
 export function ProjectsSettings() {
   const gt = useGT();
-  const { search: value, scope, selectScope, environment } = useSettingsScope();
+  const { search: value, scope, selectScope } = useSettingsScope();
   const unavailable =
     scope.kind === "unavailable" ? (
       <SettingsPageContainer>
@@ -30,6 +30,7 @@ export function ProjectsSettings() {
             </Button>
           ) : null}
         </div>
+        <ImportProjectsSection />
       </SettingsPageContainer>
     ) : null;
   // Keep the panel mounted so it can follow members when regrouping changes the project key.
@@ -40,23 +41,6 @@ export function ProjectsSettings() {
       (scope.reason === "project-missing" || scope.reason === "checkout-missing"));
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      {environment ? (
-        <div className="shrink-0 border-b border-border/60 px-6 py-3">
-          <SettingsRow
-            title={gt`Import projects and their threads`}
-            description={environment.label}
-            control={
-              <Button
-                size="sm"
-                variant="outline"
-                render={<Link to="/welcome" hash={`projects:${environment.environmentId}`} />}
-              >
-                <T context="verb, opens a page">Open</T>
-              </Button>
-            }
-          />
-        </div>
-      ) : null}
       {value.project && projectScope ? (
         <ProjectSettingsPanel
           projectKey={value.project}
@@ -72,8 +56,34 @@ export function ProjectsSettings() {
           <SettingsScopeNotice inline quiet withAddProject target="project">
             {gt`Choose a project to manage its name, icon, checkouts and actions.`}
           </SettingsScopeNotice>
+          <ImportProjectsSection />
         </SettingsPageContainer>
       )}
     </div>
+  );
+}
+
+/** Environment-wide, so it follows each page state's own content. */
+function ImportProjectsSection() {
+  const gt = useGT();
+  const { environment } = useSettingsScope();
+  if (!environment) return null;
+  const title = gt`Import projects and their threads`;
+  return (
+    <SettingsSection title={title} hideTitle>
+      <SettingsRow
+        title={title}
+        description={environment.label}
+        control={
+          <Button
+            size="sm"
+            variant="outline"
+            render={<Link to="/welcome" hash={`projects:${environment.environmentId}`} />}
+          >
+            <T context="verb, opens a page">Open</T>
+          </Button>
+        }
+      />
+    </SettingsSection>
   );
 }

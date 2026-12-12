@@ -1,4 +1,4 @@
-// @effect-diagnostics nodeBuiltinImport:off - reads index.html on disk.
+// oxlint-disable effecttsgo/node-builtin-import -- reads index.html on disk.
 import * as NodeFS from "node:fs";
 import * as NodePath from "node:path";
 import * as NodeURL from "node:url";

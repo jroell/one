@@ -1,4 +1,4 @@
-// @effect-diagnostics nodeBuiltinImport:off - tests use POSIX path joining to match the macOS and Linux layout.
+// oxlint-disable effecttsgo/node-builtin-import -- tests use POSIX path joining to match the macOS and Linux layout.
 import * as NodePath from "node:path";
 import { assert, describe, it } from "@effect/vitest";
 import * as Option from "effect/Option";

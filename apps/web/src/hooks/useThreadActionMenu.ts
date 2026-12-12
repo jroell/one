@@ -35,10 +35,14 @@ import {
   isThreadTriageAction,
   threadActionRequiresOperate,
   type ThreadActionMenuId,
+  type ThreadActionMenuState,
 } from "../components/threadActionMenu.logic";
 import { titleRegenerationToast } from "../components/threadTitleRegenerationToast";
 import { stackedThreadToast, toastManager } from "../components/ui/toast";
 import { copyThreadReference } from "../lib/copyThreadReference";
+import { popOutThread } from "../threadPopoutActions";
+import { closeThreadPopout, isThreadPoppedOut, threadPopoutsSupported } from "../threadPopoutStore";
+import { buildThreadRouteParams } from "../threadRoutes";
 import { m, type MessageResolver } from "../i18n/messages";
 import { threadChipCopyTarget } from "@t3tools/client-runtime/thread-reference";
 import { threadCanStartHandoff } from "@t3tools/client-runtime/state/peerLinks";
@@ -89,11 +93,19 @@ interface ThreadActionInput {
   readonly onStartRename?: (() => void) | undefined;
   readonly onFind?: ((threadRef: ScopedThreadRef) => void) | undefined;
   readonly canShareWithGuest: boolean;
+  /** Where the menu belongs to the open thread, which is what the shortcuts act on. */
+  readonly shortcutLabel?: ThreadActionMenuState["shortcutLabel"];
+}
+
+/** What the menu showed when it opened, so its choice still means what the user read. */
+interface ThreadMenuContext {
+  readonly snoozePresets?: ReadonlyArray<SnoozePreset>;
+  readonly wasPoppedOut?: boolean;
 }
 
 /** The thread's actions: the menu to open, and each action to run without it. */
 export function useThreadActionRunner(input: ThreadActionInput) {
-  const { threadRef, projectCwd, onStartRename, onFind, canShareWithGuest } = input;
+  const { threadRef, projectCwd, onStartRename, onFind, canShareWithGuest, shortcutLabel } = input;
   const router = useRouter();
   const projects = useProjects();
   const primaryEnvironmentId = usePrimaryEnvironmentId();
@@ -124,6 +136,7 @@ export function useThreadActionRunner(input: ThreadActionInput) {
   const confirmThreadDelete = useClientSettings((s) => s.confirmThreadDelete);
   const confirmThreadArchive = useClientSettings((s) => s.confirmThreadArchive);
   const timestampFormat = useClientSettings((s) => s.timestampFormat);
+  const threadPopoutWindowsEnabled = useClientSettings((s) => s.threadPopoutWindowsEnabled);
   const { copyToClipboard: copyPathToClipboard } = useCopyToClipboard<{ path: string }>({
     onError: (error) => failureToast(m(msg("Failed to copy path")), error),
   });
@@ -153,15 +166,19 @@ export function useThreadActionRunner(input: ThreadActionInput) {
     };
     const snoozePresets = resolveSnoozePresets(now, timestampFormat, environmentId, resolve);
     const groups = joinableGroups([thread]);
+    // The menu item the user reads decides the action, also when the pop-out closes meanwhile.
+    const wasPoppedOut = isThreadPoppedOut({ environmentId, threadId: thread.id });
     const items = buildThreadActionMenuItems(
       {
         canOperate: readEnvironmentScope(environmentId, AuthOrchestrationOperateScope),
         canTriage: threadTriagePermitted(environmentId),
         canFind: onFind !== undefined,
+        // With Labs off, an open window still offers its way back.
+        canPopout: threadPopoutsSupported && (threadPopoutWindowsEnabled || wasPoppedOut),
+        isPoppedOut: wasPoppedOut,
         canRename: onStartRename !== undefined,
         ...(groups ? { grouped: !!thread.group, groups } : {}),
         branch: thread.branch ?? null,
-        projectFilter: null,
         isPinned: thread.pinnedAt != null,
         isSettled: supports.settlement && thread.settledOverride === "settled",
         autoSettleEnabled: thread.autoSettleDisabledAt == null,
@@ -180,18 +197,15 @@ export function useThreadActionRunner(input: ThreadActionInput) {
         canContinueElsewhere:
           threadCanStartHandoff(thread.handoff) && readCanMoveThreads(environmentId),
         canTurnIntoProject: canTurnThreadIntoProject({ environmentId, threadId: thread.id }),
+        // The keys act on the open thread, which is the thread this hook serves.
+        shortcutLabel: shortcutLabel ?? readShortcutLabel,
       },
       resolve,
-      // The keys act on the open thread, which is the thread this hook serves.
-      readShortcutLabel,
     );
-    return { items, snoozePresets };
+    return { items, snoozePresets, wasPoppedOut };
   };
 
-  const runAction = async (
-    action: ThreadActionMenuId,
-    presets?: ReadonlyArray<SnoozePreset>,
-  ): Promise<void> => {
+  const runAction = async (action: ThreadActionMenuId, menu?: ThreadMenuContext): Promise<void> => {
     if (threadRef === null) return;
     const api = readLocalApi();
     if (!api) return;
@@ -205,7 +219,9 @@ export function useThreadActionRunner(input: ThreadActionInput) {
     }
     const isRegeneratingTitle = thread.titleRegeneration != null;
     const snoozePresets =
-      presets ?? resolveSnoozePresets(new Date(), timestampFormat, threadRef.environmentId);
+      menu?.snoozePresets ??
+      resolveSnoozePresets(new Date(), timestampFormat, threadRef.environmentId);
+    const wasPoppedOut = menu?.wasPoppedOut ?? isThreadPoppedOut(threadRef);
     if (
       threadActionRequiresOperate(action) &&
       !(isThreadTriageAction(action)
@@ -259,6 +275,19 @@ export function useThreadActionRunner(input: ThreadActionInput) {
         return;
       case "find":
         onFind?.(threadRef);
+        return;
+      case "popout":
+        if (!wasPoppedOut) {
+          popOutThread(threadRef);
+          return;
+        }
+        closeThreadPopout(threadRef);
+        // The thread comes into view in the main window. Chosen in the pop-out, its router
+        // also brings that window to the front.
+        void router.navigate({
+          to: "/$environmentId/$threadId",
+          params: buildThreadRouteParams(threadRef),
+        });
         return;
       case "project-settings": {
         const project = projects.find(
@@ -452,7 +481,7 @@ export function useThreadActionRunner(input: ThreadActionInput) {
       const menu = buildMenu(thread);
       const clicked = await settlePromise(() => api.contextMenu.show(menu.items, position, source));
       if (clicked._tag === "Failure" || clicked.value === null) return;
-      await runAction(clicked.value, menu.snoozePresets);
+      await runAction(clicked.value, menu);
     })();
   };
 
@@ -468,7 +497,7 @@ export function useThreadActionRunner(input: ThreadActionInput) {
     const menu = buildMenu(thread);
     return {
       items: menu.items,
-      run: (action: ThreadActionMenuId) => runAction(action, menu.snoozePresets),
+      run: (action: ThreadActionMenuId) => runAction(action, menu),
     };
   };
 

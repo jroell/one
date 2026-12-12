@@ -138,7 +138,7 @@ function ProviderCustomColorPicker(props: {
               aria-hidden
               data-accent-swatch=""
               className={cn(
-                "size-4 shrink-0 rounded-full border",
+                "size-4 shrink-0 rounded-full border forced-color-adjust-none",
                 normalized ? "border-foreground/20" : "border-dashed border-foreground/40",
               )}
               style={normalized ? { backgroundColor: normalized } : undefined}

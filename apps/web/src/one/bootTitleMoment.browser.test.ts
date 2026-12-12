@@ -1,4 +1,3 @@
-// @effect-diagnostics nodeBuiltinImport:off - reads index.html on disk.
 import indexHtml from "../../index.html?raw";
 import { expect, it } from "vite-plus/test";
 
