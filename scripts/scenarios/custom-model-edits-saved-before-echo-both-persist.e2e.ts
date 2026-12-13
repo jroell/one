@@ -131,7 +131,8 @@ test(
     const saveReplies = () => browser.evaluate(() => window.configHold!.saveReplies.size);
     const rename = async (slug: string, name: string) => {
       await screen.getByRole("button", `Edit ${slug}`, { exact: true }).tap();
-      await screen.getByRole("textbox", "Display name", { exact: true }).fill(name);
+      // The provider display name field above the models list has the same name.
+      await screen.getByRole("textbox", "Display name", { exact: true }).last().fill(name);
       await screen.getByRole("button", "Save", { exact: true }).tap();
     };
 
