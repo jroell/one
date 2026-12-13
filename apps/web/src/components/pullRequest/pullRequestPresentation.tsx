@@ -22,12 +22,13 @@ import {
   UserRoundIcon,
   UserRoundXIcon,
 } from "lucide-react";
-import { msg, useGT, useMessages, plural, part, type Msg } from "gt-react";
+import { msg, T, useGT, useMessages, plural, part, type Msg } from "gt-react";
 import { Children, isValidElement, type ReactNode, useState } from "react";
 
 import { m, type MessageResolver } from "~/i18n/messages";
 import { useOpenLink } from "~/browser/useOpenLink";
 import { cn } from "~/lib/utils";
+import { textDirection } from "~/textDirection";
 
 import { Badge } from "../ui/badge";
 import { InlineButton } from "../ui/button";
@@ -66,7 +67,7 @@ export function PullRequestLabelChip({
       {...(focusable && label.description ? { tabIndex: 0 } : {})}
       {...(tone ? { style: labelChipStyle(tone) } : {})}
     >
-      <span data-one-label-text="" className="truncate">
+      <span data-one-label-text="" className="truncate" dir={textDirection(label.name)}>
         {label.name}
       </span>
       {label.description ? <span className="sr-only">: {label.description}</span> : null}
@@ -75,6 +76,12 @@ export function PullRequestLabelChip({
   );
   if (!label.description) return badge;
   return <SharedTooltipTrigger render={badge} label={label.description} />;
+}
+
+export function ApprovalNote() {
+  return (
+    <T>Without write access, your approval is visible but doesn't count toward required reviews.</T>
+  );
 }
 
 function reviewDecisionPresentation(decision: PullRequestReviewDecision) {
@@ -102,18 +109,21 @@ function reviewDecisionPresentation(decision: PullRequestReviewDecision) {
 
 export function PullRequestReviewDecisionGlyph({
   decision,
+  labeled = false,
 }: {
   decision: PullRequestReviewDecision;
+  labeled?: boolean;
 }) {
   const m = useMessages();
   const presentation = reviewDecisionPresentation(decision);
   return (
     <SharedTooltipTrigger
-      render={<span className="inline-flex shrink-0" />}
+      render={<span className="inline-flex shrink-0 items-center gap-1" />}
+      disabled={labeled}
       label={m(presentation.label)}
     >
       <presentation.Icon aria-hidden className={cn("size-3.5", presentation.toneClassName)} />
-      <span className="sr-only">{m(presentation.label)}</span>
+      <span className={labeled ? undefined : "sr-only"}>{m(presentation.label)}</span>
     </SharedTooltipTrigger>
   );
 }

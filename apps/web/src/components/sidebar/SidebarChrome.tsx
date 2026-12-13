@@ -15,6 +15,7 @@ import {
   useCanNavigateHistory,
   type HistoryDirection,
 } from "../../navigationHistory";
+import { hasMcpFailuresAtom } from "../../state/presentation";
 import { primaryServerKeybindingsAtom } from "../../state/server";
 import { cn } from "../../lib/utils";
 import { useIssuesSupported, usePullRequestsSupported } from "../../state/environments";
@@ -298,6 +299,7 @@ const SidebarUtilityMenu = memo(function SidebarUtilityMenu() {
   // The footer keeps its four icons on every page, with the open page's icon lit; clicking it
   // goes back. Pages with no icon of their own (a project, workflows) keep the Back button.
   const isOnUtilityPage = isSidebarUtilityPage(pathname) && activePage === null;
+  const hasMcpFailures = useAtomValue(hasMcpFailuresAtom);
   const pullRequestsSupported = usePullRequestsSupported();
   const issuesSupported = useIssuesSupported();
   const keybindings = useAtomValue(primaryServerKeybindingsAtom);
@@ -350,7 +352,17 @@ const SidebarUtilityMenu = memo(function SidebarUtilityMenu() {
       ) : (
         <>
           <SidebarUtilityItem
-            icon={<SettingsIcon />}
+            icon={
+              <>
+                <SettingsIcon />
+                {hasMcpFailures ? (
+                  <span
+                    aria-hidden
+                    className="absolute right-1 top-1 size-2 rounded-full bg-warning ring-2 ring-sidebar"
+                  />
+                ) : null}
+              </>
+            }
             label={gt`Settings`}
             shortcutLabel={isDesktopApp ? formatShortcutLabel(DESKTOP_SETTINGS_SHORTCUT) : null}
             onClick={handleSettingsClick}

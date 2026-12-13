@@ -50,4 +50,4 @@ Open **Settings → Providers** and click **Update now** on individual providers
 
 - **Version mismatch**: Update whichever side (app or server) the connection notice names, from the same code.
 - **Failed update**: Run `vp i` again, confirm you rebuilt on the host machine (not just the client), and check that only one server owns the One home directory (`~/.one` for an installed app).
-- **Desktop won't start**: Use **Copy details** in the recovery window for a bug report, then rebuild from the last commit that worked (`git checkout <commit>`, `vp i`, build again).
+- **Desktop won't start**: If the recovery window reports an incompatible migration history, a newer build already wrote to the database: build that commit or a later one again. Otherwise use **Copy details** in the recovery window for a bug report, then rebuild from the last commit that worked (`git checkout <commit>`, `vp i`, build again).

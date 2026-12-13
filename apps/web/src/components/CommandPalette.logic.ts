@@ -275,7 +275,7 @@ export interface CommandPaletteItem {
    * when it is drawn; read it through `resolveItemContent`.
    */
   readonly lazyContent?: () => PaletteItemContent;
-  /** Keeps the description on its own line (a project's path) instead of beside the title. */
+  /** Keeps project paths and thread details on their own line. */
   readonly descriptionBelow?: boolean;
   readonly threadContentMatch?: CommandPaletteThreadContentMatch;
   readonly timestamp?: string;
@@ -622,6 +622,7 @@ export function buildThreadActionItems<TThread extends BuildThreadActionItemsThr
         ),
         title: thread.title,
         ...(description !== undefined ? { description } : {}),
+        descriptionBelow: true,
         relativeTimestamp: () =>
           formatRelativeTimeLabel(
             thread.latestUserMessageAt ?? thread.updatedAt ?? thread.createdAt,

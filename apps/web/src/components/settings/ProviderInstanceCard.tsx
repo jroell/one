@@ -1278,7 +1278,10 @@ export function ProviderInstanceCard({
           {titleIconNode}
           <span className="min-w-0 flex-1">
             <span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5">
-              <span className="max-w-full min-w-0 truncate text-sm font-medium text-foreground">
+              <span
+                dir="auto"
+                className="max-w-full min-w-0 truncate text-sm font-medium text-foreground"
+              >
                 {displayName}
               </span>
               {versionLabel ? (
@@ -1471,6 +1474,8 @@ export function ProviderInstanceCard({
             >
               <DraftInput
                 id={`provider-instance-${instanceId}-display-name`}
+                aria-label={gt`Display name`}
+                dir="auto"
                 size="sm"
                 className="min-w-0 flex-1 @min-[32rem]/settings-row:w-56"
                 value={instance.displayName ?? displayName}

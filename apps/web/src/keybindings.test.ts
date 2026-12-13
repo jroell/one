@@ -12,6 +12,7 @@ import {
   type ResolvedKeybindingsConfig,
 } from "@t3tools/contracts";
 import {
+  findStepFromShortcut,
   formatShortcutKeySpokenName,
   formatShortcutLabel,
   formatShortcutSpokenLabel,
@@ -727,5 +728,18 @@ describe("shortcut spoken names", () => {
     assert.strictEqual(formatShortcutSpokenLabel(shortcut, "MacIntel"), "Shift Command Up arrow");
     assert.strictEqual(formatShortcutSpokenLabel(shortcut, "Linux x86_64"), "Ctrl Shift Up arrow");
     assert.strictEqual(formatShortcutLabel(shortcut, "MacIntel"), "\u21e7\u2318\u2191");
+  });
+});
+
+describe("findStepFromShortcut", () => {
+  it("steps with Cmd+G on macOS and Ctrl+G elsewhere", () => {
+    assert.strictEqual(findStepFromShortcut(event({ key: "g", metaKey: true }), "MacIntel"), 1);
+    assert.strictEqual(
+      findStepFromShortcut(event({ key: "G", metaKey: true, shiftKey: true }), "MacIntel"),
+      -1,
+    );
+    assert.isNull(findStepFromShortcut(event({ key: "g", ctrlKey: true }), "MacIntel"));
+    assert.strictEqual(findStepFromShortcut(event({ key: "g", ctrlKey: true }), "Win32"), 1);
+    assert.isNull(findStepFromShortcut(event({ key: "g", metaKey: true }), "Win32"));
   });
 });
