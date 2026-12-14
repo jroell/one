@@ -103,10 +103,9 @@ export function desktopUpdateChannelOf(version: string): "latest" | "nightly" {
   return cliReleaseChannelOf(version) === "nightly" ? "nightly" : "latest";
 }
 
-export function desktopDownloadPage(channel: "latest" | "nightly"): string {
-  return channel === "nightly"
-    ? "https://t3.codes/download?channel=nightly"
-    : "https://t3.codes/download";
+// One ships from its own releases page; t3.codes installs upstream T3 Code.
+export function desktopDownloadPage(_channel: "latest" | "nightly"): string {
+  return "https://github.com/jroell/one/releases";
 }
 
 /**
