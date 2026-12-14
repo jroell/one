@@ -67,6 +67,8 @@ test(
     }, project);
 
     await t3.open("/settings/labs");
+    // Labs asks once per device before it shows its switches.
+    await screen.getByRole("button", "I understand").tap();
     await screen.getByLabel("Group threads by project", { exact: true }).tap();
     await screen.getByLabel("Two-line folder rows", { exact: true }).waitFor();
 
