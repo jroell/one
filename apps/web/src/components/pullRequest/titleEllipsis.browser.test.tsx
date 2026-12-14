@@ -7,12 +7,12 @@ import "~/index.css";
 
 const TITLE = "fix(server): switching a thread between default and managed Codex no longer fails";
 
-function Line({ width }: { width: number }) {
+function Line({ width, wrap = false }: { width: number; wrap?: boolean }) {
   const { ref, clipped } = useWordEllipsis(TITLE, true);
   return (
     <span style={{ display: "flex", width, gap: 6, fontSize: 14 }}>
       <span style={{ flex: "none", width: 40 }}>#1</span>
-      <span ref={ref} data-title style={{ minWidth: 0, whiteSpace: "nowrap" }}>
+      <span ref={ref} data-title style={{ minWidth: 0, whiteSpace: wrap ? "normal" : "nowrap" }}>
         {clipped ? (
           <>
             {clipped.head}
@@ -46,5 +46,12 @@ describe("word-boundary title ellipsis", () => {
     expect(clippedText()).not.toBe(TITLE);
     await screen.rerender(<Line width={900} />);
     await expect.poll(clippedText).toBe(TITLE);
+  });
+
+  it("leaves a title whole when its line lets it wrap, as narrow pull request lists do", async () => {
+    await using screen = await render(<Line width={300} wrap />, { router: false });
+    const title = screen.container.querySelector("[data-title]")!;
+    await expect.poll(() => title.textContent).toBe(TITLE);
+    expect(title.querySelector("[aria-hidden]")).toBeNull();
   });
 });

@@ -69,6 +69,11 @@ export function useWordEllipsis(
     const line = element?.parentElement;
     if (!enabled || !element || !line) return;
     const update = () => {
+      // A title its line lets wrap (narrow page lists) shows in full rather than cut to one line.
+      if (getComputedStyle(element).whiteSpace !== "nowrap") {
+        setClipped(null);
+        return;
+      }
       const measure = measurerFor(element);
       if (!measure) return;
       const siblings = Array.from(line.children).filter((child) => child !== element);
