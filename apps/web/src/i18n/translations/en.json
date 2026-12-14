@@ -23436,6 +23436,7 @@
   "5adbe01453656c71": "Usage period",
   "d2da9b34a4ad54f6": "Connect an environment to see limits.",
   "7c77c69eb7aa0d05": "Connect an environment to see usage.",
+  "748868c96e771b99": "Select an environment to see limits.",
   "9f69134e21a5865e": "Select an environment to see usage.",
   "efefd56f2bc2aa4f": "Add an environment",
   "451292eabe8e5d5a": [["environment"], ": ", ["error"]],
