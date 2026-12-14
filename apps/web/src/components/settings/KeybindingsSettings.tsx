@@ -15,6 +15,7 @@ import {
 import { useLocation } from "@tanstack/react-router";
 import {
   type KeyboardEvent,
+  memo,
   type ReactNode,
   type RefObject,
   useDeferredValue,
@@ -1145,7 +1146,7 @@ function KeybindingKeyEditor(props: {
   );
 }
 
-function KeybindingSettingsRow(props: KeybindingRowProps) {
+const KeybindingSettingsRow = memo(function KeybindingSettingsRow(props: KeybindingRowProps) {
   const {
     row,
     alternates = [],
@@ -1219,7 +1220,7 @@ function KeybindingSettingsRow(props: KeybindingRowProps) {
       }
     />
   );
-}
+});
 
 function useNewKeybindingDraft({
   allRows,
@@ -1521,7 +1522,8 @@ function KeybindingsGroups(props: KeybindingsGroupsProps) {
           <KeybindingSettingsRow
             key={row.id}
             row={row}
-            alternates={alternates}
+            // A fresh empty list on every keystroke would defeat the row memo.
+            {...(alternates.length > 0 ? { alternates } : {})}
             anchorId={isFirstForCommand ? keybindingSearchAnchorId(row.command) : undefined}
             isSaving={savingCommand === row.command}
             {...rowActions}
@@ -1564,8 +1566,8 @@ function BrowserKeybindingNotice() {
 function useKeybindingCatalog() {
   const sendShortcut = useClientSettings((settings) => settings.sendShortcut);
   const serverKeybindings = useSettingsScope().environment?.serverConfig?.keybindings;
-  const merged = mergeWithDefaultKeybindings(serverKeybindings ?? []);
   const m = useMessages();
+  const merged = mergeWithDefaultKeybindings(serverKeybindings ?? []);
   return {
     commandOptions: buildKeybindingCommandOptions(merged, m),
     allRows: buildKeybindingRows(merged, navigator.platform, sendShortcut, m),

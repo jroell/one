@@ -149,6 +149,7 @@ export function PullRequestChecksPopover({
   reference,
   threadRef = null,
   variant = "icon",
+  label,
   className,
   render,
 }: {
@@ -158,50 +159,89 @@ export function PullRequestChecksPopover({
   environmentId?: EnvironmentId;
   reference?: PullRequestRef;
   threadRef?: ScopedThreadRef | null;
-  variant?: "icon" | "count";
+  variant?: "icon" | "count" | "summary";
+  /** Words beside the icon, for a list row that states its status instead of only showing it. */
+  label?: React.ReactNode;
   className?: string;
   render?: React.ReactElement;
 }) {
   const gt = useGT();
   const resolve = useMessages();
   const presentation = pullRequestChecksStatePresentation(checksState, resolve);
-  const countLabel = checks === undefined ? null : pullRequestChecksCountLabel(checks, resolve);
   const summary =
     checks === undefined || stale ? null : summarizePullRequestChecks(checks, resolve);
+  const variantLabel =
+    variant === "count" && checks !== undefined
+      ? pullRequestChecksCountLabel(checks, resolve)
+      : variant === "summary"
+        ? summary
+        : null;
+  const triggerProps = {
+    nativeButton: variant !== "icon",
+    // A labelled trigger is named by its visible words, then the checks summary below.
+    "aria-label":
+      variant !== "icon"
+        ? gt`Open checks: ${{ summary: summary ?? presentation.label }}`
+        : label === undefined
+          ? gt`Checks: ${{ summary: presentation.label }}`
+          : undefined,
+    render:
+      variant !== "icon" ? (
+        (render ?? <Button variant="ghost" size="sm" className={className} />)
+      ) : (
+        <span
+          role="button"
+          tabIndex={0}
+          className={cn(
+            "inline-flex shrink-0 cursor-pointer items-center",
+            // A labelled trigger truncates before the row time beside it is cut off.
+            label !== undefined && "min-w-0 shrink gap-1",
+            className,
+          )}
+        />
+      ),
+    onClick: (event: React.MouseEvent) => event.stopPropagation(),
+  } satisfies React.ComponentProps<typeof PopoverTrigger>;
+  const triggerContent = (
+    <>
+      {variant === "summary" &&
+      checksState === "pending" &&
+      !stale &&
+      checks !== undefined &&
+      !checks.some((check) => check.status === "action-required") ? (
+        <PullRequestCheckStatusIcon status="pending" />
+      ) : (
+        <presentation.Icon
+          aria-hidden
+          className={cn(
+            label === undefined || variant !== "icon" ? "size-3.5" : "size-3 shrink-0",
+            presentation.toneClassName,
+          )}
+        />
+      )}
+      {label !== undefined && variant === "icon" ? (
+        <>
+          {label}
+          <span className="sr-only">{gt`Checks: ${{ summary: presentation.label }}`}</span>
+        </>
+      ) : null}
+      {variantLabel !== null ? (
+        <span className="min-w-0 truncate tabular-nums">{variantLabel}</span>
+      ) : null}
+    </>
+  );
   return (
     <Popover>
-      {variant === "count" ? (
-        <PopoverTrigger
-          nativeButton
-          aria-label={gt`Open checks: ${{ summary: summary ?? presentation.label }}`}
-          render={render ?? <Button variant="ghost" size="sm" className={className} />}
-          onClick={(event) => event.stopPropagation()}
-        >
-          <presentation.Icon aria-hidden className={cn("size-3.5", presentation.toneClassName)} />
-          {countLabel !== null ? (
-            <span className="min-w-0 truncate tabular-nums">{countLabel}</span>
-          ) : null}
-        </PopoverTrigger>
-      ) : (
+      {variant === "icon" && label === undefined ? (
+        // A bare icon names its state on hover; a labelled or counted trigger says it in words.
         <SharedTooltipTrigger
-          render={
-            <PopoverTrigger
-              nativeButton={false}
-              aria-label={gt`Checks: ${{ summary: presentation.label }}`}
-              render={
-                <span
-                  role="button"
-                  tabIndex={0}
-                  className={cn("inline-flex shrink-0 cursor-pointer items-center", className)}
-                />
-              }
-              onClick={(event) => event.stopPropagation()}
-            />
-          }
+          render={<PopoverTrigger {...triggerProps} />}
           label={gt`Checks: ${{ summary: presentation.label }}`}
         >
-          <presentation.Icon aria-hidden className={cn("size-3.5", presentation.toneClassName)} />
+          {triggerContent}
         </SharedTooltipTrigger>
+      ) : (
+        <PopoverTrigger {...triggerProps}>{triggerContent}</PopoverTrigger>
       )}
       <PopoverPopup
         align="start"

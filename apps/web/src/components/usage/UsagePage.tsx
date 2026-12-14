@@ -80,7 +80,7 @@ import { Popover, PopoverPopup, PopoverTrigger } from "../ui/popover";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "../ui/tooltip";
 import { WorkspacePageContainer } from "../WorkspacePageContainer";
 import { UsageAccessQuestion, type UsageAccessPrompt } from "./UsageAccessDialog";
-import { UsageLimitsSection } from "./UsageLimits";
+import { UsageLimitsSection } from "./UsageLimitsPooled";
 import { UsagePriceOverrides } from "./UsagePriceOverrides";
 import { UsageProviderChart } from "./UsageProviderChart";
 import { SpeedPremium, UsageModelDialog } from "./UsageModelDialog";
@@ -564,9 +564,7 @@ export function UsagePage() {
           <ScrollArea className="min-h-0 flex-1" observeContent>
             <WorkspacePageContainer width="wide" className="usage-page">
               <UsageControlsProvider value={usageControls}>
-                {accessPrompts.length > 0 ? (
-                  <UsageAccessQuestion prompts={accessPrompts} />
-                ) : selectedEnvironments.length === 0 ? (
+                {selectedEnvironments.length === 0 ? (
                   <div className="usage-stack">
                     <UsageControlsSlot />
                     <p className="text-sm text-muted-foreground">
@@ -595,9 +593,12 @@ export function UsagePage() {
                     selectedEnvironmentIds={selectedEnvironmentIds}
                     hiddenProviders={hiddenProviders}
                     now={limitsNow}
+                    accessPrompts={accessPrompts}
                     refreshing={isRefreshing || autoRefreshing}
                     onRetry={refreshWindow}
                   />
+                ) : accessPrompts.length > 0 ? (
+                  <UsageAccessQuestion prompts={accessPrompts} />
                 ) : carried === null ? (
                   <UsageSkeleton
                     providerCount={recalledProviderCount(

@@ -65,11 +65,6 @@ vi.mock(import("../../speech/useEnvironmentSpeechInput"), async (original) => {
   };
 });
 
-vi.mock(import("~/rpc/requestLatencyState"), async (original) => ({
-  ...(await original()),
-  trackRpcRequestSent: () => {},
-}));
-
 /** The thread view the way voice chat finds it: the real composer, with the spoken words typed in. */
 async function openThread(
   name: string,

@@ -1,3 +1,4 @@
+import { useAtomValue } from "@effect/atom-react";
 import {
   CHATGPT_USAGE_URL,
   collectHttpQuotaSources,
@@ -16,7 +17,12 @@ import {
   type ResetCreditChoice,
   usageLimitDisplayPercent,
 } from "@t3tools/shared/usageLimits";
-import type { ServerProviderUsageWindow } from "@t3tools/contracts";
+import type {
+  EnvironmentId,
+  ServerProvider,
+  ServerProviderUsageWindow,
+  UsageProviderKind,
+} from "@t3tools/contracts";
 import { T, Var, useGT, useMessages, plural, part } from "gt-react";
 import type { Popover as PopoverPrimitive } from "@base-ui/react/popover";
 import { normalizeProviderAccentColor } from "@t3tools/client-runtime/state/provider-instance-display";
@@ -40,7 +46,9 @@ import {
 } from "react";
 
 import { ensureLocalApi } from "../../localApi";
+import { useNowMinute } from "../../hooks/useNowMinute";
 import { useClientSettings, usePrimarySettings } from "../../hooks/useSettings";
+import { environmentPresentations } from "../../state/presentation";
 import { cn } from "../../lib/utils";
 import { formatUpcomingTimestamp } from "../../timestampFormat";
 import { ProviderInstanceIcon } from "../chat/ProviderInstanceIcon";
@@ -54,10 +62,12 @@ import { Alert, AlertAction, AlertTitle } from "../ui/alert";
 import { Popover, PopoverCreateHandle, PopoverPopup, PopoverTrigger } from "../ui/popover";
 import { Skeleton } from "../ui/skeleton";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "../ui/tooltip";
+import { UsageAccessQuestion, type UsageAccessPrompt } from "./UsageAccessDialog";
 import { ResetCreditDialog, barColor, useResetCredit } from "./UsageLimits";
 import { UsageControlsSlot } from "./usageControls";
 import { UsageFallbackControl, type UsageFallbackTarget } from "./UsageFallbackControl";
 import { LimitMeter } from "./UsageMeter";
+import { PROVIDER_PRESENTATION } from "./usageProviders";
 import {
   inlineWindowName,
   type LimitCandidate,
@@ -130,6 +140,15 @@ function AccountAvatar({
     );
   }
   return account.email ? <AccountChip email={account.email} /> : null;
+}
+
+function accountLabel(account: LimitAccount): string {
+  return (
+    account.displayName ??
+    account.email ??
+    providerClients.get(account.driver)?.label ??
+    String(account.driver)
+  );
 }
 
 function AccountName({
@@ -357,7 +376,12 @@ function PoolSegment({
   readonly showAccountName: boolean;
 }) {
   return account.redeem ? (
-    <RedeemableSegment account={account} redeemAt={account.redeem} {...props} />
+    <RedeemableSegment
+      key={account.redeem.identity}
+      account={account}
+      redeemAt={account.redeem}
+      {...props}
+    />
   ) : (
     <SegmentTriggers account={account} redeem={null} {...props} />
   );
@@ -369,7 +393,7 @@ function RedeemableSegment({
 }: Omit<Parameters<typeof SegmentTriggers>[0], "redeem"> & {
   readonly redeemAt: NonNullable<LimitAccount["redeem"]>;
 }) {
-  const redeem = useResetCredit(redeemAt.environmentId);
+  const redeem = useResetCredit(redeemAt.environmentId, undefined);
   const gt = useGT();
   return (
     <>
@@ -377,6 +401,7 @@ function RedeemableSegment({
       <ResetCreditDialog
         open={redeem.confirming}
         onOpenChange={redeem.setConfirming}
+        accountLabel={accountLabel(props.account)}
         choice={redeem.choice}
         onConfirm={() => void redeem.redeem()}
         disabled={!redeem.canManageProviders}
@@ -1114,11 +1139,14 @@ function LimitsSummary({
 export function UsageLimitsPooled({
   presentations,
   now,
+  accessPrompts = [],
   loading = false,
   onRetry,
 }: {
   readonly presentations: Parameters<typeof collectLimitAccounts>[0];
   readonly now: number;
+  /** Agents that need usage access first. Asked only while no limits are shown. */
+  readonly accessPrompts?: readonly UsageAccessPrompt[];
   /** A refresh is running; with nothing to show yet, the page says so instead of reporting none. */
   readonly loading?: boolean;
   /** Reads the limits again. */
@@ -1142,8 +1170,16 @@ export function UsageLimitsPooled({
       fallbackTargets.set(exhausted.driver, targets);
     }
   }
+  const hasBalances =
+    pools.length > 0 ||
+    quotaSources.some((source) =>
+      source.quotaAccounts?.some((account) => account.windows.length > 0),
+    );
+  const prompts = hasBalances ? [] : accessPrompts;
   const setupPrompts = collectLimitSetupPrompts(presentations);
-  const notices = collectLimitNotices(presentations, m, { withoutSetupPrompts: true });
+  const notices = collectLimitNotices(presentations, m, false, prompts, {
+    withoutSetupPrompts: true,
+  });
   const externalLinks = collectExternalUsageLinks(presentations, m);
   const unplacedLinks = externalLinks.filter(
     (link) => !pools.some((pool) => pool.driver === link.driver),
@@ -1153,7 +1189,9 @@ export function UsageLimitsPooled({
     <div className="usage-stack usage-limits" aria-busy={loading}>
       <LimitsSummary pools={pools} quotaSources={quotaSources} now={now} />
       <UsageControlsSlot />
+      {prompts.length > 0 ? <UsageAccessQuestion prompts={prompts} /> : null}
       {pools.length === 0 &&
+      prompts.length === 0 &&
       notices.length === 0 &&
       setupPrompts.length === 0 &&
       externalLinks.length === 0 &&
@@ -1251,6 +1289,65 @@ export function UsageLimitsPooled({
         {...(onRetry ? { onRetry } : {})}
       />
     </div>
+  );
+}
+
+/** Reset countdowns advance each minute; the figures themselves change only on a refresh. */
+export function UsageLimitsSection({
+  selectedEnvironmentIds,
+  hiddenProviders,
+  now: refreshedAt,
+  accessPrompts,
+  refreshing = false,
+  onRetry,
+}: {
+  readonly selectedEnvironmentIds: ReadonlySet<EnvironmentId> | null;
+  readonly hiddenProviders: ReadonlySet<UsageProviderKind>;
+  readonly now: number;
+  readonly accessPrompts: readonly UsageAccessPrompt[];
+  readonly refreshing?: boolean;
+  /** Reads the limits again; the notices that report a failed read offer it. */
+  readonly onRetry?: () => void;
+}) {
+  const now = Math.max(refreshedAt, Date.parse(`${useNowMinute()}:00Z`));
+  const presentations = useAtomValue(environmentPresentations.presentationsWithProvidersAtom);
+  const hiddenDrivers = new Set<ServerProvider["driver"]>(
+    [...hiddenProviders].map((provider) => PROVIDER_PRESENTATION[provider].driverKind),
+  );
+  const isVisible = (driver: ServerProvider["driver"]) => !hiddenDrivers.has(driver);
+  const selected = new Map(
+    [...presentations].flatMap(([id, presentation]) => {
+      if (selectedEnvironmentIds !== null && !selectedEnvironmentIds.has(id)) return [];
+      const config = presentation.serverConfig;
+      if (hiddenDrivers.size === 0 || config === null) return [[id, presentation] as const];
+      return [
+        [
+          id,
+          {
+            ...presentation,
+            serverConfig: {
+              ...config,
+              providers: config.providers.filter((provider) => isVisible(provider.driver)),
+              usageLimitSources: config.usageLimitSources?.flatMap((source) => {
+                const accounts = source.accounts.filter((account) => isVisible(account.driver));
+                return accounts.length === 0 && source.accounts.length > 0
+                  ? []
+                  : [{ ...source, accounts }];
+              }),
+            },
+          },
+        ] as const,
+      ];
+    }),
+  );
+  return (
+    <UsageLimitsPooled
+      presentations={selected}
+      now={now}
+      accessPrompts={accessPrompts}
+      loading={refreshing}
+      {...(onRetry ? { onRetry } : {})}
+    />
   );
 }
 

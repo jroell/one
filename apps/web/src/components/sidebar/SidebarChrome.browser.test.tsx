@@ -21,7 +21,7 @@ describe("sidebar footer tooltips", () => {
     using _platform = vi.spyOn(navigator, "platform", "get").mockReturnValue("Linux x86_64");
     await using _screen = await render(
       <SidebarProvider>
-        <SidebarChromeFooter />
+        <SidebarChromeFooter isElectron={false} />
       </SidebarProvider>,
     );
 
