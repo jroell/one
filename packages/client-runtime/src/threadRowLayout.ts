@@ -1,4 +1,5 @@
 import {
+  DEFAULT_STORED_SIDEBAR_ROW_LAYOUT,
   SIDEBAR_ROW_ITEM_FORMS,
   SIDEBAR_ROW_LINES,
   type DefaultStoredSidebarRowLayout,
@@ -64,17 +65,6 @@ type MutableLayout = Record<SidebarRowLine, SidebarRowToken[]> & {
   keepLines: ReadonlyArray<SidebarRowCollapsibleLine>;
 };
 
-// Stored as "id" or "id:form". Spacers may repeat; every other item appears once.
-// One's card as it looked before rows could be arranged, so nobody's sidebar changes until they
-// edit it: project icon, title, provider and status on one line, and a second line only for what
-// has no room there. Running subagents is new; it only shows while a thread runs some.
-const DEFAULT_STORED_LAYOUT: DefaultStoredSidebarRowLayout = {
-  top: ["projectIcon", "title", "agents", "time"],
-  middle: [],
-  bottom: ["environment:wide", "spacer", "terminals", "subagents", "pullRequest", "issues"],
-  hidden: ["projectName", "branch:wide"],
-};
-
 const ITEM_IDS = new Set<string>(SIDEBAR_ROW_ITEMS.map((item) => item.id));
 
 function parseToken(stored: string): Omit<SidebarRowToken, "key"> | null {
@@ -98,7 +88,7 @@ export const MOBILE_DEFAULT_STORED_LAYOUT: DefaultStoredSidebarRowLayout = {
 
 export function resolveSidebarRowLayout(
   stored: StoredSidebarRowLayout,
-  defaults: DefaultStoredSidebarRowLayout = DEFAULT_STORED_LAYOUT,
+  defaults: DefaultStoredSidebarRowLayout = DEFAULT_STORED_SIDEBAR_ROW_LAYOUT,
 ): SidebarRowLayout {
   const placed = new Set<string>();
   let spacers = 0;
@@ -161,7 +151,7 @@ function storedLines(layout: SidebarRowLayout): Record<SidebarRowLine | "keep", 
 
 export function isDefaultSidebarRowLayout(
   layout: SidebarRowLayout,
-  defaults: DefaultStoredSidebarRowLayout = DEFAULT_STORED_LAYOUT,
+  defaults: DefaultStoredSidebarRowLayout = DEFAULT_STORED_SIDEBAR_ROW_LAYOUT,
 ) {
   // Compared resolved, so a default written without its form ("title") equals "title:truncate".
   const stored = storedLines(layout);
@@ -175,7 +165,7 @@ export function isDefaultSidebarRowLayout(
 /** A layout equal to the default saves as `{}`, so later default changes still reach it. */
 export function storedSidebarRowLayout(
   layout: SidebarRowLayout,
-  defaults: DefaultStoredSidebarRowLayout = DEFAULT_STORED_LAYOUT,
+  defaults: DefaultStoredSidebarRowLayout = DEFAULT_STORED_SIDEBAR_ROW_LAYOUT,
 ): StoredSidebarRowLayout {
   return isDefaultSidebarRowLayout(layout, defaults) ? {} : storedLines(layout);
 }

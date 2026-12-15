@@ -1,3 +1,4 @@
+import { DEFAULT_STORED_SIDEBAR_ROW_LAYOUT } from "@t3tools/shared/sidebarRowLayout";
 import { describe, expect, it } from "vite-plus/test";
 
 import {
@@ -105,4 +106,13 @@ it("takes the newest agent set across servers, and none older than a local edit"
   });
   expect(newestAgentSidebarRowLayout(configs, "2026-11-29")).toBeNull();
   expect(newestAgentSidebarRowLayout([config("")], "")).toBeNull();
+});
+
+describe("the layout agents read", () => {
+  it("is the layout the desktop sidebar shows before anyone arranges it", () => {
+    // t3_theme_read reports the shared default; an agent's one-item change starts from it.
+    expect(resolveSidebarRowLayout(DEFAULT_STORED_SIDEBAR_ROW_LAYOUT)).toEqual(
+      resolveSidebarRowLayout({}),
+    );
+  });
 });
