@@ -7358,7 +7358,7 @@ export const makeCodexAdapter = Effect.fn("makeCodexAdapter")(function* (
                         context,
                         `mcp-approval-save-failed:${artifacts.request.id}`,
                         "Tool approval not saved",
-                        `Approved ${projectApproval.tool} for this call only. T3 Code couldn't save the project approval and will ask again next time.`,
+                        `Approved ${projectApproval.tool} for this call only. One couldn't save the project approval and will ask again next time.`,
                         "warning",
                       ),
                   }),
