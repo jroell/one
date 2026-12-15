@@ -56,7 +56,7 @@ describe("KeybindingsSettings.logic", () => {
       "Linux x86_64",
     );
     const french = ((message) =>
-      mSource(message) === "Chat: New"
+      mSource(message) === "Chat: new"
         ? "Créer une discussion"
         : mSource(message)) as MessageResolver;
     for (const query of ["creer", "Cre\u0301er"]) {
@@ -513,7 +513,8 @@ describe("spokenShortcutLabel", () => {
       ]),
     );
     const threads = groupKeybindingRows(rows).find((group) => group.id === "threads")!;
-    expect(threads.rows.map((row) => String(row.command))).toEqual([
+    const bound = threads.rows.filter((row) => row.binding !== null);
+    expect(bound.map((row) => String(row.command))).toEqual([
       "thread.next",
       "thread.previous",
       "thread.pin",
