@@ -1,7 +1,7 @@
 import type { EnvironmentThreadStatus } from "@t3tools/client-runtime/state/threads";
-import { msg } from "gt-react";
+import { mSource, msg } from "gt-react";
 
-import { m, type MessageResolver } from "./i18n/messages";
+import type { MessageResolver } from "./i18n/messages";
 
 export type ThreadSyncPhase = "loading" | "syncing" | "failed";
 
@@ -38,7 +38,10 @@ export function threadTranscriptMayLag(input: {
   return input.shellExists && input.status !== "live" && input.status !== "deleted";
 }
 
-export function threadSyncLabel(phase: ThreadSyncPhase, resolve: MessageResolver = m): string {
+export function threadSyncLabel(
+  phase: ThreadSyncPhase,
+  resolve: MessageResolver = mSource,
+): string {
   switch (phase) {
     case "loading":
       return resolve(msg("Loading messages..."));

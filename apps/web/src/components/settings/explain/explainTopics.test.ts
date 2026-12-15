@@ -2,7 +2,7 @@ import { describe, expect, it } from "vite-plus/test";
 
 import { MESSAGE_AGENT_CONTEXT_MAX_CHARS } from "@t3tools/contracts";
 
-import { m } from "../../../i18n/messages";
+import { mSource as m } from "gt-react";
 import { buildHiddenContext } from "./explainConversation";
 import { explainDocsUrl, explainTopic, EXPLAIN_TOPIC_IDS } from "./explainTopics";
 import { EMPTY_SETUP, type SetupSnapshot } from "./explainTypes";

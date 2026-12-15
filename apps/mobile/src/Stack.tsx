@@ -828,7 +828,7 @@ const RootStackConfig = createWorkspaceStackNavigator({
     }),
     ThreadBackgroundWork: createNativeStackScreen({
       screen: ThreadBackgroundWorkSheet,
-      options: sheetRoute({ detent: 0.5, androidMaxDetent: 0.9 }),
+      options: sheetRoute({ detent: 0.82, androidMaxDetent: 0.95 }),
     }),
     ThreadAgents: createNativeStackScreen({
       screen: ThreadAgentsSheet,
@@ -898,7 +898,7 @@ const RootStackConfig = createWorkspaceStackNavigator({
     Welcome: createNativeStackScreen({
       screen: WelcomeRouteScreen,
       options: {
-        ...immersiveRoute({ fullWidth: true }),
+        ...immersiveRoute({ spansRail: true }),
         animation: "none",
       },
     }),

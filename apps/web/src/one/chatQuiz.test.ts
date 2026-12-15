@@ -9,7 +9,7 @@ import {
   QUIZ_ROUND_REQUEST,
   QUIZ_INSTRUCTIONS,
 } from "./chatQuiz";
-import { m } from "~/i18n/messages";
+import { mSource as m } from "gt-react";
 
 const question = {
   question: "Why rings?",

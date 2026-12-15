@@ -52,11 +52,6 @@
     ["organization"],
     " não permite comandos de layout de worktree de projetos."
   ],
-  "7f077a6f7a5a8548": [
-    "Prepara o contexto enquanto o agente trabalha com ",
-    ["providers"],
-    ". Nos testes com o Codex, as pausas caíram de 7–8 segundos para cerca de 20 ms. O Codex requer compactação remota v2 e aplica as alterações no próximo turno."
-  ],
   "5d32a2f2dc3fa825": "Usar padrão",
   "9166fb07e13f1ba7": "Quando você voltar",
   "6df173423afc9e8e": "Antes de o cache expirar (beta)",
@@ -6097,38 +6092,10 @@
   "39adbae8d6cc5a6e": ["em ", ["duration"]],
   "ef8e07afd76da1f0": ["↻ ", ["duration"]],
   "cae675e4fe1f0bae": ["renova em ", ["duration"]],
-  "b6ce3d3b43671157": "Conta",
-  "b3f11f03195b5d6b": "Semanal",
   "e55b6868eba798d4": "Sessão",
-  "9cdef6d684681d39": "Mensal",
-  "bc16681dd895f297": [["ready"], " de ", ["total"], " disponíveis agora"],
-  "1d3c43da6f19c73b": "Atualização necessária",
-  "e3850871b1b234e2": "Leitura incompleta",
-  "fc18083961f52b71": "Alguns modelos disponíveis",
-  "2b6ecc8373491465": ["Limite de ", ["limit"], " atingido"],
-  "9977241166f6d901": "Disponível agora",
-  "8d5e528dbc9f8bd6": [["percent"], "% bloqueados"],
   "0f31682a17c49180": [["used"], "% usado"],
   "b7d2b3e87fd73e81": [["remaining"], "% restante"],
-  "6fbe3421e2527dd8": "Horário de redefinição desconhecido",
-  "c869bd16674a6906": [["ready"], " disponíveis · ", ["blocked"], " bloqueadas"],
-  "c56ece1ac6850be6": [["current"], " de ", ["accounts"], " com dados"],
-  "ee67c737bd70c2ea": [["ready"], "/", ["accounts"], " disponíveis"],
-  "c89b3fb569acc63f": [["current"], " de ", ["accounts"], " atualizadas"],
-  "d6139ba34dc6f626": [["percent"], "% disponíveis"],
-  "ccef55b7b4072319": [["amount"], " de ", ["capacity"], " contas ", ["plan"], " equivalentes"],
-  "de16fd676666f667": [["amount"], "× a cota de uma conta"],
-  "306dd5e42c1a131d": "Ponderado por plano",
-  "3072c40642c7d8b0": [["current"], "/", ["accounts"], " atualizadas"],
-  "97c571f70aed6998": "Última leitura",
-  "0f0acb687c7477c6": ["Desbloqueio ", ["time"]],
-  "5fa0a44d11531c75": "Horário de desbloqueio desconhecido",
-  "4bf6211e5871f29b": ["Reposição ", ["time"]],
   "6bbf019322d4310a": "Limite de $0",
-  "bb6aa9672acc773d": "Redefinição mais tarde que o normal",
-  "864a3c4e018e6a72": "Pouco saldo",
-  "ee52e0a89639448b": "Ritmo alto",
-  "5cbeab7bc06cd98b": "Desbloqueia",
   "9119efe941b9fc8c": "Bloqueado",
   "57b9b005b24f55c5": "Texto simples",
   "d09775b3946ffc98": "Assembly",
@@ -8137,7 +8104,6 @@
   "1f5e04895bb5ed00": ["Thread, ", ["title"]],
   "109d9b2e249f0b3b": "Não foi possível atualizar algumas threads",
   "69b4919df47f81df": "Verifique a conexão e tente novamente.",
-  "e383e5fef833243b": "Renomear grupo",
   "016a8894ec3445da": "Desagrupar threads",
   "3f6d72fd4277b411": "Adicionar ao grupo",
   "1d712cbfb1c36bc6": "Nome do grupo",
@@ -9132,7 +9098,6 @@
   "8df2dbefb38f01e9": "Configuração não salva",
   "98fbae839ccbf26f": ["Não foi possível salvar em ", ["label"], ": ", ["error"]],
   "b17960a16cc445b4": "Falha ao salvar. Tente reconectar e salvar novamente.",
-  "917a4fde1c0f4874": "Atualize os servidores mais antigos para salvar esta configuração.",
   "80d6f348b2263cd0": "Configuração salva em alguns ambientes",
   "e75521c17d51ef09": ["Salvo em ", ["environments"], "."],
   "5ddd22b70b76ed3e": "Abrir no painel lateral",
@@ -10941,8 +10906,6 @@
   "06eaa31e4413f4f0": "Abrir a thread principal",
   "54667f9a590bed16": "Carregar turnos anteriores",
   "95e434270986b514": "Carregando turnos anteriores…",
-  "d4f75b155683fe16": "Carregando turnos ignorados…",
-  "d97ed11658559960": "Carregar turnos ignorados",
   "c8b554791f39f200": [["title"], " ", ["before"], " → ", ["after"], " tokens"],
   "be8f34b3eb795bd9": "Não foi possível carregar o trabalho. Clique para tentar novamente.",
   "af6bc7ae73374c91": "Carregando o histórico de trabalho",
@@ -12265,7 +12228,6 @@
   "782f53e41d8cb118": "Acesso total",
   "6420d1b544e25bc0": "Permite comandos e edições sem perguntar.",
   "f3e628efe079a3fc": [["organization"], " limita as threads a ", ["mode"], "."],
-  "cbe29abb29b7b6e7": "Ambiente e worktree",
   "4a5b2fa42b4f00e5": "Branch e pull request",
   "aa3c0b142e86e0b7": "Alterações",
   "89b47ad6c14843e3": "Servidores",
@@ -18496,6 +18458,8 @@
   "f4c59cdbeea5290f": "Fila: enviar a primeira mensagem da fila",
   "997a50e91b584010": "Fila: editar a última mensagem da fila",
   "c838424d850c390e": "Copiar link: painel direito ou conversa",
+  "382c1b4fd00e1d2e": "Threads recentes: próximo",
+  "c2dd3a4cd1bf2638": "Threads recentes: anterior",
   "a9536503c4d771d1": "Barra lateral: alternar",
   "85f1249f66adbd51": "Navegação: voltar",
   "6c91906af6473da6": "Navegação: avançar",
@@ -18549,6 +18513,7 @@
   "b41d2c154beb62e4": "Thread: parar",
   "08406650d6d658a5": "Thread: anterior",
   "5c1b35b50254a0ee": "Thread: próximo",
+  "21e387709867cdc2": "Thread: alternar lido/não lido",
   "618a77ac84ce74d8": "Thread: encerrar",
   "59dcd8cd53613221": "Thread: fixar",
   "b1745fbc2dd9bbc4": "Thread: abrir em janela separada",
@@ -18567,6 +18532,7 @@
   "5e947581f972ae3a": "Aprovação: aprovar",
   "967f10a26b94030d": "Aprovação: recusar",
   "8a1f9bbe21d7c3c8": "Anterior",
+  "a59d07582dd6b108": "Alternar lido/não lido",
   "c83302e59dd9c71f": "Concluir",
   "107ff5d9c23c6c12": "Fixar",
   "b3b64259d6648e1d": "Recusar",
@@ -19441,7 +19407,6 @@
   "0cd1d572e8d4d0de": "Argumentos de CLI adicionais passados ao pi --mode rpc no início da sessão.",
   "5de5b5e2925cbf52": "Restrito a um repositório, projeto ou workspace. Crie-o nas configurações do Bitbucket desse item.",
   "9e5b039959e38eb3": "Com um token de API em vez de um token de acesso.",
-  "cdeb60d92a16086a": "Acessa todos os repositórios que sua conta Atlassian acessa. Dê a ele acesso de leitura e gravação a repositórios e pull requests, além de read:user:bitbucket e read:workspace:bitbucket.",
   "733db4a56e82c7a4": "Um token do git.cafe, usado antes de CAFE_TOKEN e do cafe login, para que o GitCafe funcione sem login na CLI.",
   "cac6fd72a138de86": "ex.: --chrome",
   "517b443f80c8d58e": "ex.: 300000",
@@ -22857,16 +22822,6 @@
   "3cef7762c22f5fb1": "Dispensar até o status do provedor mudar",
   "234faf7d865dd9e7": "Não foi possível pesquisar nas mensagens das threads",
   "783b07af89f80cc1": "Nenhuma thread encontrada",
-  "079c938b15263152": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["shown"], " thread com pull request"],
-        "other": [["shown"], " threads com pull request"]
-      }
-    ]
-  ],
   "0d3c18666db35887": ["Ações do grupo ", ["name"]],
   "9440a93941cd8f94": "Configurando",
   "9d97a7f9e1151ede": "Meta",
@@ -22886,7 +22841,6 @@
   "dd34a9899eea60c4": "Concluir grupo",
   "1a6b9a352e22522d": "Reativar grupo",
   "4f6d4b853f5e7adc": "Adiar grupo",
-  "9061c9db0c7c9863": "Renomear grupo",
   "67f766e89d72d0c8": "Desagrupar threads",
   "689aaab6a2ebc383": ["Nova thread (", ["shortcut"], ")"],
   "ec7b0cdfbad3781b": "Pesquisas recentes",
@@ -22929,7 +22883,6 @@
       }
     ]
   ],
-  "4eee0e126aaba815": "Dispensar notificação de despertar",
   "2e39e8c8279662d7": "Despertar thread agora",
   "441223f8ad197d60": ["Roda em ", ["provider"], " em ", ["machine"]],
   "a8f30f631e2b010e": "Aguardando sincronização com o ambiente",
@@ -22952,7 +22905,6 @@
   "b0b811c800c8af57": "Desafixar thread",
   "4851fe12e61ec84b": "Dispensar notificação de despertar",
   "4fca00950ff1db87": "Regenerando título",
-  "6bf3499c98fc67f2": "Despertou",
   "467c8192b9726ba6": "Reabrir thread",
   "9e8470dfcf1004d6": "Concluir thread",
   "a50ebf873ed7e8af": [
@@ -23482,9 +23434,6 @@
   "b8af05030cc1dc06": ["Usar ", ["to"], " até ", ["from"], " ser redefinido"],
   "b494d5865bba2768": "Não foi possível alterar o modelo de reserva.",
   "e8c328f1e37817a9": "Não foi possível desfazer a mudança do modelo de reserva.",
-  "8f9fffc1bb483d73": [["count"], " máquinas"],
-  "194095a54a185d97": ["Última leitura de ", ["machine"]],
-  "70fa821e7d835c51": "Créditos de redefinição",
   "7c9ec5cf59c9dbda": "Acima do ritmo: consumindo mais rápido do que a janela passa",
   "5c8b7faca2aff2b3": "No ritmo da janela",
   "3ea87db0d6b77043": "Abaixo do ritmo: sobra margem para o resto da janela",
@@ -24884,5 +24833,131 @@
   "f227e2d7d6b4f6f3": "O One acessou uma fonte de uso que você adicionou, mas ela não listou nenhuma conta, então não há nada para mostrar nesta página.",
   "c72c7de2c06f8b3a": "Verifique a própria fonte: ela pode estar vazia ou ter contas que o One não lê.",
   "0d04ce2d8e7ad797": "Você nunca adicionou uma fonte de uso: esta mensagem não se aplica a você.",
-  "e97ffc4ac9f71823": "Por que uma fonte de uso não informa contas e como corrijo isso?"
+  "e97ffc4ac9f71823": "Por que uma fonte de uso não informa contas e como corrijo isso?",
+  "b13dfb8a465528df": [
+    "Prepara o contexto enquanto o agente trabalha com ",
+    ["providers"],
+    ". No ",
+    ["openCode"],
+    ", as alterações entram em vigor na próxima vez que o T3 Code iniciar o servidor. Nos testes com o Codex, as pausas caíram de 7–8 segundos para cerca de 20 ms. O Codex requer compactação remota v2 e aplica as alterações no próximo turno."
+  ],
+  "806f44c2bf6a1aa6": "Ferramentas do T3 Code",
+  "4794fd5ae2302a97": ["Sempre permitidas: ", ["count"]],
+  "4b4347a583a51a97": "Precisa de você",
+  "2b33fbdee40824e8": "Precisa de você",
+  "94d9357656f20c22": ["Aguardando você · ", ["tasks"]],
+  "c28f422543af48ca": "Sempre permitir neste projeto",
+  "9aea90dd2673afd1": "Ajustar a altura da saída do comando",
+  "b1ce6149856a7fd3": "Aguardando você",
+  "d7cb45af5c78b157": "Checkout local ou worktree",
+  "9ac86d9a92dfda2c": "atual",
+  "bbfee7d6375fc94b": [["position"], " de ", ["count"]],
+  "f52752fa2ecef485": "Atual",
+  "1def7da6605df6de": "Threads recentes",
+  "8e36744e6d4d7f62": "Solte para abrir",
+  "ce10c93218c1a0df": "Tinge um grupo de threads e suas threads com a cor do ícone do grupo.",
+  "76d55f86413808ad": "Fundo com a cor do grupo",
+  "0fe6e693462795bc": "beta grupo threads tom cor fundo destaque barra lateral tint colour background",
+  "6a1b4100eb1d93cb": "Acessa todos os repositórios que sua conta Atlassian acessa.",
+  "f747f15315fb3022": "Criar um token de API",
+  "43ce31475247915b": "Atualizar CLIs de provedores automaticamente",
+  "f1dda22dd1fee9bf": "Instale CLIs de provedores mais recentes quando nenhum agente estiver trabalhando. Requer verificações de atualização de provedores; CLIs fixadas ou instaladas manualmente não são alteradas.",
+  "87fb3f6be3f8e816": ["Revogar a aprovação de ", ["tool"]],
+  "cb6e80b32c4159b4": "Enfileirar",
+  "a49146194dd37d55": "Espera o turno atual terminar e então inicia um novo turno.",
+  "db00c929f2ff47c0": "Direcionar ou iniciar",
+  "8f978068b714399f": "Direciona o turno atual quando ele pode receber novas instruções. Caso contrário, funciona como “Enfileirar”, que inicia um novo turno quando a thread está ociosa.",
+  "7434809c62781474": "Na fila",
+  "bbf04c5214fca9bb": "Entrega",
+  "5ca008b1629ffacb": ["Pull requests: ", ["count"]],
+  "280f5129804c69ed": [["label"], " (opcional)"],
+  "025dcc42eb22e58a": "Abrir conversas na sua última mensagem",
+  "a4b4399b75cd2179": "Mostra sua última mensagem no topo com a resposta abaixo, em vez de pular para o fim.",
+  "1b8cfc667adcf52e": "Redefinir abrir conversas na sua última mensagem para o padrão",
+  "e49e4b1059a2797c": "rolagem posição âncora pular baixo fim última mensagem resposta início ler",
+  "f2e105ed82b1ed6f": "Carregando itens ignorados…",
+  "6b499328e2821246": "Carregar itens ignorados",
+  "8e13d7c081a05ceb": "Editar grupo",
+  "4ee6b4e9f9d6e111": "Altere o nome, o ícone e a cor do grupo.",
+  "6e2bc642c17e5d14": "Remover ícone",
+  "69d1141bccec3edb": "Editar grupo",
+  "59ca3b2b117d0f54": "Trabalho",
+  "afbbef0baf3004c3": "Código",
+  "24d6ed67b6dcbe09": "Arquivos",
+  "a3a314ba1c5a1eb1": "Status",
+  "ef680014dbe0b225": "Objetos",
+  "09836b4f20f745f2": "Lugares",
+  "fa2be7d39b4fcad2": "Trabalho e tecnologia",
+  "a20c235845dc6f7e": "Ideias e status",
+  "f98a3eced4876b0c": "Lazer e vida",
+  "99787fcc8906b220": "Emoji",
+  "9f218771174cc38d": "Monograma",
+  "d181b3bad4079daa": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Escreveu ", ["count"], " relatório de feedback do T3"],
+        "other": ["Escreveu ", ["count"], " relatórios de feedback do T3"]
+      }
+    ]
+  ],
+  "e7c9da1231bedb7a": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentou escrever ", ["count"], " relatório de feedback do T3"],
+        "other": ["Tentou escrever ", ["count"], " relatórios de feedback do T3"]
+      }
+    ]
+  ],
+  "99d5c1ebf7b55fa5": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Escreveu feedback do T3",
+        "declined": "Recusou-se a escrever feedback do T3",
+        "failed": "Falha ao escrever feedback do T3",
+        "inProgress": "Escrevendo feedback do T3",
+        "other": "Escrevendo feedback do T3",
+        "stopped": "Parou de escrever feedback do T3"
+      }
+    ]
+  ],
+  "7691b8f075264bbf": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Pesquisou ferramentas do T3 ", ["count"], " vez"],
+        "other": ["Pesquisou ferramentas do T3 ", ["count"], " vezes"]
+      }
+    ]
+  ],
+  "8da6d26f2524bdc3": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentou pesquisar ferramentas do T3 ", ["count"], " vez"],
+        "other": ["Tentou pesquisar ferramentas do T3 ", ["count"], " vezes"]
+      }
+    ]
+  ],
+  "0bbbf11cb77ddc50": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Pesquisou ferramentas do T3",
+        "declined": "Recusou-se a pesquisar ferramentas do T3",
+        "failed": "Falha ao pesquisar ferramentas do T3",
+        "inProgress": "Pesquisando ferramentas do T3",
+        "other": "Pesquisando ferramentas do T3",
+        "stopped": "Parou de pesquisar ferramentas do T3"
+      }
+    ]
+  ]
 }

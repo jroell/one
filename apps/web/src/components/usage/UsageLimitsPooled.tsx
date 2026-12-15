@@ -1,4 +1,3 @@
-import { useAtomValue } from "@effect/atom-react";
 import {
   CHATGPT_USAGE_URL,
   collectHttpQuotaSources,
@@ -17,12 +16,7 @@ import {
   type ResetCreditChoice,
   usageLimitDisplayPercent,
 } from "@t3tools/shared/usageLimits";
-import type {
-  EnvironmentId,
-  ServerProvider,
-  ServerProviderUsageWindow,
-  UsageProviderKind,
-} from "@t3tools/contracts";
+import type { ServerProviderUsageWindow } from "@t3tools/contracts";
 import { T, Var, useGT, useMessages, plural, part } from "gt-react";
 import type { Popover as PopoverPrimitive } from "@base-ui/react/popover";
 import { normalizeProviderAccentColor } from "@t3tools/client-runtime/state/provider-instance-display";
@@ -46,9 +40,7 @@ import {
 } from "react";
 
 import { ensureLocalApi } from "../../localApi";
-import { useNowMinute } from "../../hooks/useNowMinute";
 import { useClientSettings, usePrimarySettings } from "../../hooks/useSettings";
-import { environmentPresentations } from "../../state/presentation";
 import { cn } from "../../lib/utils";
 import { formatUpcomingTimestamp } from "../../timestampFormat";
 import { ProviderInstanceIcon } from "../chat/ProviderInstanceIcon";
@@ -67,7 +59,6 @@ import { ResetCreditDialog, barColor, useResetCredit } from "./UsageLimits";
 import { UsageControlsSlot } from "./usageControls";
 import { UsageFallbackControl, type UsageFallbackTarget } from "./UsageFallbackControl";
 import { LimitMeter } from "./UsageMeter";
-import { PROVIDER_PRESENTATION } from "./usageProviders";
 import {
   inlineWindowName,
   type LimitCandidate,
@@ -87,7 +78,7 @@ import {
   resetCreditChoices,
 } from "@t3tools/shared/usageLimitsCopy";
 
-function accountInitials(email: string): string {
+export function accountInitials(email: string): string {
   const [local = "", domain = ""] = email.split("@");
   return `${local[0] ?? ""}${domain[0] ?? ""}`.toUpperCase() || "?";
 }
@@ -100,7 +91,7 @@ function accountHue(email: string): number {
   return Math.abs(hash) % 360;
 }
 
-function AccountChip({ email }: { readonly email: string }) {
+export function AccountChip({ email }: { readonly email: string }) {
   const hue = accountHue(email);
   const gt = useGT();
   return (
@@ -176,8 +167,8 @@ function AccountName({
 function Row({ label, children }: { readonly label: string; readonly children: ReactNode }) {
   return (
     <div className="grid grid-cols-[4.5rem_minmax(0,1fr)] gap-x-3">
-      <span className="text-muted-foreground">{label}</span>
-      <span className="min-w-0 text-foreground tabular-nums">{children}</span>
+      <dt className="text-muted-foreground">{label}</dt>
+      <dd className="min-w-0 text-foreground tabular-nums">{children}</dd>
     </div>
   );
 }
@@ -232,7 +223,7 @@ function SegmentPopover({
           />
         ) : null}
       </div>
-      <div className="flex flex-col gap-1 border-t border-border/60 pt-2.5">
+      <dl className="flex flex-col gap-1 border-t border-border/60 pt-2.5">
         {account.plan ? (
           <Row label={gt({ context: "subscription plan" })`Plan`}>{account.plan}</Row>
         ) : null}
@@ -247,35 +238,37 @@ function SegmentPopover({
             {where}
           </Row>
         ) : null}
-      </div>
+      </dl>
       <div className="flex flex-col gap-1 border-t border-border/60 pt-2.5">
-        <Row
-          label={
-            showUsed
-              ? gt({ context: "consumed usage" })`Used`
-              : gt({ context: "remaining usage" })`Left`
-          }
-        >
-          {usageLimitDisplayPercent(remaining, showUsed)}%
-        </Row>
-        {window.resetsAt ? (
-          <Row label={gt({ context: "when the usage window resets" })`Resets`}>
-            {formatUpcomingTimestamp(window.resetsAt, timestampFormat, now, undefined, m)}
-            {resetsIn ? ` · ${resetsIn}` : ""}
+        <dl className="flex flex-col gap-1">
+          <Row
+            label={
+              showUsed
+                ? gt({ context: "consumed usage" })`Used`
+                : gt({ context: "remaining usage" })`Left`
+            }
+          >
+            {usageLimitDisplayPercent(remaining, showUsed)}%
           </Row>
-        ) : null}
-        {timeLeft !== null ? (
-          <Row label={gt`Even pace`}>
-            {showUsed
-              ? gt`${{ elapsed: usageLimitDisplayPercent(timeLeft, true) }}% used by now`
-              : gt`${{ timeLeft }}% left by now`}
-          </Row>
-        ) : null}
-        {reset && reset.restoresPercent > 0 ? (
-          <Row label={gt({ context: "a reset credit restores part of the pool" })`Restores`}>
-            {gt`+${{ percent: reset.restoresPercent }}% of pool`}
-          </Row>
-        ) : null}
+          {window.resetsAt ? (
+            <Row label={gt({ context: "when the usage window resets" })`Resets`}>
+              {formatUpcomingTimestamp(window.resetsAt, timestampFormat, now, undefined, m)}
+              {resetsIn ? ` · ${resetsIn}` : ""}
+            </Row>
+          ) : null}
+          {timeLeft !== null ? (
+            <Row label={gt`Even pace`}>
+              {showUsed
+                ? gt`${{ elapsed: usageLimitDisplayPercent(timeLeft, true) }}% used by now`
+                : gt`${{ timeLeft }}% left by now`}
+            </Row>
+          ) : null}
+          {reset && reset.restoresPercent > 0 ? (
+            <Row label={gt({ context: "a reset credit restores part of the pool" })`Restores`}>
+              {gt`+${{ percent: reset.restoresPercent }}% of pool`}
+            </Row>
+          ) : null}
+        </dl>
         <ProjectionLine projection={accountProjection} />
       </div>
       {choices.length > 0 && redeem ? (
@@ -376,12 +369,7 @@ function PoolSegment({
   readonly showAccountName: boolean;
 }) {
   return account.redeem ? (
-    <RedeemableSegment
-      key={account.redeem.identity}
-      account={account}
-      redeemAt={account.redeem}
-      {...props}
-    />
+    <RedeemableSegment account={account} redeemAt={account.redeem} {...props} />
   ) : (
     <SegmentTriggers account={account} redeem={null} {...props} />
   );
@@ -393,7 +381,7 @@ function RedeemableSegment({
 }: Omit<Parameters<typeof SegmentTriggers>[0], "redeem"> & {
   readonly redeemAt: NonNullable<LimitAccount["redeem"]>;
 }) {
-  const redeem = useResetCredit(redeemAt.environmentId, undefined);
+  const redeem = useResetCredit(redeemAt.environmentId);
   const gt = useGT();
   return (
     <>
@@ -1177,7 +1165,7 @@ export function UsageLimitsPooled({
     );
   const prompts = hasBalances ? [] : accessPrompts;
   const setupPrompts = collectLimitSetupPrompts(presentations);
-  const notices = collectLimitNotices(presentations, m, false, prompts, {
+  const notices = collectLimitNotices(presentations, m, prompts, {
     withoutSetupPrompts: true,
   });
   const externalLinks = collectExternalUsageLinks(presentations, m);
@@ -1289,65 +1277,6 @@ export function UsageLimitsPooled({
         {...(onRetry ? { onRetry } : {})}
       />
     </div>
-  );
-}
-
-/** Reset countdowns advance each minute; the figures themselves change only on a refresh. */
-export function UsageLimitsSection({
-  selectedEnvironmentIds,
-  hiddenProviders,
-  now: refreshedAt,
-  accessPrompts,
-  refreshing = false,
-  onRetry,
-}: {
-  readonly selectedEnvironmentIds: ReadonlySet<EnvironmentId> | null;
-  readonly hiddenProviders: ReadonlySet<UsageProviderKind>;
-  readonly now: number;
-  readonly accessPrompts: readonly UsageAccessPrompt[];
-  readonly refreshing?: boolean;
-  /** Reads the limits again; the notices that report a failed read offer it. */
-  readonly onRetry?: () => void;
-}) {
-  const now = Math.max(refreshedAt, Date.parse(`${useNowMinute()}:00Z`));
-  const presentations = useAtomValue(environmentPresentations.presentationsWithProvidersAtom);
-  const hiddenDrivers = new Set<ServerProvider["driver"]>(
-    [...hiddenProviders].map((provider) => PROVIDER_PRESENTATION[provider].driverKind),
-  );
-  const isVisible = (driver: ServerProvider["driver"]) => !hiddenDrivers.has(driver);
-  const selected = new Map(
-    [...presentations].flatMap(([id, presentation]) => {
-      if (selectedEnvironmentIds !== null && !selectedEnvironmentIds.has(id)) return [];
-      const config = presentation.serverConfig;
-      if (hiddenDrivers.size === 0 || config === null) return [[id, presentation] as const];
-      return [
-        [
-          id,
-          {
-            ...presentation,
-            serverConfig: {
-              ...config,
-              providers: config.providers.filter((provider) => isVisible(provider.driver)),
-              usageLimitSources: config.usageLimitSources?.flatMap((source) => {
-                const accounts = source.accounts.filter((account) => isVisible(account.driver));
-                return accounts.length === 0 && source.accounts.length > 0
-                  ? []
-                  : [{ ...source, accounts }];
-              }),
-            },
-          },
-        ] as const,
-      ];
-    }),
-  );
-  return (
-    <UsageLimitsPooled
-      presentations={selected}
-      now={now}
-      accessPrompts={accessPrompts}
-      loading={refreshing}
-      {...(onRetry ? { onRetry } : {})}
-    />
   );
 }
 

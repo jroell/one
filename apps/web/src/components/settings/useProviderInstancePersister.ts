@@ -9,10 +9,9 @@ import type {
   ProviderInstanceId,
   ServerSettings,
 } from "@t3tools/contracts";
-import { useGT } from "gt-react";
+import { useGT, useMessages } from "gt-react";
 
 import { usePersistEnvironmentProviderInstanceMutation } from "~/hooks/useSettings";
-import { m as resolveNow } from "../../i18n/messages";
 import { toastManager } from "../ui/toast";
 import { providerInstanceFieldsDropped } from "./ProviderSettingsPanel.logic";
 import { buildProviderInstanceUpdatePatch } from "./SettingsPanels.logic";
@@ -26,6 +25,7 @@ export function useProviderInstancePersister(
   settings: Pick<ServerSettings, "providerInstances">,
 ) {
   const gt = useGT();
+  const resolveNow = useMessages();
   const persistProviderInstance = usePersistEnvironmentProviderInstanceMutation(environmentId);
   return async (
     instanceId: ProviderInstanceId,

@@ -24,14 +24,6 @@
   "0d4569fb5cff90e0": "Checking for a newer version…",
   "be924a534cb8ecc5": ["Version ", ["version"], " is available. It can contain a fix."],
   "72dea87608e4858d": ["Update to ", ["version"]],
-  "318a86a972b15f18": ["Downloading ", ["version"], ". One restarts when the download is done."],
-  "c2dfe82c1df8e035": [
-    "Downloading ",
-    ["version"],
-    " (",
-    ["percent"],
-    "%). One restarts when the download is done."
-  ],
   "542df728e6d87def": "Check the releases page for updates.",
   "c53bda742e62e95f": "Open releases",
   "d0dfc4a6c771e9b7": "Your organization's managed policy stopped One from starting. Send the details below to your IT administrator.",
@@ -228,5 +220,7 @@
   "4188ef53a7b02ef1": "Images",
   "c38ec1ad5100c82e": "Manual update required",
   "50423d47fe8e463f": "This copy can’t install updates. Run the AppImage directly or install the .deb on Ubuntu or Debian.",
-  "9836bb67559ddebc": "Open downloads"
+  "9836bb67559ddebc": "Open downloads",
+  "6c20f0e321c37953": ["Downloading ", ["version"], "."],
+  "c94fd55a1205c79a": ["Downloading ", ["version"], " (", ["percent"], "%)."]
 }

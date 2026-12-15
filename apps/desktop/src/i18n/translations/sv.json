@@ -29,14 +29,6 @@
     " är tillgänglig. Den kan innehålla en korrigering."
   ],
   "72dea87608e4858d": ["Uppdatera till ", ["version"]],
-  "318a86a972b15f18": ["Laddar ner ", ["version"], ". One startar om när nedladdningen är klar."],
-  "c2dfe82c1df8e035": [
-    "Laddar ner ",
-    ["version"],
-    " (",
-    ["percent"],
-    " %). One startar om när nedladdningen är klar."
-  ],
   "542df728e6d87def": "Sök efter uppdateringar på versionssidan.",
   "c53bda742e62e95f": "Öppna versioner",
   "d0dfc4a6c771e9b7": "Din organisations hanterade policy stoppade One från att starta. Skicka uppgifterna nedan till din IT-administratör.",
@@ -237,5 +229,7 @@
   "4188ef53a7b02ef1": "Bilder",
   "c38ec1ad5100c82e": "Manuell uppdatering krävs",
   "50423d47fe8e463f": "Den här kopian kan inte installera uppdateringar. Kör AppImage-filen direkt eller installera .deb-paketet på Ubuntu eller Debian.",
-  "9836bb67559ddebc": "Öppna nedladdningssidan"
+  "9836bb67559ddebc": "Öppna nedladdningssidan",
+  "6c20f0e321c37953": ["Laddar ner ", ["version"], "."],
+  "c94fd55a1205c79a": ["Laddar ner ", ["version"], " (", ["percent"], " %)."]
 }

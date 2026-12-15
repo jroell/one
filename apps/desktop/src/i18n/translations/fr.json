@@ -29,18 +29,6 @@
     " est disponible. Elle peut contenir un correctif."
   ],
   "72dea87608e4858d": ["Mettre à jour vers ", ["version"]],
-  "318a86a972b15f18": [
-    "Téléchargement de ",
-    ["version"],
-    ". One redémarre une fois le téléchargement terminé."
-  ],
-  "c2dfe82c1df8e035": [
-    "Téléchargement de ",
-    ["version"],
-    " (",
-    ["percent"],
-    " %). One redémarre une fois le téléchargement terminé."
-  ],
   "542df728e6d87def": "Consultez la page des versions pour trouver une mise à jour.",
   "c53bda742e62e95f": "Ouvrir les versions",
   "d0dfc4a6c771e9b7": "La politique gérée de votre organisation a empêché One de démarrer. Envoyez les détails ci-dessous à votre service informatique.",
@@ -244,5 +232,7 @@
   "4188ef53a7b02ef1": "Images",
   "c38ec1ad5100c82e": "Mise à jour manuelle requise",
   "50423d47fe8e463f": "Cette copie ne peut pas installer les mises à jour. Lancez directement l’AppImage ou installez le paquet .deb sous Ubuntu ou Debian.",
-  "9836bb67559ddebc": "Voir les téléchargements"
+  "9836bb67559ddebc": "Voir les téléchargements",
+  "6c20f0e321c37953": ["Téléchargement de ", ["version"], "."],
+  "c94fd55a1205c79a": ["Téléchargement de ", ["version"], " (", ["percent"], " %)."]
 }

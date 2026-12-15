@@ -376,6 +376,7 @@ export const TimelinePendingApprovalRow = memo(function TimelinePendingApprovalR
     leavingApprovals,
     onApprovalLeft,
     approvalChordHints,
+    activeThreadEnvironmentId,
   } = use(TimelineRowCtx);
   const cardRef = useRef<HTMLDivElement>(null);
   const leavingDecision = leavingApprovals?.get(approval.requestId);
@@ -542,6 +543,7 @@ export const TimelinePendingApprovalRow = memo(function TimelinePendingApprovalR
           {canRespond && onRespondToApproval ? (
             <div data-approval-actions="">
               <ComposerPendingApprovalActions
+                environmentId={activeThreadEnvironmentId}
                 presentation="card"
                 requestId={approval.requestId}
                 shortcuts={shortcuts}

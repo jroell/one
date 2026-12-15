@@ -1,4 +1,4 @@
-import { useGT } from "gt-react";
+import { useGT, useMessages } from "gt-react";
 import { use, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
@@ -11,6 +11,7 @@ import { WorkingArc } from "./WorkingArc";
 
 function StageBody({ stage }: { readonly stage: ChatStage }) {
   const gt = useGT();
+  const m = useMessages();
   const { activeThreadEnvironmentId } = use(TimelineRowCtx);
   const { isPreparingWorktree } = use(TimelineRowActivityCtx);
   return (
@@ -24,7 +25,7 @@ function StageBody({ stage }: { readonly stage: ChatStage }) {
               <span aria-hidden="true"> · </span>
               <span
                 ref={tickTextContent(
-                  () => formatWorkingTimerNow(stage.since!, activeThreadEnvironmentId),
+                  () => formatWorkingTimerNow(stage.since!, activeThreadEnvironmentId, m),
                   true,
                 )}
                 className="tabular-nums"

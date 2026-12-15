@@ -13,7 +13,7 @@ import {
   type ServerProvider,
   type TimestampFormat,
 } from "@t3tools/contracts";
-import { msg } from "gt-react";
+import { type M, mSource, msg, useMessages } from "gt-react";
 import { useContext } from "react";
 import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
 import { RegistryContext } from "@effect/atom-react";
@@ -28,7 +28,6 @@ import { createScratchProjectActions } from "~/hooks/useScratchProject";
 import { useNewThreadHandler } from "~/hooks/useHandleNewThread";
 import { useNowMinute } from "~/hooks/useNowMinute";
 import { useClientSettings } from "~/hooks/useSettings";
-import { m } from "~/i18n/messages";
 import { formatUpcomingTimestamp } from "~/timestampFormat";
 import {
   useEnvironmentProviders,
@@ -178,8 +177,10 @@ export function guidedConversationReason(
   usage?: {
     readonly resetsAt?: string | null | undefined;
     readonly timestampFormat?: TimestampFormat | undefined;
+    readonly resolve?: M | undefined;
   },
 ): string {
+  const m = usage?.resolve ?? mSource;
   if (reason === "cancelled") return "";
   if (reason !== "usage-limit") return m(REASONS[reason]);
   if (!usage?.resetsAt) return m(msg("Every connected AI account has reached its limit."));
@@ -320,7 +321,11 @@ export function conversationAvailability(
   environments: ReadonlyArray<ConversationEnvironment>,
   providersByEnvironment: ReadonlyMap<EnvironmentId, ReadonlyArray<ServerProvider>>,
   scratchEnvironmentId: EnvironmentId | null,
-  usage: { readonly now: number; readonly timestampFormat?: TimestampFormat } = { now: Date.now() },
+  usage: {
+    readonly now: number;
+    readonly timestampFormat?: TimestampFormat;
+    readonly resolve?: M;
+  } = { now: Date.now() },
 ):
   | { readonly ok: true }
   | { readonly ok: false; readonly reason: string; readonly code: GuidedConversationFailure } {
@@ -328,6 +333,7 @@ export function conversationAvailability(
     ok: false as const,
     reason: guidedConversationReason(code, {
       resetsAt,
+      resolve: usage.resolve,
       ...(usage.timestampFormat ? { timestampFormat: usage.timestampFormat } : {}),
     }),
     code,
@@ -363,8 +369,10 @@ export function sheetDeps(input: {
   readonly providers: ReadonlyMap<EnvironmentId, ReadonlyArray<ServerProvider>>;
   readonly input: StartConversationInput;
   readonly generation: number;
+  readonly resolve?: M;
 }): GuidedConversationDeps {
   const { deps, scratch, registry, providers, generation } = input;
+  const m = input.resolve ?? mSource;
   const sheet = useAskOneSheetStore.getState();
   const live = () => sheet.isLive(generation);
   const titleOf = () => input.input.title ?? input.input.visibleText.slice(0, 60);
@@ -464,6 +472,7 @@ function useGuidedConversationDeps(): {
   readonly providers: ReadonlyMap<EnvironmentId, ReadonlyArray<ServerProvider>>;
   readonly scratchEnvironmentId: EnvironmentId | null;
   readonly timestampFormat: TimestampFormat;
+  readonly resolve: M;
   /** The same entry point's dependencies, for a conversation shown in the side sheet. */
   readonly openSheetDeps: (
     input: StartConversationInput,
@@ -473,6 +482,7 @@ function useGuidedConversationDeps(): {
   readonly onSheetPage: () => boolean;
 } {
   const { environments } = useEnvironments();
+  const resolve = useMessages();
   const timestampFormat = useClientSettings((settings) => settings.timestampFormat);
   const providers = useEnvironmentProviders();
   const primaryEnvironmentId = usePrimaryEnvironmentId();
@@ -550,8 +560,9 @@ function useGuidedConversationDeps(): {
     providers,
     scratchEnvironmentId: scratch.scratchEnvironmentId(null),
     timestampFormat,
+    resolve,
     openSheetDeps: (input, generation) =>
-      sheetDeps({ deps, scratch, registry, providers, input, generation }),
+      sheetDeps({ deps, scratch, registry, providers, input, generation, resolve }),
     onSheetPage: () => isSheetPage(router.state.location.pathname),
   };
 }
@@ -573,13 +584,14 @@ function useTopicThreadReusable(topicKey: string | undefined): boolean {
 
 export function useConversationAvailability(topicKey?: string): ConversationAvailability {
   const reusable = useTopicThreadReusable(topicKey);
-  const { environments, providers, scratchEnvironmentId, timestampFormat } =
+  const { environments, providers, scratchEnvironmentId, timestampFormat, resolve } =
     useGuidedConversationDeps();
   // A usage window that resets while the page is open frees the button; the minute clock sees it.
   const minute = useNowMinute();
   const availability = conversationAvailability(environments, providers, scratchEnvironmentId, {
     now: Date.parse(`${minute}:00.000Z`),
     timestampFormat,
+    resolve,
   });
   if (reusable) return { ok: true, reopens: true };
   return availability.ok ? { ok: true } : { ok: false, reason: availability.reason };
@@ -596,6 +608,7 @@ export function useStartConversation(): (input: StartConversationInput) => Promi
     providers,
     scratchEnvironmentId,
     timestampFormat,
+    resolve,
     openSheetDeps,
     onSheetPage,
   } = useGuidedConversationDeps();
@@ -605,6 +618,7 @@ export function useStartConversation(): (input: StartConversationInput) => Promi
     const availability = conversationAvailability(environments, providers, scratchEnvironmentId, {
       now: Date.now(),
       timestampFormat,
+      resolve,
     });
     if (!availability.ok && !reusable) throw new Error(availability.reason);
     // Over Settings or Usage the answer opens beside the page, with the question showing at once;
@@ -626,7 +640,11 @@ export function useStartConversation(): (input: StartConversationInput) => Promi
       if (inSheet) useAskOneSheetStore.getState().close(generation);
       throw new Error(
         result.detail ??
-          guidedConversationReason(result.reason, { resetsAt: result.resetsAt, timestampFormat }),
+          guidedConversationReason(result.reason, {
+            resetsAt: result.resetsAt,
+            timestampFormat,
+            resolve,
+          }),
       );
     }
   };

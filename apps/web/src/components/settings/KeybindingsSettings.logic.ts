@@ -16,10 +16,11 @@ import {
   US_SHIFTED_TO_UNSHIFTED_KEYS,
 } from "@t3tools/shared/keybindings";
 import { foldSearchText } from "@t3tools/shared/path";
-import { msg, type Msg } from "gt-react";
+import { mSource, msg, type Msg } from "gt-react";
 
-import { m, type MessageResolver } from "../../i18n/messages";
+import type { MessageResolver } from "../../i18n/messages";
 import {
+  formatShortcutKeyParts,
   formatShortcutLabel,
   shortcutConflictKey,
   shortcutForContext,
@@ -84,7 +85,8 @@ export interface KeybindingRow {
   readonly isUnassigned: boolean;
   readonly defaultKey: string | null;
   readonly defaultWhen: string;
-  readonly binding: ResolvedKeybindingRule;
+  /** Null for a command that has no shortcut at all. */
+  readonly binding: ResolvedKeybindingRule | null;
   readonly conflicts: ReadonlyArray<string>;
   readonly previewLabels: ReadonlyArray<string>;
 }
@@ -146,7 +148,7 @@ export function whenAstToExpression(node: KeybindingWhenNode | undefined): strin
 export function whenNodeRemoveLabel(
   node: KeybindingWhenNode,
   depth: number,
-  resolve: MessageResolver = m,
+  resolve: MessageResolver = mSource,
 ): string {
   if (depth === 0) return resolve(msg("Clear all conditions"));
   if (node.type === "identifier" || (node.type === "not" && node.node.type === "identifier")) {
@@ -162,7 +164,7 @@ function wrapWhenExpression(node: KeybindingWhenNode): string {
 
 export function parseWhenExpressionDraft(
   expression: string,
-  resolve: MessageResolver = m,
+  resolve: MessageResolver = mSource,
 ): { ok: true; value: KeybindingWhenNode | undefined } | { ok: false; message: string } {
   const trimmed = expression.trim();
   if (trimmed.length === 0) return { ok: true, value: undefined };
@@ -258,7 +260,7 @@ export function keybindingConflictLabels(
   rows: ReadonlyArray<KeybindingRow>,
   input: { readonly rowId: string; readonly key: string; readonly when: string },
   platform = navigator.platform,
-  resolve: MessageResolver = m,
+  resolve: MessageResolver = mSource,
 ): ReadonlyArray<string> {
   if (input.key.trim().length === 0) return [];
   const shortcut = parseKeybindingShortcut(input.key);
@@ -269,6 +271,7 @@ export function keybindingConflictLabels(
   for (const candidate of rows) {
     if (
       candidate.id !== input.rowId &&
+      candidate.binding &&
       shortcutConflictKey(candidate.binding.shortcut, platform) === conflictKey &&
       conflictsWithWhen(candidate.when, input.when)
     ) {
@@ -313,7 +316,7 @@ const WHEN_NEGATED_WORDS: Record<string, string> = {
  */
 export function describeWhen(
   node: KeybindingWhenNode | undefined,
-  resolve: MessageResolver = m,
+  resolve: MessageResolver = mSource,
 ): string {
   if (!node) return "";
   const describe = (current: KeybindingWhenNode, nested: boolean): string => {
@@ -408,7 +411,11 @@ export function collapseAlternateRows(
 ): ReadonlyArray<KeybindingRowSet> {
   const sets = new Map<string, { row: KeybindingRow; alternates: KeybindingRow[] }>();
   for (const row of rows) {
-    if (row.source === "Default" && whenForPlatform(row.binding.whenAst, platform) === null) {
+    if (
+      row.source === "Default" &&
+      row.binding !== null &&
+      whenForPlatform(row.binding.whenAst, platform) === null
+    ) {
       continue;
     }
     const id = `${row.command}\u0000${row.when}`;
@@ -513,7 +520,7 @@ export function buildKeybindingRows(
   keybindings: ResolvedKeybindingsConfig,
   platform = navigator.platform,
   sendShortcut: ClientSettings["sendShortcut"] = "enter",
-  resolve: MessageResolver = m,
+  resolve: MessageResolver = mSource,
 ): ReadonlyArray<KeybindingRow> {
   // Multiline sending can use either shortcut; settings have no active composer prompt.
   const modifierModes =
@@ -558,6 +565,25 @@ export function buildKeybindingRows(
       previewLabels: [...previewLabels[index]!],
     });
   }
+  // List commands with no shortcut so search finds them and they can be assigned in place.
+  const boundCommands = new Set(keybindings.map((binding) => binding.command));
+  for (const command of STATIC_KEYBINDING_COMMANDS) {
+    if (boundCommands.has(command)) continue;
+    const id = keybindingRowId(command, "", "");
+    rowsById.set(id, {
+      id,
+      command,
+      key: "",
+      when: "",
+      source: "Default",
+      isUnassigned: true,
+      defaultKey: null,
+      defaultWhen: "",
+      binding: null,
+      conflicts: [],
+      previewLabels: [],
+    });
+  }
   const rows = [...rowsById.values()];
 
   const rowsWithConflicts = rows.map((row) => {
@@ -593,26 +619,66 @@ function matchesSearchQuery(text: string, query: string): boolean {
 export function commandMatchesQuery(
   command: KeybindingCommand,
   query: string,
-  resolve: MessageResolver = m,
+  resolve: MessageResolver = mSource,
 ): boolean {
   return matchesSearchQuery(`${command} ${commandLabel(command, resolve)}`, query);
+}
+
+const shortcutSearchAliases = new Map([
+  ["cmd", "meta"],
+  ["command", "meta"],
+  ["⌘", "meta"],
+  ["control", "ctrl"],
+  ["⌃", "ctrl"],
+  ["option", "alt"],
+  ["⌥", "alt"],
+  ["⇧", "shift"],
+  ["escape", "esc"],
+]);
+
+function shortcutSearchToken(part: string): string {
+  const token = foldSearchText(part);
+  return shortcutSearchAliases.get(token) ?? token;
+}
+
+function shortcutMatchesQuery(
+  shortcut: KeybindingShortcut,
+  tokens: ReadonlyArray<string>,
+  platform: string,
+): boolean {
+  if (tokens.length === 0) return false;
+  const parts = [
+    ...shortcutToKeybindingParts(shortcut),
+    ...formatShortcutKeyParts(shortcut, platform),
+  ].map(shortcutSearchToken);
+  return tokens.every((token) => parts.includes(token));
 }
 
 export function filterKeybindingRows(
   rows: ReadonlyArray<KeybindingRow>,
   query: string,
-  resolve: MessageResolver = m,
+  resolve: MessageResolver = mSource,
   platform = navigator.platform,
 ): ReadonlyArray<KeybindingRow> {
-  if (query.trim().length === 0) return rows;
-  const matches = (text: string) => matchesSearchQuery(text, query);
+  const textQuery = foldSearchText(query.trim());
+  if (textQuery.length === 0) return rows;
+  if (textQuery === "+") return rows.filter((row) => row.binding?.shortcut.key === "+");
+  const matches = (text: string) => foldSearchText(text).includes(textQuery);
+  const shortcutTokens = textQuery
+    .replace(/[⌘⌃⌥⇧]/g, " $& ")
+    .split(/[+\s]+/)
+    .filter(Boolean)
+    .map(shortcutSearchToken);
+  // A leading +, a doubled separator (cmd++), or a trailing + in ⌘+ denotes the key itself.
+  if (/^\+|\+\s*\+|[⌘⌃⌥⇧]\s*\+$/.test(textQuery)) shortcutTokens.push("+");
   return rows.filter((row) => {
     return (
       matches(row.command) ||
       matches(commandLabel(row.command, resolve)) ||
       matches(row.key) ||
-      // The row shows the platform label ("Ctrl+K"), not the stored "mod+k".
-      matches(formatShortcutLabel(row.binding.shortcut, platform)) ||
+      (row.binding !== null &&
+        (matches(formatShortcutLabel(row.binding.shortcut, platform)) ||
+          shortcutMatchesQuery(row.binding.shortcut, shortcutTokens, platform))) ||
       matches(row.when) ||
       matches(row.source) ||
       (row.source !== "Default" && matches(resolve(KEYBINDING_SOURCE_LABELS[row.source])))
@@ -668,7 +734,7 @@ export function buildWhenVariableOptions(): ReadonlyArray<WhenVariableOption> {
 
 export function buildKeybindingCommandOptions(
   keybindings: ResolvedKeybindingsConfig,
-  resolve: MessageResolver = m,
+  resolve: MessageResolver = mSource,
 ): ReadonlyArray<KeybindingCommandOption> {
   const commands = new Set<KeybindingCommand>(STATIC_KEYBINDING_COMMANDS);
   for (const binding of keybindings) {
@@ -690,6 +756,8 @@ const COMMAND_LABELS: Partial<Record<KeybindingCommand, string>> = {
   "thread.steerQueuedMessage": msg("Queue: send first queued message"),
   "thread.editQueuedMessage": msg("Queue: edit last queued message"),
   "thread.copyReference": msg("Copy link: right panel or thread"),
+  "thread.recent.next": msg("Recent threads: next"),
+  "thread.recent.previous": msg("Recent threads: previous"),
   "sidebar.toggle": msg("Sidebar: toggle"),
   "navigation.back": msg("Navigation: back"),
   "navigation.forward": msg("Navigation: forward"),
@@ -743,6 +811,7 @@ const COMMAND_LABELS: Partial<Record<KeybindingCommand, string>> = {
   "thread.stop": msg("Thread: stop"),
   "thread.previous": msg("Thread: previous"),
   "thread.next": msg("Thread: next"),
+  "thread.toggleRead": msg("Thread: toggle read/unread"),
   "thread.settle": msg("Thread: settle"),
   "thread.pin": msg("Thread: pin"),
   "thread.popout": msg("Thread: pop out into window"),
@@ -787,6 +856,7 @@ const COMMAND_ACTION_LABELS: Partial<Record<KeybindingCommand, string>> = {
   "thread.stop": msg("Stop"),
   "thread.previous": msg("Previous"),
   "thread.next": msg("Next"),
+  "thread.toggleRead": msg("Toggle read/unread"),
   "thread.settle": msg("Settle"),
   "thread.pin": msg("Pin"),
   "thread.regenerateTitle": msg("Regenerate title"),
@@ -834,7 +904,7 @@ const COMMAND_ACTION_LABELS: Partial<Record<KeybindingCommand, string>> = {
  */
 export function commandActionLabel(
   command: KeybindingCommand,
-  resolve: MessageResolver = m,
+  resolve: MessageResolver = mSource,
   headingArea?: string,
 ): string {
   const area = commandArea(command);
@@ -848,7 +918,10 @@ export function commandActionLabel(
   return commandLabel(command, resolve);
 }
 
-export function commandLabel(command: KeybindingCommand, resolve: MessageResolver = m): string {
+export function commandLabel(
+  command: KeybindingCommand,
+  resolve: MessageResolver = mSource,
+): string {
   const label = COMMAND_LABELS[command];
   if (label) return resolve(label);
   const usageLabel = USAGE_COMMAND_LABELS[command as keyof typeof USAGE_COMMAND_LABELS];

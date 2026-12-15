@@ -1,4 +1,5 @@
 import { ExplainControl } from "./explain/ExplainControl";
+import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
 import { Spinner } from "~/components/ui/spinner";
 import { providerStatusChip, SettingsStatusChip } from "./settingsStatus";
 
@@ -960,7 +961,7 @@ export function ProviderInstanceCard({
         stackedThreadToast({
           type: "error",
           title: gt`Could not copy ${{ provider: providerName }} update command`,
-          description: error.message,
+          description: thrownErrorMessage(error, m) ?? error.message,
         }),
       );
     },

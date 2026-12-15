@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";
 
 import { fakeTimers, render } from "../../../test/render";
-import { ToastProvider, setToastsSuppressed, toastManager } from "./toast";
+import { AnchoredToastProvider, ToastProvider, setToastsSuppressed, toastManager } from "./toast";
 
 /** Empties the module-level toast queue when the test ends, so the next test starts clean. */
 function emptyToastQueue(): Disposable {
@@ -34,6 +34,19 @@ describe("toastManager", () => {
 
     await expect.element(page.getByText(clamped.trim())).toHaveClass("line-clamp-4");
     await expect.element(page.getByText(whole.trim())).not.toHaveClass("line-clamp-4");
+  });
+
+  it("keeps the empty anchored toast viewport out of the accessibility tree", async () => {
+    await using _screen = await render(<AnchoredToastProvider>{null}</AnchoredToastProvider>);
+
+    const anchoredViewport = document.querySelector("[data-slot=toast-viewport-anchored]");
+    expect(anchoredViewport).toHaveAttribute("aria-live", "polite");
+    expect(anchoredViewport).not.toHaveAttribute("tabindex");
+    expect(anchoredViewport).toHaveProperty("onclick", null);
+    expect(document.querySelector("[data-slot=toast-portal-anchored]")).toHaveAttribute(
+      "role",
+      "none",
+    );
   });
 });
 

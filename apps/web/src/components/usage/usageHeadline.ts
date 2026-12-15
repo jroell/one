@@ -1,6 +1,6 @@
-import { msg } from "gt-react";
+import { mSource, msg } from "gt-react";
 
-import { m as defaultResolver, type MessageResolver } from "~/i18n/messages";
+import type { MessageResolver } from "~/i18n/messages";
 import type { LimitProjection } from "./usageMeterState";
 
 export interface LimitCandidate<Subject> {
@@ -105,7 +105,7 @@ const BUILT_IN_WINDOWS: ReadonlyArray<{
  */
 export function inlineWindowName(
   window: WindowIdentity,
-  resolve: MessageResolver = defaultResolver,
+  resolve: MessageResolver = mSource,
 ): string {
   if (!window.native) return window.label;
   const [base = window.label, ...rest] = window.label.split(" · ");

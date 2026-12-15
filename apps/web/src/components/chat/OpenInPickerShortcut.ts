@@ -4,13 +4,13 @@ import {
   type EnvironmentId,
   type ResolvedKeybindingsConfig,
 } from "@t3tools/contracts";
-import { msg } from "gt-react";
+import { useMessages, msg } from "gt-react";
 import { useEffect, useEffectEvent } from "react";
 
 import { usePreferredEditor } from "../../editorPreferences";
 import { editorLabelForPlatform } from "../../editorLabels";
 import { isOpenFavoriteEditorShortcut } from "../../keybindings";
-import { m } from "../../i18n/messages";
+
 import { announce } from "../../lib/announce";
 import { observeResize } from "../../lib/observeResize";
 import { useOwnerWindow } from "../../lib/ownerWindow";
@@ -91,6 +91,7 @@ export function useOpenFavoriteEditorShortcut({
   availableEditors: ReadonlyArray<EditorId>;
   openInCwd: string | null;
 }) {
+  const m = useMessages();
   const openInEditorMutation = useAtomCommand(shellEnvironment.openInEditor, "open in editor");
   const remote = useRemoteOpenState(environmentId);
   const remoteCapableEditors = useRemoteCapableEditors();
@@ -107,7 +108,7 @@ export function useOpenFavoriteEditorShortcut({
       : null;
   const openFavorite = useEffectEvent(() => {
     if (!target) return false;
-    const label = editorLabelForPlatform(target.editor, navigator.platform);
+    const label = editorLabelForPlatform(target.editor, navigator.platform, m);
     if (remote.mode === "remote-links") {
       const url = buildRemoteOpenUrl({
         editor: target.editor,

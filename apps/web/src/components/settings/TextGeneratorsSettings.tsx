@@ -10,6 +10,7 @@ import {
 } from "@t3tools/contracts";
 import { pickModelSelection } from "@t3tools/shared/model";
 import { AsyncResult } from "effect/reactivity";
+import { formatEnvironmentQueryError } from "~/state/query";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import { CheckIcon, MoreVertical, PlusIcon, ServerIcon, TypeIcon } from "lucide-react";
@@ -802,7 +803,8 @@ function TextGeneratorModelsDialog({
     }
   };
   const models = AsyncResult.isSuccess(result) ? result.value : null;
-  const error = Option.getOrUndefined(AsyncResult.error(result));
+  const error =
+    result._tag === "Failure" ? formatEnvironmentQueryError(result.cause, messages) : undefined;
   return (
     <Dialog
       open

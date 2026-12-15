@@ -22,6 +22,7 @@ import {
   type CloudSpeechSynthesisRequest,
   type CloudSpeechVoiceModel,
   EnvironmentSpeechTranscriptionResult,
+  type SpeechAudioEncoding,
   type SpeechTranscriptionOptions,
 } from "@t3tools/contracts";
 import * as SecretResolver from "@t3tools/secret-provider-core/server/SecretResolver";
@@ -370,6 +371,7 @@ export class CloudSpeech extends Context.Service<
       pcm: Uint8Array,
       options: SpeechTranscriptionOptions,
       model?: string | undefined,
+      encoding?: SpeechAudioEncoding,
     ) => Effect.Effect<string, CloudSpeechError | SpeechInvalidAudioError | ServerSettingsError>;
     readonly speak: (
       request: CloudSpeechSynthesisRequest,
@@ -677,7 +679,7 @@ export const layer = Layer.effect(
             Stream.mapEffect((line) => decodeElevenLabsTimedChunk(line)),
             Stream.map((chunk) => ({
               audio: chunk.audio_base64
-                ? Uint8Array.from(Buffer.from(chunk.audio_base64, "base64"))
+                ? Buffer.from(chunk.audio_base64, "base64")
                 : new Uint8Array(0),
               alignment: chunk.alignment ?? null,
             })),
@@ -916,6 +918,7 @@ export const layer = Layer.effect(
         pcm: Uint8Array,
         options: SpeechTranscriptionOptions,
         model?: string,
+        encoding: SpeechAudioEncoding = "float32",
       ) {
         const fail = (reason: CloudSpeechError["reason"]) =>
           new CloudSpeechError({ provider, operation: "transcribe", reason });
@@ -925,8 +928,16 @@ export const layer = Layer.effect(
           Effect.gen(function* () {
             if (provider === "openrouter" && (!model || !isModelId(model)))
               return yield* fail("model-unavailable");
+            // PCM16 goes straight into the WAV container without a Float32 widening round-trip.
             const samples = yield* Effect.try({
-              try: () => decodeSpeechPcm(pcm),
+              try: (): Float32Array | { readonly s16le: Uint8Array } => {
+                if (encoding === "pcm16") {
+                  if (pcm.byteLength === 0 || pcm.byteLength % Int16Array.BYTES_PER_ELEMENT !== 0)
+                    throw new Error("Invalid PCM16 audio.");
+                  return { s16le: pcm };
+                }
+                return decodeSpeechPcm(pcm);
+              },
               catch: () =>
                 new SpeechInvalidAudioError({
                   byteLength: pcm.byteLength,

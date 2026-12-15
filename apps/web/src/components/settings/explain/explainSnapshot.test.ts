@@ -1,7 +1,7 @@
 import type { ServerProvider } from "@t3tools/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
-import { m } from "../../../i18n/messages";
+import { mSource as m } from "gt-react";
 import { buildHiddenContext } from "./explainConversation";
 import {
   buildSetupSnapshot,

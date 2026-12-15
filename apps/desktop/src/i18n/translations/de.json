@@ -29,16 +29,6 @@
     " ist verfügbar. Sie enthält möglicherweise eine Korrektur."
   ],
   "72dea87608e4858d": ["Auf ", ["version"], " aktualisieren"],
-  "318a86a972b15f18": [
-    ["version"],
-    " wird heruntergeladen. One startet neu, sobald der Download fertig ist."
-  ],
-  "c2dfe82c1df8e035": [
-    ["version"],
-    " wird heruntergeladen (",
-    ["percent"],
-    " %). One startet neu, sobald der Download fertig ist."
-  ],
   "542df728e6d87def": "Auf der Releases-Seite findest du Updates.",
   "c53bda742e62e95f": "Releases öffnen",
   "d0dfc4a6c771e9b7": "Die verwaltete Richtlinie der Organisation hat den Start von One verhindert. Bitte die Details unten an die IT-Administration senden.",
@@ -235,5 +225,7 @@
   "4188ef53a7b02ef1": "Bilder",
   "c38ec1ad5100c82e": "Manuelles Update erforderlich",
   "50423d47fe8e463f": "Diese Kopie kann keine Updates installieren. Starte das AppImage direkt oder installiere unter Ubuntu oder Debian das .deb-Paket.",
-  "9836bb67559ddebc": "Downloads öffnen"
+  "9836bb67559ddebc": "Downloads öffnen",
+  "6c20f0e321c37953": [["version"], " wird heruntergeladen."],
+  "c94fd55a1205c79a": [["version"], " wird heruntergeladen (", ["percent"], " %)."]
 }

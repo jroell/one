@@ -1,7 +1,6 @@
-import { msg } from "gt-react";
+import { getMessages, msg } from "gt-react";
 
 import { toastManager } from "~/components/ui/toast";
-import { m } from "~/i18n/messages";
 import { getVoiceBridge, type VoiceBridge } from "./voiceBridge";
 import { dispatchVoiceSession, getVoiceSession } from "./voiceSession";
 import { rememberVoiceLauncher } from "./voiceStageMotion";
@@ -34,26 +33,30 @@ function explainRefusal(voice: VoiceBridge): boolean {
   // A recorder stopped by an error is nobody's: the new conversation clears it and starts fresh.
   if (voice.phase !== "idle" && voice.phase !== "error") return true;
   if (!voice.draftEmpty) {
-    toastManager.add({
-      type: "info",
-      title: m(msg("Send or clear your draft first")),
-      description: m(msg("Voice chat sends what you say on its own, without the draft.")),
-    });
+    void getMessages().then((m) =>
+      toastManager.add({
+        type: "info",
+        title: m(msg("Send or clear your draft first")),
+        description: m(msg("Voice chat sends what you say on its own, without the draft.")),
+      }),
+    );
     return true;
   }
   if (voice.needsSetup) {
     // One notice per attempt: the stable id makes a second click update this toast, not stack another.
     // The words hold whether transcription was turned off or never chosen.
-    toastManager.add({
-      id: "voice-chat-needs-transcription",
-      type: "info",
-      title: m(msg("Voice input is off")),
-      description: m(msg("Choose where your speech is turned into text.")),
-      actionProps: {
-        children: m(msg("Open Voice settings")),
-        onClick: () => openVoiceSettings(voice, "voice-chat-needs-transcription"),
-      },
-    });
+    void getMessages().then((m) =>
+      toastManager.add({
+        id: "voice-chat-needs-transcription",
+        type: "info",
+        title: m(msg("Voice input is off")),
+        description: m(msg("Choose where your speech is turned into text.")),
+        actionProps: {
+          children: m(msg("Open Voice settings")),
+          onClick: () => openVoiceSettings(voice, "voice-chat-needs-transcription"),
+        },
+      }),
+    );
     return true;
   }
   if (voice.phase === "error") voice.cancel();
@@ -72,22 +75,24 @@ export function toggleVoiceChat(): void {
   const voice = getVoiceBridge();
   if (!voice?.available) {
     // Without a conversation there is nothing to open; with one, the setting is the way out.
-    toastManager.add({
-      id: "voice-chat-not-available",
-      type: "info",
-      title: m(msg("Voice chat is not available here")),
-      description: voice
-        ? m(msg("Voice input is not set up for this conversation."))
-        : m(msg("Voice chat works inside a conversation you can write in.")),
-      ...(voice
-        ? {
-            actionProps: {
-              children: m(msg("Open Voice settings")),
-              onClick: () => openVoiceSettings(voice, "voice-chat-not-available"),
-            },
-          }
-        : {}),
-    });
+    void getMessages().then((m) =>
+      toastManager.add({
+        id: "voice-chat-not-available",
+        type: "info",
+        title: m(msg("Voice chat is not available here")),
+        description: voice
+          ? m(msg("Voice input is not set up for this conversation."))
+          : m(msg("Voice chat works inside a conversation you can write in.")),
+        ...(voice
+          ? {
+              actionProps: {
+                children: m(msg("Open Voice settings")),
+                onClick: () => openVoiceSettings(voice, "voice-chat-not-available"),
+              },
+            }
+          : {}),
+      }),
+    );
     return;
   }
   // A refusal is said where the person is: Code mode stays Code mode.

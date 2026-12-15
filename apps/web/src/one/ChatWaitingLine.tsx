@@ -1,4 +1,4 @@
-import { useGT } from "gt-react";
+import { useGT, useMessages } from "gt-react";
 import { use } from "react";
 
 import { formatWorkingTimerNow } from "~/components/chat/TimelineWorkGroupRows.logic";
@@ -11,6 +11,7 @@ import { tickTextContent } from "~/lib/tickTextContent";
  */
 export function ChatWaitingLine({ since }: { readonly since: string | null }) {
   const gt = useGT();
+  const m = useMessages();
   const { activeThreadEnvironmentId } = use(TimelineRowCtx);
   return (
     <div className="border-b border-border/60 pb-2 pt-1" data-chat-waiting>
@@ -22,7 +23,7 @@ export function ChatWaitingLine({ since }: { readonly since: string | null }) {
             <span aria-hidden="true">·</span>
             <span
               ref={tickTextContent(
-                () => formatWorkingTimerNow(since, activeThreadEnvironmentId),
+                () => formatWorkingTimerNow(since, activeThreadEnvironmentId, m),
                 true,
               )}
               className="tabular-nums"

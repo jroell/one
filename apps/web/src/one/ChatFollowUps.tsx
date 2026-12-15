@@ -1,8 +1,7 @@
-import { useGT } from "gt-react";
+import { useGT, useMessages } from "gt-react";
 import { useState } from "react";
 
 import type { ComposerHandleRef } from "~/composerHandleContext";
-import { m } from "~/i18n/messages";
 
 import { readAnswerEnding } from "./chatQuickReplies";
 import { QUIZ_REQUEST } from "./chatQuiz";
@@ -23,7 +22,8 @@ export function ChatFollowUps({
   readonly composer: ComposerHandleRef;
   readonly answer: string;
 }) {
-  const ending = readAnswerEnding(answer);
+  const m = useMessages();
+  const ending = readAnswerEnding(answer, m);
   if (ending.kind === "none") return null;
   if (ending.kind === "replies") return <ChatQuickReplies ready={ready} replies={ending.replies} />;
   return <ChatFollowUpTrio ready={ready} composer={composer} />;
@@ -78,6 +78,7 @@ function ChatFollowUpTrio({
   readonly composer: ComposerHandleRef;
 }) {
   const gt = useGT();
+  const m = useMessages();
   const askForQuiz = useAskForQuiz("first");
   const actions = [
     {

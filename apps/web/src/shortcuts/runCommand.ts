@@ -1,9 +1,8 @@
 import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
 import type { KeybindingCommand } from "@t3tools/contracts";
-import { msg } from "gt-react";
+import { getMessages, msg } from "gt-react";
 
 import { toastManager } from "../components/ui/toast";
-import { m } from "../i18n/messages";
 import { runAfterPaletteClosed } from "./afterPaletteClose";
 import { runRegisteredCommand } from "./commandRegistry";
 import { readPaletteRunContext } from "./paletteRunScope";
@@ -22,16 +21,20 @@ export async function runCommandFromPalette(
     try {
       if (runRegisteredCommand(command, context)) return;
     } catch (error) {
-      toastManager.add({
-        type: "error",
-        title: m(msg("Unable to run command")),
-        description: thrownErrorMessage(error, m) ?? m(msg("An unexpected error occurred.")),
-      });
+      void getMessages().then((m) =>
+        toastManager.add({
+          type: "error",
+          title: m(msg("Unable to run command")),
+          description: thrownErrorMessage(error, m) ?? m(msg("An unexpected error occurred.")),
+        }),
+      );
       return;
     }
-    toastManager.add({
-      type: "info",
-      title: m(msg`${{ command: title }} is not available here`),
-    });
+    void getMessages().then((m) =>
+      toastManager.add({
+        type: "info",
+        title: m(msg`${{ command: title }} is not available here`),
+      }),
+    );
   });
 }

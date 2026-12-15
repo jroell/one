@@ -1,4 +1,4 @@
-import { RuntimeRequestId } from "@t3tools/contracts";
+import { EnvironmentId, RuntimeRequestId } from "@t3tools/contracts";
 import { expect, it, vi } from "vite-plus/test";
 import { page } from "vite-plus/test/browser";
 
@@ -9,6 +9,7 @@ it("offers Decline and Approve as buttons and names what each extra choice does"
   const respond = vi.fn().mockResolvedValue(undefined);
   await using _screen = await render(
     <ComposerPendingApprovalActions
+      environmentId={EnvironmentId.make("environment")}
       requestId={RuntimeRequestId.make("approval")}
       isResponding={false}
       canRespond

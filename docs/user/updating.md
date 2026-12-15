@@ -38,6 +38,8 @@ Machines you added over SSH already run upstream's `t3` server ([Install One](./
 
 Open **Settings → Providers** and click **Update now** on individual providers or **Update all** across connected environments. The **Update** button at the bottom of the sidebar also updates outdated providers. Running chats keep using their current CLI until they end; new sessions and model catalogs refresh automatically. (Provider update checks in **Settings → Maintenance** must be enabled to fetch model catalog updates.)
 
+Turn on **Automatically update provider CLIs** in **Settings → Providers → Advanced** to install compatible updates per environment when no agent is working or waiting for your approval. A new release is installed once it has been out for a day, and a failed update is retried once a day later (requires provider update checks).
+
 ## Continue threads after restarts
 
 **Settings → Maintenance → Continue threads after restarts** is enabled by default. After an update, crash, or reboot (once One starts again), supported active threads automatically resume, and threads waiting on subagents or monitors are woken and notified that background work stopped.

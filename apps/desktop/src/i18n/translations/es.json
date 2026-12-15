@@ -29,18 +29,6 @@
     " está disponible. Puede incluir una corrección."
   ],
   "72dea87608e4858d": ["Actualizar a ", ["version"]],
-  "318a86a972b15f18": [
-    "Descargando ",
-    ["version"],
-    ". One se reinicia cuando termina la descarga."
-  ],
-  "c2dfe82c1df8e035": [
-    "Descargando ",
-    ["version"],
-    " (",
-    ["percent"],
-    " %). One se reinicia cuando termina la descarga."
-  ],
   "542df728e6d87def": "Busca actualizaciones en la página de versiones.",
   "c53bda742e62e95f": "Abrir versiones",
   "d0dfc4a6c771e9b7": "La política gestionada de la organización impide iniciar One. Envía los datos siguientes al administrador de TI.",
@@ -237,5 +225,7 @@
   "4188ef53a7b02ef1": "Imágenes",
   "c38ec1ad5100c82e": "Se requiere una actualización manual",
   "50423d47fe8e463f": "Esta copia no puede instalar actualizaciones. Ejecuta la AppImage directamente o instala el paquete .deb en Ubuntu o Debian.",
-  "9836bb67559ddebc": "Abrir descargas"
+  "9836bb67559ddebc": "Abrir descargas",
+  "6c20f0e321c37953": ["Descargando ", ["version"], "."],
+  "c94fd55a1205c79a": ["Descargando ", ["version"], " (", ["percent"], " %)."]
 }

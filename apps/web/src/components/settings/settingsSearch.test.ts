@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import { mFallback, type Msg } from "gt-react";
+import { mSource, type Msg } from "gt-react";
 import { nativeLanguageName } from "@t3tools/client-runtime/locales";
 
 import { SUPPORTED_LOCALES } from "../../i18n/locales";
@@ -54,7 +54,7 @@ describe("searchSettings", () => {
     expect(searchSettings("claude", ITEMS).map((item) => item.id)).toEqual(["providers"]);
     expect(searchSettings("long lines", ITEMS).map((item) => item.id)).toEqual(["word-wrap"]);
     const spanish = (message: string | Msg) =>
-      message === "Word wrap" ? "Ajuste de línea" : mFallback(message);
+      message === "Word wrap" ? "Ajuste de línea" : mSource(message);
     expect(searchSettings("ajuste", ITEMS, spanish).map((item) => item.id)).toEqual(["word-wrap"]);
     const sourceControlItems: ReadonlyArray<SettingsSearchItem> = [
       { id: "commit-style", title: "Commit style", to: "/settings/source-control" },
@@ -68,7 +68,7 @@ describe("searchSettings", () => {
           ? nav
           : message === SETTINGS_SECTION_LABELS["/settings/source-control"]
             ? section
-            : mFallback(message);
+            : mSource(message);
       for (const query of [section, nav]) {
         expect(
           searchSettings(query, sourceControlItems, translate).map((item) => item.id),
@@ -225,7 +225,7 @@ describe("searchSettings", () => {
 describe("the keyboard shortcuts settings entry", () => {
   it("is titled apart from the palette's shortcuts sheet and still found by what people type", () => {
     const entry = SETTINGS_SEARCH_ITEMS.find((item) => item.id === "keybindings")!;
-    expect(mFallback(entry.title)).toBe("Edit keyboard shortcuts");
+    expect(mSource(entry.title)).toBe("Edit keyboard shortcuts");
     for (const query of ["keyboard shortcuts", "hotkeys", "keybindings"]) {
       expect(searchSettings(query, SETTINGS_SEARCH_ITEMS).map((item) => item.id)).toContain(
         "keybindings",

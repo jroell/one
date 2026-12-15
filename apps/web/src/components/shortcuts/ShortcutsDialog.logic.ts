@@ -4,9 +4,9 @@ import type {
   KeybindingWhenNode,
   ResolvedKeybindingsConfig,
 } from "@t3tools/contracts";
-import { msg } from "gt-react";
+import { mSource, msg } from "gt-react";
 
-import { m, type MessageResolver } from "../../i18n/messages";
+import type { MessageResolver } from "../../i18n/messages";
 import {
   formatShortcutKeyParts,
   shortcutConflictKey,
@@ -363,7 +363,7 @@ export function buildShortcutSections(
   const {
     query = "",
     platform = navigator.platform,
-    resolve = m,
+    resolve = mSource,
     sendShortcut = "enter",
   } = options;
   const sheetRows = rowsFor(keybindings, { platform, sendShortcut, resolve });

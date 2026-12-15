@@ -1,6 +1,4 @@
-import { msg } from "gt-react";
-
-import { m } from "~/i18n/messages";
+import { type M, mSource, msg } from "gt-react";
 
 /** What follows an answer: nothing for a one-liner, replies when it asks, else the three follow-ups. */
 export type ChatAnswerEnding =
@@ -62,7 +60,7 @@ function sentenceCount(text: string): number {
  * answer under two sentences gets nothing, and the rest keep the three follow-ups. Reading the
  * text is all this does: no model decides what the replies are.
  */
-export function readAnswerEnding(text: string): ChatAnswerEnding {
+export function readAnswerEnding(text: string, m: M = mSource): ChatAnswerEnding {
   const paragraph = lastParagraph(text);
   const question = paragraph.replace(TRAILING_MARKUP, "").endsWith("?");
   if (question) {
