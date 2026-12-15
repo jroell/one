@@ -42,6 +42,13 @@
     ["organization"],
     "'s policy does not allow project worktree layout commands."
   ],
+  "63c8bebe0ead9104": [
+    "Prepare context while the agent works with ",
+    ["providers"],
+    ". For ",
+    ["openCode"],
+    ", changes apply the next time One starts the server. In Codex tests, pauses fell from 7–8 seconds to about 20 ms. Codex requires remote compaction v2 and applies changes on the next turn."
+  ],
   "5d32a2f2dc3fa825": "Use default",
   "9166fb07e13f1ba7": "When you return",
   "6df173423afc9e8e": "Before the cache expires (beta)",
@@ -3495,6 +3502,7 @@
     "."
   ],
   "bea831d808c58a30": "Server update failed:",
+  "4f4ff919d05eea0b": "One tools",
   "7d58eea9b7b3617b": "Could not synchronize environment data.",
   "1f18ce565b54190e": [
     [
@@ -24506,14 +24514,6 @@
   "c72c7de2c06f8b3a": "Check the source itself: it may be empty, or it may hold accounts One does not read.",
   "0d04ce2d8e7ad797": "You never added a usage source: this message cannot apply to you.",
   "e97ffc4ac9f71823": "Why does a usage source report no accounts, and how do I fix it?",
-  "b13dfb8a465528df": [
-    "Prepare context while the agent works with ",
-    ["providers"],
-    ". For ",
-    ["openCode"],
-    ", changes apply the next time T3 Code starts the server. In Codex tests, pauses fell from 7–8 seconds to about 20 ms. Codex requires remote compaction v2 and applies changes on the next turn."
-  ],
-  "806f44c2bf6a1aa6": "T3 Code tools",
   "4794fd5ae2302a97": [["count"], " always allowed"],
   "4b4347a583a51a97": "Needs you",
   "2b33fbdee40824e8": "Needs you",

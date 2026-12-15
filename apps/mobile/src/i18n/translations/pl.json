@@ -5061,6 +5061,13 @@
     ["organization"],
     " nie pozwala na polecenia układu worktree projektów."
   ],
+  "63c8bebe0ead9104": [
+    "Przygotowuj kontekst, gdy agent pracuje z ",
+    ["providers"],
+    ". W przypadku ",
+    ["openCode"],
+    " zmiany zaczną obowiązywać przy następnym uruchomieniu serwera przez One. W testach Codex przerwy skróciły się z 7–8 sekund do około 20 ms. Codex wymaga zdalnej kompakcji v2 i stosuje zmiany od następnej tury."
+  ],
   "5d32a2f2dc3fa825": "Użyj domyślnych",
   "9166fb07e13f1ba7": "Gdy wrócisz",
   "6df173423afc9e8e": "Zanim wygaśnie cache (beta)",
@@ -9160,6 +9167,7 @@
     "."
   ],
   "bea831d808c58a30": "Aktualizacja serwera nie powiodła się:",
+  "4f4ff919d05eea0b": "Narzędzia One",
   "7d58eea9b7b3617b": "Nie udało się zsynchronizować danych środowiska.",
   "1f18ce565b54190e": [
     [
@@ -15438,14 +15446,6 @@
   "87fb3f6be3f8e816": ["Cofnij zgodę na użycie ", ["tool"]],
   "d6515e16e908a762": "Zrób zdjęcie lub nagraj film",
   "95937b8d260b6a03": ["pozostało ", ["timeLeft"], "% okna"],
-  "b13dfb8a465528df": [
-    "Przygotowuj kontekst, gdy agent pracuje z ",
-    ["providers"],
-    ". W przypadku ",
-    ["openCode"],
-    " zmiany zaczną obowiązywać przy następnym uruchomieniu serwera przez T3 Code. W testach Codex przerwy skróciły się z 7–8 sekund do około 20 ms. Codex wymaga zdalnej kompakcji v2 i stosuje zmiany od następnej tury."
-  ],
-  "806f44c2bf6a1aa6": "Narzędzia T3 Code",
   "4794fd5ae2302a97": ["Zawsze dozwolone: ", ["count"]],
   "5caab9cd43475707": ["Czeka na ciebie · ", ["kind"]],
   "ece450a743ee54dc": [

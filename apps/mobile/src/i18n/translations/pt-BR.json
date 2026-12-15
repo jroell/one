@@ -4886,6 +4886,13 @@
     ["organization"],
     " não permite comandos de layout de worktree de projetos."
   ],
+  "63c8bebe0ead9104": [
+    "Prepara o contexto enquanto o agente trabalha com ",
+    ["providers"],
+    ". No ",
+    ["openCode"],
+    ", as alterações entram em vigor na próxima vez que o One iniciar o servidor. Nos testes com o Codex, as pausas caíram de 7–8 segundos para cerca de 20 ms. O Codex requer compactação remota v2 e aplica as alterações no próximo turno."
+  ],
   "5d32a2f2dc3fa825": "Usar padrão",
   "9166fb07e13f1ba7": "Quando você voltar",
   "6df173423afc9e8e": "Antes de o cache expirar (beta)",
@@ -8390,6 +8397,7 @@
     "."
   ],
   "bea831d808c58a30": "Falha ao atualizar o servidor:",
+  "4f4ff919d05eea0b": "Ferramentas do One",
   "7d58eea9b7b3617b": "Não foi possível sincronizar os dados do ambiente.",
   "1f18ce565b54190e": [
     [
@@ -14328,14 +14336,6 @@
   "87fb3f6be3f8e816": ["Revogar a aprovação de ", ["tool"]],
   "d6515e16e908a762": "Tirar foto ou gravar vídeo",
   "95937b8d260b6a03": [["timeLeft"], "% da janela restante"],
-  "b13dfb8a465528df": [
-    "Prepara o contexto enquanto o agente trabalha com ",
-    ["providers"],
-    ". No ",
-    ["openCode"],
-    ", as alterações entram em vigor na próxima vez que o T3 Code iniciar o servidor. Nos testes com o Codex, as pausas caíram de 7–8 segundos para cerca de 20 ms. O Codex requer compactação remota v2 e aplica as alterações no próximo turno."
-  ],
-  "806f44c2bf6a1aa6": "Ferramentas do T3 Code",
   "4794fd5ae2302a97": ["Sempre permitidas: ", ["count"]],
   "5caab9cd43475707": ["Aguardando você · ", ["kind"]],
   "ece450a743ee54dc": [

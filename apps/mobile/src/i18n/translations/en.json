@@ -4812,6 +4812,13 @@
     ["organization"],
     "'s policy does not allow project worktree layout commands."
   ],
+  "63c8bebe0ead9104": [
+    "Prepare context while the agent works with ",
+    ["providers"],
+    ". For ",
+    ["openCode"],
+    ", changes apply the next time One starts the server. In Codex tests, pauses fell from 7–8 seconds to about 20 ms. Codex requires remote compaction v2 and applies changes on the next turn."
+  ],
   "5d32a2f2dc3fa825": "Use default",
   "9166fb07e13f1ba7": "When you return",
   "6df173423afc9e8e": "Before the cache expires (beta)",
@@ -8239,6 +8246,7 @@
     "."
   ],
   "bea831d808c58a30": "Server update failed:",
+  "4f4ff919d05eea0b": "One tools",
   "7d58eea9b7b3617b": "Could not synchronize environment data.",
   "1f18ce565b54190e": [
     [
@@ -14109,14 +14117,6 @@
   "87fb3f6be3f8e816": ["Revoke approval for ", ["tool"]],
   "d6515e16e908a762": "Take Photo or Video",
   "95937b8d260b6a03": [["timeLeft"], "% of the window left"],
-  "b13dfb8a465528df": [
-    "Prepare context while the agent works with ",
-    ["providers"],
-    ". For ",
-    ["openCode"],
-    ", changes apply the next time T3 Code starts the server. In Codex tests, pauses fell from 7–8 seconds to about 20 ms. Codex requires remote compaction v2 and applies changes on the next turn."
-  ],
-  "806f44c2bf6a1aa6": "T3 Code tools",
   "4794fd5ae2302a97": [["count"], " always allowed"],
   "5caab9cd43475707": ["Waiting on you · ", ["kind"]],
   "ece450a743ee54dc": [

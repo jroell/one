@@ -52,6 +52,13 @@
     ["organization"],
     " no permite comandos de diseño de worktrees de proyectos."
   ],
+  "63c8bebe0ead9104": [
+    "Prepara el contexto mientras el agente trabaja con ",
+    ["providers"],
+    ". En ",
+    ["openCode"],
+    ", los cambios se aplican la próxima vez que One inicia el servidor. En pruebas con Codex, las pausas pasaron de 7–8 segundos a unos 20 ms. Codex necesita compactación remota v2 y aplica los cambios en el siguiente turno."
+  ],
   "5d32a2f2dc3fa825": "Usar valor predeterminado",
   "9166fb07e13f1ba7": "Cuando vuelvas",
   "6df173423afc9e8e": "Antes de que caduque la caché (beta)",
@@ -3576,6 +3583,7 @@
     "."
   ],
   "bea831d808c58a30": "Falló la actualización del servidor:",
+  "4f4ff919d05eea0b": "Herramientas de One",
   "7d58eea9b7b3617b": "No se pudieron sincronizar los datos del entorno.",
   "1f18ce565b54190e": [
     [
@@ -24835,14 +24843,6 @@
   "c72c7de2c06f8b3a": "Revisa la fuente en sí: puede estar vacía o tener cuentas que One no lee.",
   "0d04ce2d8e7ad797": "Nunca añadiste una fuente de uso: este mensaje no puede aplicarse a ti.",
   "e97ffc4ac9f71823": "¿Por qué una fuente de uso no informa de ninguna cuenta y cómo lo arreglo?",
-  "b13dfb8a465528df": [
-    "Prepara el contexto mientras el agente trabaja con ",
-    ["providers"],
-    ". En ",
-    ["openCode"],
-    ", los cambios se aplican la próxima vez que T3 Code inicia el servidor. En pruebas con Codex, las pausas pasaron de 7–8 segundos a unos 20 ms. Codex necesita compactación remota v2 y aplica los cambios en el siguiente turno."
-  ],
-  "806f44c2bf6a1aa6": "Herramientas de T3 Code",
   "4794fd5ae2302a97": ["Siempre permitidas: ", ["count"]],
   "4b4347a583a51a97": "Te necesita",
   "2b33fbdee40824e8": "Te necesita",

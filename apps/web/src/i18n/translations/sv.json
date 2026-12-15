@@ -51,6 +51,13 @@
     ["organization"],
     " tillåter inte projekts layoutkommandon för worktrees."
   ],
+  "63c8bebe0ead9104": [
+    "Förbered kontexten medan agenten arbetar med ",
+    ["providers"],
+    ". För ",
+    ["openCode"],
+    " börjar ändringarna gälla nästa gång One startar servern. I Codex-tester minskade pauserna från 7–8 sekunder till cirka 20 ms. Codex kräver fjärrkomprimering v2 och tillämpar ändringar nästa tur."
+  ],
   "5d32a2f2dc3fa825": "Använd standard",
   "9166fb07e13f1ba7": "När du kommer tillbaka",
   "6df173423afc9e8e": "Innan cachen går ut (beta)",
@@ -3551,6 +3558,7 @@
     " igen."
   ],
   "bea831d808c58a30": "Serveruppdateringen misslyckades:",
+  "4f4ff919d05eea0b": "One-verktyg",
   "7d58eea9b7b3617b": "Kunde inte synkronisera miljöns data.",
   "1f18ce565b54190e": [
     [
@@ -24663,14 +24671,6 @@
   "c72c7de2c06f8b3a": "Kontrollera själva källan: den kan vara tom, eller innehålla konton som One inte läser.",
   "0d04ce2d8e7ad797": "Du har aldrig lagt till en användningskälla: det här meddelandet gäller inte dig.",
   "e97ffc4ac9f71823": "Varför rapporterar en användningskälla inga konton och hur åtgärdar jag det?",
-  "b13dfb8a465528df": [
-    "Förbered kontexten medan agenten arbetar med ",
-    ["providers"],
-    ". För ",
-    ["openCode"],
-    " börjar ändringarna gälla nästa gång T3 Code startar servern. I Codex-tester minskade pauserna från 7–8 sekunder till cirka 20 ms. Codex kräver fjärrkomprimering v2 och tillämpar ändringar nästa tur."
-  ],
-  "806f44c2bf6a1aa6": "T3 Code-verktyg",
   "4794fd5ae2302a97": ["Alltid tillåtna: ", ["count"]],
   "4b4347a583a51a97": "Behöver dig",
   "2b33fbdee40824e8": "Behöver dig",

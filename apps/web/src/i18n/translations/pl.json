@@ -55,6 +55,13 @@
     ["organization"],
     " nie pozwala na polecenia układu worktree projektów."
   ],
+  "63c8bebe0ead9104": [
+    "Przygotowuj kontekst, gdy agent pracuje z ",
+    ["providers"],
+    ". W przypadku ",
+    ["openCode"],
+    " zmiany zaczną obowiązywać przy następnym uruchomieniu serwera przez One. W testach Codex przerwy skróciły się z 7–8 sekund do około 20 ms. Codex wymaga zdalnej kompakcji v2 i stosuje zmiany od następnej tury."
+  ],
   "5d32a2f2dc3fa825": "Użyj domyślnej",
   "9166fb07e13f1ba7": "Gdy wrócisz",
   "6df173423afc9e8e": "Zanim wygaśnie pamięć podręczna (beta)",
@@ -4237,6 +4244,7 @@
     "."
   ],
   "bea831d808c58a30": "Aktualizacja serwera nie powiodła się:",
+  "4f4ff919d05eea0b": "Narzędzia One",
   "7d58eea9b7b3617b": "Nie udało się zsynchronizować danych środowiska.",
   "1f18ce565b54190e": [
     [
@@ -26564,14 +26572,6 @@
   "c72c7de2c06f8b3a": "Sprawdź samo źródło: może być puste albo zawierać konta, których One nie odczytuje.",
   "0d04ce2d8e7ad797": "Nie dodano źródła użycia: ten komunikat Cię nie dotyczy.",
   "e97ffc4ac9f71823": "Dlaczego źródło użycia nie zgłasza kont i jak to naprawić?",
-  "b13dfb8a465528df": [
-    "Przygotowuj kontekst, gdy agent pracuje z ",
-    ["providers"],
-    ". W przypadku ",
-    ["openCode"],
-    " zmiany zaczną obowiązywać przy następnym uruchomieniu serwera przez T3 Code. W testach Codex przerwy skróciły się z 7–8 sekund do około 20 ms. Codex wymaga zdalnej kompakcji v2 i stosuje zmiany od następnej tury."
-  ],
-  "806f44c2bf6a1aa6": "Narzędzia T3 Code",
   "4794fd5ae2302a97": ["Zawsze dozwolone: ", ["count"]],
   "4b4347a583a51a97": "Czeka na ciebie",
   "2b33fbdee40824e8": "Czeka na ciebie",
