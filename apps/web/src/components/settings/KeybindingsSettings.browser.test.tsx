@@ -50,6 +50,10 @@ const shownCommands = new Set([
   "composer.sendBackground",
   "chat.citeSelection",
   "terminal.toggle",
+  "terminal.previous",
+  "thread.editQueuedMessage",
+  "workspace.focusNext",
+  "chat.new",
 ]);
 vi.mock(import("./KeybindingsSettings.logic"), async (original) => {
   const logic = await original();
