@@ -49,21 +49,30 @@
   "1d2cdba7f33a334f": "WSL-backend kunde inte starta",
   "2262dbb49cb98fdc": "Växlar till Windows-backend så att One kan öppnas. Aktivera WSL-backend igen under Inställningar > Delning och åtkomst när WSL-distributionen är lagad.",
   "b8a37fff57752f6a": "En annan One-server, till exempel bakgrundstjänsten, använder den här datakatalogen, eller så är en äldre bakgrundstjänst inställd för den. Stoppa den servern eller prova `t3 update`. Om den äldre startaren inte kan uppdateras, kör `t3 service uninstall` och installera om vid behov med `t3 service install` från en aktuell CLI. Använd `npx t3@latest` om `t3` saknas eller är för gammal, och ange `--base-dir` med tjänstens T3-hemmapp i varje kommando. Öppna sedan One igen. Du kan också ange en separat T3CODE_HOME och para ihop med den körande servern.",
-  "869d99d588e9db19": [
-    "Bakgrundstjänsten för One använder den här T3-hemmappen (PID ",
+  "1b1182448d163919": [
+    "En annan One-server, till exempel bakgrundstjänsten, använder den här datakatalogen, eller så är en äldre bakgrundstjänst konfigurerad för den. Stoppa den servern eller prova `t3 update`. Om den äldre startaren inte kan uppdatera kör du `t3 service uninstall` och installerar eventuellt om med `t3 service install` från ett aktuellt CLI. Använd `npx t3@latest` om `t3` saknas eller är inaktuellt, och skicka med `",
+    ["flag"],
+    "` till varje kommando. Öppna sedan One igen. Du kan också ange en separat T3CODE_HOME och parkoppla med servern som körs."
+  ],
+  "34cd0347f84c09eb": [
+    "Ones bakgrundstjänst använder den här T3-hemkatalogen (PID ",
     ["pid"],
     ", port ",
     ["port"],
     ", version ",
     ["version"],
-    "). Stoppa den med `t3 service uninstall` och ange `--base-dir` med den här T3-hemmappen, och öppna sedan One igen. Du kan också ange en separat T3CODE_HOME och para ihop med den körande servern."
+    "). Stoppa den med `",
+    ["command"],
+    "` och öppna One igen. Du kan också ange en separat T3CODE_HOME och parkoppla med servern som körs."
   ],
-  "bb29cc6048faf466": [
-    "Bakgrundstjänsten för One använder den här T3-hemmappen (PID ",
+  "b74beded5f5d4d0d": [
+    "Ones bakgrundstjänst använder den här T3-hemkatalogen (PID ",
     ["pid"],
     ", port ",
     ["port"],
-    "). Stoppa den med `t3 service uninstall` och ange `--base-dir` med den här T3-hemmappen, och öppna sedan One igen. Du kan också ange en separat T3CODE_HOME och para ihop med den körande servern."
+    "). Stoppa den med `",
+    ["command"],
+    "` och öppna One igen. Du kan också ange en separat T3CODE_HOME och parkoppla med servern som körs."
   ],
   "5d221069b3c18140": [
     "En annan One-server (till exempel `t3 serve`, eller en som startats över SSH) använder den här T3-hemmappen (PID ",

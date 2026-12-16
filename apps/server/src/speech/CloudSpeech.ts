@@ -329,21 +329,23 @@ function openRouterBody(model: string, audio: ArrayBuffer, language: string) {
  * passes on a model provider's 403 when the account behind that model ran out, so a 403 only
  * means a bad key when its message does not name credits or a spending limit.
  */
+const refusalReasonFor = (status: number, body: string, unknownModel: boolean) => {
+  if (status === 429 || status === 402) return "rate-limit" as const;
+  if (status === 403)
+    return /credits|spending limit/i.test(body)
+      ? ("rate-limit" as const)
+      : ("rejected-key" as const);
+  if (status === 401) return "rejected-key" as const;
+  return status === 404 && unknownModel ? ("model-unavailable" as const) : ("unavailable" as const);
+};
+
 const refusalReason = Effect.fnUntraced(function* (
   response: HttpClientResponse.HttpClientResponse,
   unknownModel: boolean,
 ) {
-  if (response.status === 429 || response.status === 402) return "rate-limit" as const;
-  if (response.status === 403) {
-    const text = yield* response.text.pipe(Effect.orElseSucceed(() => ""));
-    return /credits|spending limit/i.test(text)
-      ? ("rate-limit" as const)
-      : ("rejected-key" as const);
-  }
-  if (response.status === 401) return "rejected-key" as const;
-  return response.status === 404 && unknownModel
-    ? ("model-unavailable" as const)
-    : ("unavailable" as const);
+  const body =
+    response.status === 403 ? yield* response.text.pipe(Effect.orElseSucceed(() => "")) : "";
+  return refusalReasonFor(response.status, body, unknownModel);
 });
 
 export class CloudSpeech extends Context.Service<
@@ -959,14 +961,20 @@ export const layer = Layer.effect(
                   ? elevenLabsAudioBody(audio, language, options)
                   : audioBody(provider, audio, language, options),
             );
-            const response = yield* execute(request).pipe(
-              Effect.mapError(() => fail("unavailable")),
-            );
+            const unavailable = (cause: unknown) =>
+              new CloudSpeechError({
+                provider,
+                operation: "transcribe",
+                reason: "unavailable",
+                cause,
+              });
+            const response = yield* execute(request).pipe(Effect.mapError(unavailable));
+            // The error body is read after the deadline below, so it cannot cost the reason.
             if (response.status < 200 || response.status >= 300)
-              return yield* fail(yield* refusalReason(response, provider === "openrouter"));
+              return { rejected: response } as const;
             const { text } = yield* HttpClientResponse.schemaBodyJson(
               EnvironmentSpeechTranscriptionResult,
-            )(response).pipe(Effect.mapError(() => fail("unavailable")));
+            )(response).pipe(Effect.mapError(unavailable));
             const corrected = applySpeechAliases(text, options.speechCustomWords);
             return (
               options.speechRemoveFillerWords
@@ -985,6 +993,24 @@ export const layer = Layer.effect(
                 new CloudSpeechError({ provider, operation: "transcribe", reason: "unavailable" }),
               ),
           }),
+          Effect.filterOrElse(
+            (result) => typeof result === "string",
+            ({ rejected }) =>
+              rejected.text.pipe(
+                Effect.timeout("2 seconds"),
+                Effect.orElseSucceed(() => ""),
+                Effect.flatMap((body) =>
+                  Effect.fail(
+                    new CloudSpeechError({
+                      provider,
+                      operation: "transcribe",
+                      reason: refusalReasonFor(rejected.status, body, provider === "openrouter"),
+                      cause: new Error(`HTTP ${rejected.status}: ${body.slice(0, 2000)}`),
+                    }),
+                  ),
+                ),
+              ),
+          ),
         ),
     );
     const speak = Effect.fn("CloudSpeech.speak")(

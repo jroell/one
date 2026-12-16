@@ -49,21 +49,30 @@
   "1d2cdba7f33a334f": "Le backend WSL n’a pas pu démarrer",
   "2262dbb49cb98fdc": "One bascule sur le backend Windows pour pouvoir s'ouvrir. Réactivez le backend WSL dans Réglages > Partage et accès une fois la distribution WSL réparée.",
   "b8a37fff57752f6a": "Un autre serveur One, comme le service en arrière-plan, utilise ce dossier de données, ou un ancien service en arrière-plan est configuré pour lui. Arrêtez ce serveur ou essayez `t3 update`. Si l'ancien lanceur ne peut pas se mettre à jour, exécutez `t3 service uninstall`, puis réinstallez si vous le souhaitez avec `t3 service install` depuis une CLI récente. Utilisez `npx t3@latest` si `t3` est absent ou trop ancien, et passez `--base-dir` avec le T3 home du service à chaque commande. Rouvrez ensuite One. Vous pouvez aussi définir un T3CODE_HOME distinct et vous associer au serveur en cours d'exécution.",
-  "869d99d588e9db19": [
-    "Le service en arrière-plan de One utilise ce T3 home (PID ",
+  "1b1182448d163919": [
+    "Un autre serveur One, comme le service en arrière-plan, utilise ce répertoire de données, ou un ancien service en arrière-plan est configuré pour lui. Arrêtez ce serveur ou essayez `t3 update`. Si l’ancien lanceur ne peut pas se mettre à jour, exécutez `t3 service uninstall` puis, si besoin, réinstallez avec `t3 service install` depuis une CLI à jour. Utilisez `npx t3@latest` si `t3` est absent ou obsolète, et passez `",
+    ["flag"],
+    "` à chaque commande. Rouvrez ensuite One. Vous pouvez aussi définir un T3CODE_HOME distinct et vous appairer avec le serveur en cours d’exécution."
+  ],
+  "34cd0347f84c09eb": [
+    "Le service en arrière-plan de One utilise ce home T3 (PID ",
     ["pid"],
     ", port ",
     ["port"],
     ", version ",
     ["version"],
-    "). Arrêtez-le avec `t3 service uninstall`, en passant `--base-dir` avec ce T3 home, puis rouvrez One. Vous pouvez aussi définir un T3CODE_HOME distinct et vous associer au serveur en cours d'exécution."
+    "). Arrêtez-le avec `",
+    ["command"],
+    "`, puis rouvrez One. Vous pouvez aussi définir un T3CODE_HOME distinct et vous appairer avec le serveur en cours d’exécution."
   ],
-  "bb29cc6048faf466": [
-    "Le service en arrière-plan de One utilise ce T3 home (PID ",
+  "b74beded5f5d4d0d": [
+    "Le service en arrière-plan de One utilise ce home T3 (PID ",
     ["pid"],
     ", port ",
     ["port"],
-    "). Arrêtez-le avec `t3 service uninstall`, en passant `--base-dir` avec ce T3 home, puis rouvrez One. Vous pouvez aussi définir un T3CODE_HOME distinct et vous associer au serveur en cours d'exécution."
+    "). Arrêtez-le avec `",
+    ["command"],
+    "`, puis rouvrez One. Vous pouvez aussi définir un T3CODE_HOME distinct et vous appairer avec le serveur en cours d’exécution."
   ],
   "5d221069b3c18140": [
     "Un autre serveur One (par exemple `t3 serve`, ou un serveur lancé par SSH) utilise ce T3 home (PID ",

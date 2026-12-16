@@ -218,6 +218,7 @@ export function ProjectDefaultsSettings({ category }: { category: ProjectSetting
                   models={activeEntry.models}
                   model={selection.model}
                   modelOptions={selection.options ?? []}
+                  closeOnClick={false}
                   allowPromptInjectedEffort={false}
                   triggerClassName={SETTINGS_PICKER_TRIGGER_CLASSNAME}
                   onModelOptionsChange={(options) =>
@@ -360,6 +361,7 @@ export function ProjectDefaultsSettings({ category }: { category: ProjectSetting
                   models={fallbackEntry.models}
                   model={fallbackSelection.model}
                   modelOptions={fallbackSelection.options ?? []}
+                  closeOnClick={false}
                   allowPromptInjectedEffort={false}
                   triggerClassName={SETTINGS_PICKER_TRIGGER_CLASSNAME}
                   onModelOptionsChange={(options) =>

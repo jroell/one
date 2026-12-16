@@ -44,21 +44,30 @@
   "1d2cdba7f33a334f": "WSL backend couldn't start",
   "2262dbb49cb98fdc": "Falling back to the Windows backend so One can open. Re-enable the WSL backend from Settings > Sharing & access once the WSL distro is fixed.",
   "b8a37fff57752f6a": "Another One server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `t3 update`. If the older launcher cannot update, run `t3 service uninstall` and optionally reinstall with `t3 service install` from a current CLI. Use `npx t3@latest` if `t3` is missing or outdated, and pass `--base-dir` with the service's T3 home to each command. Then reopen One. You can also set a separate T3CODE_HOME and pair with the running server.",
-  "869d99d588e9db19": [
+  "1b1182448d163919": [
+    "Another One server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `t3 update`. If the older launcher cannot update, run `t3 service uninstall` and optionally reinstall with `t3 service install` from a current CLI. Use `npx t3@latest` if `t3` is missing or outdated, and pass `",
+    ["flag"],
+    "` to each command. Then reopen One. You can also set a separate T3CODE_HOME and pair with the running server."
+  ],
+  "34cd0347f84c09eb": [
     "The One background service is using this T3 home (PID ",
     ["pid"],
     ", port ",
     ["port"],
     ", version ",
     ["version"],
-    "). Stop it with `t3 service uninstall`, passing `--base-dir` with this T3 home, and reopen One. You can also set a separate T3CODE_HOME and pair with the running server."
+    "). Stop it with `",
+    ["command"],
+    "` and reopen One. You can also set a separate T3CODE_HOME and pair with the running server."
   ],
-  "bb29cc6048faf466": [
+  "b74beded5f5d4d0d": [
     "The One background service is using this T3 home (PID ",
     ["pid"],
     ", port ",
     ["port"],
-    "). Stop it with `t3 service uninstall`, passing `--base-dir` with this T3 home, and reopen One. You can also set a separate T3CODE_HOME and pair with the running server."
+    "). Stop it with `",
+    ["command"],
+    "` and reopen One. You can also set a separate T3CODE_HOME and pair with the running server."
   ],
   "5d221069b3c18140": [
     "Another One server (for example `t3 serve`, or one started over SSH) is using this T3 home (PID ",

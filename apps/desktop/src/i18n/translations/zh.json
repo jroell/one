@@ -40,21 +40,30 @@
   "1d2cdba7f33a334f": "WSL 后端无法启动",
   "2262dbb49cb98fdc": "为了让 One 能够打开，正在切换到 Windows 后端。修复 WSL 发行版后，请在 设置 > 共享与访问 中重新启用 WSL 后端。",
   "b8a37fff57752f6a": "另一个 One 服务器（例如后台服务）正在使用此数据目录，或者此目录设置了旧版后台服务。请停止该服务器，或尝试 `t3 update`。如果旧版启动器无法更新，请运行 `t3 service uninstall`，需要时再用最新的 CLI 通过 `t3 service install` 重新安装。如果找不到 `t3` 或版本过旧，请使用 `npx t3@latest`，并在每条命令中用 `--base-dir` 指定该服务的 T3 主目录。然后重新打开 One。你也可以设置单独的 T3CODE_HOME，并与正在运行的服务器配对。",
-  "869d99d588e9db19": [
-    "One 后台服务（PID ",
+  "1b1182448d163919": [
+    "另一个 One 服务器（例如后台服务）正在使用此数据目录，或此目录已配置旧版后台服务。请停止该服务器，或尝试 `t3 update`。如果旧版启动器无法更新，请运行 `t3 service uninstall`，并可使用当前 CLI 运行 `t3 service install` 重新安装。如果 `t3` 缺失或过旧，请使用 `npx t3@latest`，并在每条命令中传入 `",
+    ["flag"],
+    "`。然后重新打开 One。你也可以设置单独的 T3CODE_HOME，并与正在运行的服务器配对。"
+  ],
+  "34cd0347f84c09eb": [
+    "One 后台服务正在使用此 T3 主目录（PID ",
     ["pid"],
     "，端口 ",
     ["port"],
     "，版本 ",
     ["version"],
-    "）正在使用此 T3 主目录。请运行 `t3 service uninstall` 并用 `--base-dir` 指定此 T3 主目录来停止该服务，然后重新打开 One。你也可以设置单独的 T3CODE_HOME，并与正在运行的服务器配对。"
+    "）。请使用 `",
+    ["command"],
+    "` 停止它，然后重新打开 One。你也可以设置单独的 T3CODE_HOME 并与正在运行的服务器配对。"
   ],
-  "bb29cc6048faf466": [
-    "One 后台服务（PID ",
+  "b74beded5f5d4d0d": [
+    "One 后台服务正在使用此 T3 主目录（PID ",
     ["pid"],
     "，端口 ",
     ["port"],
-    "）正在使用此 T3 主目录。请运行 `t3 service uninstall` 并用 `--base-dir` 指定此 T3 主目录来停止该服务，然后重新打开 One。你也可以设置单独的 T3CODE_HOME，并与正在运行的服务器配对。"
+    "）。请使用 `",
+    ["command"],
+    "` 停止它，然后重新打开 One。你也可以设置单独的 T3CODE_HOME 并与正在运行的服务器配对。"
   ],
   "5d221069b3c18140": [
     "另一个 One 服务器（例如 `t3 serve`，或通过 SSH 启动的服务器）正在使用此 T3 主目录（PID ",

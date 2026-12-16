@@ -45,21 +45,30 @@
   "1d2cdba7f33a334f": "O backend do WSL não pôde iniciar",
   "2262dbb49cb98fdc": "Usando o backend do Windows para que o One possa abrir. Ative o backend do WSL de novo em Configurações > Compartilhamento e acesso depois que a distribuição do WSL for corrigida.",
   "b8a37fff57752f6a": "Outro servidor do One, como o serviço em segundo plano, está usando este diretório de dados, ou um serviço em segundo plano mais antigo está configurado para ele. Pare esse servidor ou tente `t3 update`. Se o iniciador mais antigo não conseguir atualizar, execute `t3 service uninstall` e, se quiser, reinstale com `t3 service install` a partir de uma CLI atual. Use `npx t3@latest` se `t3` estiver ausente ou desatualizado, e passe `--base-dir` com a pasta T3 do serviço em cada comando. Depois, abra o One de novo. Você também pode definir um T3CODE_HOME separado e parear com o servidor em execução.",
-  "869d99d588e9db19": [
-    "O serviço em segundo plano do One está usando esta pasta T3 (PID ",
+  "1b1182448d163919": [
+    "Outro servidor do One, como o serviço em segundo plano, está usando este diretório de dados, ou um serviço em segundo plano mais antigo está configurado para ele. Pare esse servidor ou tente `t3 update`. Se o inicializador mais antigo não conseguir atualizar, execute `t3 service uninstall` e, se quiser, reinstale com `t3 service install` a partir de uma CLI atual. Use `npx t3@latest` se o `t3` estiver ausente ou desatualizado e passe `",
+    ["flag"],
+    "` em cada comando. Depois, reabra o One. Você também pode definir um T3CODE_HOME separado e parear com o servidor em execução."
+  ],
+  "34cd0347f84c09eb": [
+    "O serviço em segundo plano do One está usando este T3 home (PID ",
     ["pid"],
     ", porta ",
     ["port"],
     ", versão ",
     ["version"],
-    "). Pare-o com `t3 service uninstall`, passando `--base-dir` com esta pasta T3, e abra o One de novo. Você também pode definir um T3CODE_HOME separado e parear com o servidor em execução."
+    "). Pare-o com `",
+    ["command"],
+    "` e reabra o One. Você também pode definir um T3CODE_HOME separado e parear com o servidor em execução."
   ],
-  "bb29cc6048faf466": [
-    "O serviço em segundo plano do One está usando esta pasta T3 (PID ",
+  "b74beded5f5d4d0d": [
+    "O serviço em segundo plano do One está usando este T3 home (PID ",
     ["pid"],
     ", porta ",
     ["port"],
-    "). Pare-o com `t3 service uninstall`, passando `--base-dir` com esta pasta T3, e abra o One de novo. Você também pode definir um T3CODE_HOME separado e parear com o servidor em execução."
+    "). Pare-o com `",
+    ["command"],
+    "` e reabra o One. Você também pode definir um T3CODE_HOME separado e parear com o servidor em execução."
   ],
   "5d221069b3c18140": [
     "Outro servidor do One (por exemplo `t3 serve`, ou um iniciado por SSH) está usando esta pasta T3 (PID ",

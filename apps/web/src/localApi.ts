@@ -69,18 +69,15 @@ export function createLocalApi(): LocalApi {
         source?: ContextMenuSource,
       ): Promise<T | null> => {
         const m = await getMessages();
-        if (window.desktopBridge) {
+        if (window.desktopBridge && window.desktopBridge.getClientPlatform() !== "darwin") {
           // The native menu places itself; `flipTo` is for the web fallback only.
           const point = position && { x: position.x, y: position.y };
           return window.desktopBridge.showContextMenu(items, point, source) as Promise<T | null>;
         }
         return showContextMenuFallback(items, position, source, m);
       },
-      // Unlike native menus, the DOM fallback needs dismissal when underlying state disappears.
       close: async () => {
-        if (!window.desktopBridge) {
-          dismissContextMenu();
-        }
+        dismissContextMenu();
       },
     },
     persistence: {
