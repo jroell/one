@@ -1,4 +1,5 @@
 import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
+import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/shell";
 import { msg, useGT, useMessages, plural, part as gtPart } from "gt-react";
 import { ChildThreadApprovals } from "./chat/ChildThreadApprovals";
 import {
@@ -110,6 +111,7 @@ import {
   type ServerProvider,
   type OrchestrationV2ProjectedTurnItem,
   type ScopedThreadRef,
+  type ThreadContextRecord,
   type ThreadId,
   ProviderInteractionMode,
   resolveIdleCompaction,
@@ -221,8 +223,7 @@ import {
   withoutConversationSurfaces,
   useRightPanelStore,
 } from "../rightPanelStore";
-import { isPreviewSupportedInRuntime, useThreadPreviewState } from "../previewStateStore";
-import { previewRuntimeTabId } from "../browser/previewRuntimeTabId";
+import { isPreviewSupportedInRuntime } from "../previewStateStore";
 import { ThreadPreviewMiniPlayerHost } from "./preview/ThreadPreviewMiniPlayerHost";
 import { useThreadPreviewCanvasSource } from "./preview/threadPreviewMiniPlayerState";
 import {
@@ -292,7 +293,7 @@ import {
   useClientSettingsHydrated,
   useEnvironmentSettings,
 } from "../hooks/useSettings";
-import { useNowMinute } from "../hooks/useNowMinute";
+import { useDeadlinePassed, useNowAfterDeadlines } from "../hooks/useDeadline";
 import { usePanelAnimationSettings, usePanelPresence } from "../panelAnimations";
 import { useNewThreadHandler } from "../hooks/useHandleNewThread";
 import { useWorktreeRepositoryChoices } from "../hooks/useWorktreeRepositoryChoices";
@@ -310,7 +311,7 @@ import {
   useSidebarPendingFileDropStore,
 } from "../sidebarPendingFileDropStore";
 import {
-  composerDraftHasUserContent,
+  composerDraftHasNonPromptContent,
   type ComposerFileAttachment,
   type ComposerImageAttachment,
   type DraftThreadEnvMode,
@@ -326,7 +327,7 @@ import { useEnvironmentQuery, useEnvironmentQueryRefresh } from "../state/query"
 import { filesystemEnvironment } from "../state/filesystem";
 import { revisionedQuery } from "@t3tools/client-runtime/state/revisionedQuery";
 import { useEnvironmentScope } from "~/state/session";
-import { primaryServerKeybindingsAtom } from "../state/server";
+import { primaryServerKeybindingsAtom, providersIgnoringCheckedAtAtom } from "../state/server";
 import { holdBrowserTraceUploads } from "../state/browserTraceUpload";
 import { hostEnvironmentIdAtom } from "../state/primaryEnvironment";
 import { environmentThreadDetails, threadEnvironment } from "../state/threads";
@@ -343,6 +344,7 @@ import {
   usePrimaryEnvironment,
 } from "../state/environments";
 import {
+  readThreadShell,
   resolveThreadDetailRef,
   useEnvironmentSupportsServerBrowser,
   useProject,
@@ -355,6 +357,7 @@ import {
   useThreadHistory,
   useDescendantSubagentShells,
   useQuietThreadShell,
+  useQuietThreadShellSelector,
   useReopenedRemoteTasks,
   useThreadCheckpointSummaries,
 } from "../state/entities";
@@ -376,7 +379,10 @@ import {
 } from "./chat/ChatOverlayHosts";
 import type { AssistantCitationRequest } from "./chat/AssistantCitationSource";
 import { useCitedHistory } from "./chat/citationProcedure";
-import type { MessagesTimelineHistoryControls } from "./chat/MessagesTimeline";
+import type {
+  MessagesTimelineHistoryControls,
+  TimelineTurnNavigation,
+} from "./chat/MessagesTimeline";
 import { ThreadTimeline } from "./chat/ThreadTimeline";
 import { NativeChildWorkDialog } from "./chat/NativeChildWorkDialog";
 import { ProviderSubagentBar } from "./chat/ProviderSubagentBar";
@@ -430,7 +436,7 @@ import {
   hasDismissedResumeCompaction,
   keptProviderTurns,
   latestProviderTurnTokenUsage,
-  shouldOfferResumeCompaction,
+  resumeCompactionAvailableAtMs,
 } from "@t3tools/client-runtime/state/context-window";
 import {
   MOBILE_COMPOSER_VIEW_TRANSITION_NAME,
@@ -510,6 +516,8 @@ const EMPTY_TURN_ITEMS: ThreadStructure["turnItems"] = [];
 const EMPTY_RUNS: ThreadStructure["runs"] = [];
 const EMPTY_AUTO_UPDATE_ENVIRONMENTS: ReadonlyArray<EnvironmentPresentation> = [];
 const EMPTY_COMPOSER_BANNER_ITEMS: ReadonlyArray<ComposerBannerStackItem> = [];
+const EMPTY_THREAD_CONTEXTS: ReadonlyArray<ThreadContextRecord> = [];
+const EMPTY_DEADLINES: ReadonlyArray<number> = [];
 
 const EMPTY_PENDING_FILE_SURFACE_IDS: ReadonlySet<string> = new Set();
 
@@ -601,6 +609,10 @@ function createPromptHistoryReader(input: {
   };
 }
 
+const selectShellTitle = (shell: EnvironmentThreadShell | null) => shell?.title ?? null;
+const selectShellWorktreePath = (shell: EnvironmentThreadShell | null) =>
+  shell?.worktreePath ?? null;
+
 function ChatView(props: ChatViewProps) {
   const gt = useGT();
   const messages = useMessages();
@@ -619,7 +631,10 @@ function ChatView(props: ChatViewProps) {
   // A thread pop-out draws the whole workspace in its own window. It is pinned to its thread:
   // only the main window's chat follows the app's route and takes app-wide actions.
   const poppedOut = !embedded && view !== window;
-  const panelHostShell = useQuietThreadShell(parentPanel?.hostRef ?? null);
+  const panelHostWorktreePath = useQuietThreadShellSelector(
+    parentPanel?.hostRef ?? null,
+    selectShellWorktreePath,
+  );
   const canOperateThread = useEnvironmentScope(environmentId, AuthOrchestrationOperateScope);
   const canOperateTerminal = useEnvironmentScope(environmentId, AuthTerminalOperateScope);
   const draftId = routeKind === "draft" ? props.draftId : null;
@@ -845,23 +860,6 @@ function ChatView(props: ChatViewProps) {
       ? (draft.modelSelectionByProvider[draft.activeProvider] ?? null)
       : null;
   });
-  const composerHasAttachments = useComposerDraftStore((store) => {
-    const draft = store.getComposerDraft(composerDraftTarget);
-    return (draft?.images.length ?? 0) > 0 || (draft?.files.length ?? 0) > 0;
-  });
-  const referencedThreadContexts = useComposerDraftStore(
-    useShallow((store) => {
-      const draft = store.getComposerDraft(composerDraftTarget);
-      if (!draft?.threadContexts.length) return [];
-      // Linked prompts can replace text without pruning stored context records.
-      const referenced = new Set(collectInlineContextIds(draft.prompt));
-      return draft.threadContexts.filter((record) => referenced.has(record.contextId));
-    }),
-  );
-  const composerHasNonPromptContent = useComposerDraftStore((store) => {
-    const draft = store.getComposerDraft(composerDraftTarget);
-    return draft ? composerDraftHasUserContent({ ...draft, prompt: "" }) : false;
-  });
   const setComposerDraftPrompt = useComposerDraftStore((store) => store.setPrompt);
   const setDraftThreadContext = useComposerDraftStore((store) => store.setDraftThreadContext);
   const composerImagesRef = useRef<ComposerImageAttachment[]>([]);
@@ -1022,7 +1020,6 @@ function ChatView(props: ChatViewProps) {
       });
     }
   }
-  const nowMinute = useNowMinute();
   const draftDefaultModelSelection = draftThread
     ? resolveProjectSettings(
         settings,
@@ -1030,20 +1027,40 @@ function ChatView(props: ChatViewProps) {
         fallbackDraftProject ?? undefined,
       ).settings.defaultModelSelection
     : null;
+  const draftProviders = draftThread
+    ? (providersByEnvironment.get(draftThread.environmentId) ?? EMPTY_PROVIDERS)
+    : EMPTY_PROVIDERS;
+  const draftResolvedDefaultSelection = draftThread
+    ? (draftDefaultModelSelection ??
+      resolveProjectDefaultProviderModelSelection(draftProviders, settings, draftThread.projectId))
+    : null;
+  const draftFallbackResetDeadlines = (() => {
+    if (!draftThread || !draftResolvedDefaultSelection || !settings.fallbackModelSelection) {
+      return EMPTY_DEADLINES;
+    }
+    const deadlines: number[] = [];
+    for (const instanceId of [
+      draftResolvedDefaultSelection.instanceId,
+      settings.fallbackModelSelection.instanceId,
+    ]) {
+      const provider = draftProviders.find((entry) => entry.instanceId === instanceId);
+      for (const window of provider?.usageLimits?.windows ?? []) {
+        if ((window.usedPercent ?? 0) < 100 || !window.resetsAt) continue;
+        const resetsAtMs = Date.parse(window.resetsAt);
+        if (Number.isFinite(resetsAtMs)) deadlines.push(resetsAtMs);
+      }
+    }
+    return deadlines;
+  })();
+  const draftModelNowMs = useNowAfterDeadlines(draftFallbackResetDeadlines);
   const draftModelResolution = draftThread
     ? resolveNewThreadModelSelection({
-        defaultSelection:
-          draftDefaultModelSelection ??
-          resolveProjectDefaultProviderModelSelection(
-            providersByEnvironment.get(draftThread.environmentId) ?? [],
-            settings,
-            draftThread.projectId,
-          ),
+        defaultSelection: draftResolvedDefaultSelection,
         fallbackSelection: settings.fallbackModelSelection,
-        providers: providersByEnvironment.get(draftThread.environmentId) ?? [],
+        providers: draftProviders,
         settings,
         projectId: draftThread.projectId,
-        now: Date.parse(`${nowMinute}:00Z`),
+        now: draftModelNowMs,
       })
     : null;
   const draftFallback = draftModelResolution?.fallback ? draftModelResolution : null;
@@ -1077,14 +1094,13 @@ function ChatView(props: ChatViewProps) {
       : localDraftThread;
   const serverLatestRun =
     serverProjection === null ? null : deriveLatestThreadRun(serverProjection);
+  const activityProviders = useAtomValue(providersIgnoringCheckedAtAtom(environmentId));
   const serverActivityRun =
     serverProjection === null
       ? null
       : deriveThreadActivityRun(
           serverProjection,
-          serverThread === null
-            ? undefined
-            : providersByEnvironment.get(serverThread.environmentId),
+          serverThread === null ? undefined : activityProviders,
         );
   const serverRuntime =
     serverProjection === null ? null : deriveThreadStructureRuntime(serverProjection);
@@ -1121,7 +1137,10 @@ function ChatView(props: ChatViewProps) {
     }
     return scopeThreadRef(parentSubagentEnvironmentId, parentSubagentThreadId);
   })();
-  const parentSubagentThread = useQuietThreadShell(parentSubagentThreadRef);
+  const parentSubagentTitle = useQuietThreadShellSelector(
+    parentSubagentThreadRef,
+    selectShellTitle,
+  );
   // Workflow threads open with a script; their replacement plan lives on the parent's coordinator row.
   const workflowOpeningParentId =
     serverProjection === null
@@ -1154,15 +1173,15 @@ function ChatView(props: ChatViewProps) {
       ? null
       : scopeThreadRef(delegatedFrom.environmentId, delegatedFrom.threadId);
   // The title it had at delegation, until this client sees the parent itself.
-  const delegatedFromThread = useQuietThreadShell(delegatedFromRef);
+  const delegatedFromTitle = useQuietThreadShellSelector(delegatedFromRef, selectShellTitle);
   const sideChatParentRef =
     activeThread?.lineage.sideChat === true && activeThread.lineage.parentThreadId !== null
       ? scopeThreadRef(activeThread.environmentId, activeThread.lineage.parentThreadId)
       : null;
-  const sideChatParent = useQuietThreadShell(sideChatParentRef);
+  const sideChatParentTitle = useQuietThreadShellSelector(sideChatParentRef, selectShellTitle);
   const parentThreadLink = (() => {
     if (sideChatParentRef !== null) {
-      const title = sideChatParent?.title ?? gt`Parent thread`;
+      const title = sideChatParentTitle ?? gt`Parent thread`;
       // Embedded, the parent is the view around it.
       if (embedded) return { title, sideChat: true };
       return {
@@ -1177,7 +1196,7 @@ function ChatView(props: ChatViewProps) {
       };
     }
     if (parentSubagentThreadRef !== null) {
-      const title = parentSubagentThread?.title ?? gt`Parent thread`;
+      const title = parentSubagentTitle ?? gt`Parent thread`;
       // Embedded in its parent's panel, the parent is the view around it.
       if (
         parentPanel !== undefined &&
@@ -1193,7 +1212,7 @@ function ChatView(props: ChatViewProps) {
             params: buildThreadRouteParams(
               resolveThreadOpenRoute(
                 parentSubagentThreadRef,
-                parentSubagentThread,
+                readThreadShell(parentSubagentThreadRef),
                 view !== window,
               ),
             ),
@@ -1218,7 +1237,7 @@ function ChatView(props: ChatViewProps) {
     if (delegatedFrom === null || delegatedFromRef === null) return null;
     const parentRef = delegatedFromRef;
     return {
-      title: delegatedFromThread?.title ?? delegatedFrom.title,
+      title: delegatedFromTitle ?? delegatedFrom.title,
       environmentLabel: delegatedFromEnvironment?.label ?? activeThread?.linkOrigin?.label ?? "",
       // Only an environment this client is connected to can open the parent.
       ...(delegatedFromEnvironment === null
@@ -1239,7 +1258,7 @@ function ChatView(props: ChatViewProps) {
       ? null
       : {
           threadId: parentSubagentThreadRef.threadId,
-          title: parentSubagentThread?.title ?? gt`Parent thread`,
+          title: parentSubagentTitle ?? gt`Parent thread`,
         };
   const { threadError, sessionDismissal: threadErrorSessionDismissal } = resolveThreadErrorBanner({
     isServerThread,
@@ -1369,11 +1388,6 @@ function ChatView(props: ChatViewProps) {
       null)
     : null;
   const diffOpen = activeRightPanelSurface?.kind === "diff";
-  const activePreviewState = useThreadPreviewState(activeThreadRef);
-  const activePreviewServerEpoch = activePreviewState.serverEpoch;
-  const resolvePreviewRuntimeTabId = activeThreadRef
-    ? (tabId: string) => previewRuntimeTabId(activeThreadRef, activePreviewServerEpoch, tabId)
-    : undefined;
   const activePreviewMiniPlayer = usePreviewMiniPlayerStore((state) =>
     selectThreadPreviewMiniPlayer(state.byThreadKey, activeThreadRef),
   );
@@ -1651,16 +1665,34 @@ function ChatView(props: ChatViewProps) {
     loadBalancingEnabled: settings.loadBalancingEnabled,
     loadBalancingWeights: settings.loadBalancingWeights,
   }));
-  const automaticEnvironment = Boolean(
-    clientSettingsHydrated &&
+  const canAutoBalanceDraft = Boolean(
     draftId &&
     !envLocked &&
     canAutoBalanceEnvironments &&
-    loadBalancingSettings.loadBalancingEnabled &&
+    loadBalancingSettings.loadBalancingEnabled,
+  );
+  const composerHasAttachments = useComposerDraftStore((store) => {
+    if (!canAutoBalanceDraft) return false;
+    const draft = store.getComposerDraft(composerDraftTarget);
+    return (draft?.images.length ?? 0) > 0 || (draft?.files.length ?? 0) > 0;
+  });
+  const automaticEnvironment = Boolean(
+    clientSettingsHydrated &&
+    canAutoBalanceDraft &&
     draftThread?.environmentSelection !== "manual" &&
     (!composerHasAttachments || Boolean(draftThread?.loadBalancedEnvironmentId)) &&
     (!draftThread?.branch || draftThread.environmentSelection === "auto") &&
     !draftThread?.worktreePath,
+  );
+  const referencedThreadContexts = useComposerDraftStore(
+    useShallow((store) => {
+      if (!automaticEnvironment) return EMPTY_THREAD_CONTEXTS;
+      const draft = store.getComposerDraft(composerDraftTarget);
+      if (!draft?.threadContexts.length) return EMPTY_THREAD_CONTEXTS;
+      // Linked prompts can replace text without pruning stored context records.
+      const referenced = new Set(collectInlineContextIds(draft.prompt));
+      return draft.threadContexts.filter((record) => referenced.has(record.contextId));
+    }),
   );
   const autoUpdateEnvironments = automaticEnvironment
     ? logicalProjectEnvironments.flatMap(({ environmentId }) => {
@@ -2222,6 +2254,11 @@ function ChatView(props: ChatViewProps) {
       terminalOpen: Boolean(terminalUiState.terminalOpen),
     },
   };
+  const toggleTerminalShortcutLabel = shortcutLabelForCommand(
+    keybindings,
+    "terminal.toggle",
+    terminalShortcutLabelOptions,
+  );
   const splitTerminalShortcutLabel = shortcutLabelForCommand(
     keybindings,
     "terminal.split",
@@ -2349,6 +2386,7 @@ function ChatView(props: ChatViewProps) {
     lastInvokedScriptByProjectId,
     runProjectScriptStable,
     runShellCommandStable,
+    setTerminalOpenStable,
     splitPanelTerminalStable,
     splitPanelTerminalVerticalStable,
     toggleTerminalVisibilityStable,
@@ -2668,6 +2706,10 @@ function ChatView(props: ChatViewProps) {
     }
     let frame: number | null = null;
     const doc = view.document;
+    let focusedOnBlur = doc.activeElement;
+    const onWindowBlur = () => {
+      focusedOnBlur = doc.activeElement;
+    };
     const onWindowFocus = () => {
       if (frame !== null) window.cancelAnimationFrame(frame);
       // Wait an extra frame after window focus so the composer treats focus as an expansion request.
@@ -2675,6 +2717,10 @@ function ChatView(props: ChatViewProps) {
         frame = window.requestAnimationFrame(() => {
           frame = null;
           if (doc.querySelector("[data-mcp-app-fullscreen]") !== null) return;
+          // Tab in from the browser toolbar focuses a new control; switching windows back
+          // restores the old one, which still yields to the composer.
+          const active = doc.activeElement;
+          if (active !== focusedOnBlur && active?.matches(":focus-visible")) return;
           if (
             !isInSideChatPane(doc.activeElement) &&
             shouldRefocusComposerOnWindowFocus(doc.activeElement, doc.getSelection())
@@ -2684,8 +2730,10 @@ function ChatView(props: ChatViewProps) {
         });
       });
     };
+    view.addEventListener("blur", onWindowBlur);
     view.addEventListener("focus", onWindowFocus);
     return () => {
+      view.removeEventListener("blur", onWindowBlur);
       view.removeEventListener("focus", onWindowFocus);
       if (frame !== null) window.cancelAnimationFrame(frame);
     };
@@ -2918,7 +2966,6 @@ function ChatView(props: ChatViewProps) {
     activeThreadRef,
     activeProject,
     activeRightPanelSurface,
-    activePreviewState,
     serverSettings: serverConfig?.settings ?? null,
     pullRequestPanelTarget,
     threadPanelPresentation,
@@ -2983,7 +3030,6 @@ function ChatView(props: ChatViewProps) {
     activePendingUserInput,
     localCheckoutBranchMismatch,
     gitStatusQuery,
-    nowMinute,
     composerRef,
     composerDraftTarget,
     sendInFlightRef,
@@ -3013,10 +3059,12 @@ function ChatView(props: ChatViewProps) {
       entry.enabled &&
       entry.isAvailable,
   );
-  const pendingHandoff = resolvePendingHandoff(
+  const pendingHandoff = usePendingHandoffRow(
+    environmentId,
+    providerEnvironmentId,
+    gitCwd,
     serverProjection,
     pendingHandoffSelectionUsable ? pendingHandoffSelection : null,
-    providerStatuses,
     freshSessionPending,
   );
   const compactThreadUnavailable =
@@ -3037,7 +3085,7 @@ function ChatView(props: ChatViewProps) {
   const compactDisabled = compactThreadUnavailable || isWorking || missingWorkspace !== null;
   // The context window is the current conversation's, so neither a handoff destination nor
   // the fresh session armed by /clear inherits it.
-  const resumeCompactionTokens =
+  const resumeCompactionDeadlineMs =
     activeContextWindow &&
     pendingHandoff === null &&
     !freshSessionPending &&
@@ -3049,16 +3097,17 @@ function ChatView(props: ChatViewProps) {
     !nativeResumeCompactionDismissed &&
     !compactDisabled &&
     !hasHeldQueuedRuns &&
-    multipleModelSelections === null &&
-    shouldOfferResumeCompaction({
-      provider: selectedProvider,
-      usedTokens: activeContextWindow.usedTokens,
-      updatedAt: activeContextWindow.updatedAt,
-      promptCacheTtlMs: activeThreadLiveTokenUsage?.promptCacheTtlMs,
-      now: `${nowMinute}:00.000Z`,
-    })
-      ? activeContextWindow.usedTokens
+    multipleModelSelections === null
+      ? resumeCompactionAvailableAtMs({
+          provider: selectedProvider,
+          usedTokens: activeContextWindow.usedTokens,
+          updatedAt: activeContextWindow.updatedAt,
+          promptCacheTtlMs: activeThreadLiveTokenUsage?.promptCacheTtlMs,
+        })
       : null;
+  const resumeCompactionAvailable = useDeadlinePassed(resumeCompactionDeadlineMs);
+  const resumeCompactionTokens =
+    activeContextWindow && resumeCompactionAvailable ? activeContextWindow.usedTokens : null;
   const [fullHistoryThreadKeys, setFullHistoryThreadKeys] = useState<ReadonlySet<string>>(
     () => new Set(),
   );
@@ -3285,7 +3334,9 @@ function ChatView(props: ChatViewProps) {
       composerEmpty:
         !queuedRunEdit.isEditing &&
         pendingUserInputs.length === 0 &&
-        !composerHasNonPromptContent &&
+        !composerDraftHasNonPromptContent(
+          useComposerDraftStore.getState().getComposerDraft(composerDraftTarget),
+        ) &&
         countPreparingComposerImages(composerDraftTargetKey) === 0 &&
         !pendingDraftWork.has(composerDraftTargetKey) &&
         !(composerRef.current?.isVoiceInputActive() ?? false) &&
@@ -3344,19 +3395,23 @@ function ChatView(props: ChatViewProps) {
   });
 
   const rightPanelTabsRef = useRef<RightPanelTabsHandle>(null);
+  const turnNavigationRef = useRef<TimelineTurnNavigation>(null);
   const closeActiveRightPanelSurfaceStable = useStableCallback(() => {
     if (rightPanelTabsRef.current?.closeSelectedTabs()) return;
     if (activeRightPanelSurface) closeRightPanelSurface(activeRightPanelSurface);
   });
 
+  const findStepRef = useRef<((delta: 1 | -1) => void) | null>(null);
   const chatShortcuts: ChatShortcutsInput = {
     enabled: activeThreadId !== null,
+    findStepRef,
     embedded,
     composerElement: composerOverlayElement,
     keybindings,
     scriptKeybindings,
     getShortcutContext,
     threadFindActive: isThreadFindActive,
+    threadFindKey: threadFindEnabled ? activeThreadKey : null,
     composerRef,
     branchToolbarRef,
     closeThreadFind: () => {
@@ -3374,6 +3429,14 @@ function ChatView(props: ChatViewProps) {
       "thread.copyReference": ({ event }) => {
         if (!event.repeat) copyActiveThreadReference();
       },
+      "thread.previousTurn": ({ event }) =>
+        !event.isComposing &&
+        event.keyCode !== 229 &&
+        turnNavigationRef.current?.step("previous") === true,
+      "thread.nextTurn": ({ event }) =>
+        !event.isComposing &&
+        event.keyCode !== 229 &&
+        turnNavigationRef.current?.step("next") === true,
       "chat.find": {
         run: () => {
           if (!threadFindEnabled || activeThreadKey === null) return false;
@@ -3482,7 +3545,7 @@ function ChatView(props: ChatViewProps) {
   });
   // An embedded thread's commands run in its host's terminal, which is the host's checkout.
   const runsOutsideHostCheckout =
-    embedded && (activeThread?.worktreePath ?? null) !== (panelHostShell?.worktreePath ?? null);
+    embedded && (activeThread?.worktreePath ?? null) !== panelHostWorktreePath;
   // A maximized panel covers the terminal drawer the command runs in.
   const runSideChatShellCommandStable = useStableCallback((command: string) => {
     if (activeThreadRef) useRightPanelStore.getState().setMaximized(activeThreadRef, false);
@@ -3963,24 +4026,16 @@ function ChatView(props: ChatViewProps) {
         })
       : null;
   const timelineFooter =
-    pendingHandoff === null &&
     !hasThreadNow &&
     threadStatusLine === null &&
     pendingGuestMessageCount === 0 &&
     usageRecovery === null &&
     !hasQueuedTurns &&
-    missingWorkspace === null ? null : (
+    missingWorkspace === null ? (
+      pendingHandoff
+    ) : (
       <>
-        {pendingHandoff === null ? null : (
-          <div className="chat-content-lane">
-            <HandoffRow
-              environmentId={environmentId}
-              endpoints={pendingHandoff}
-              providers={providerStatuses}
-              pending
-            />
-          </div>
-        )}
+        {pendingHandoff}
         <ThreadNow key={routeThreadKey} attention={attentionNow} work={workNow} goal={goalNow} />
         {threadStatusLine}
         {usageRecovery === null ? null : (
@@ -4280,7 +4335,7 @@ function ChatView(props: ChatViewProps) {
             onDragLeave={workspaceFileDropHandlers.onDragLeave}
             onDrop={workspaceFileDropHandlers.onDrop}
           >
-            <ThreadFind onClose={focusComposerStable} />
+            <ThreadFind stepRef={findStepRef} onClose={focusComposerStable} />
             {isWorkspaceFileDragActive ? <WorkspaceFileDropOverlay /> : null}
             <ChatBannerLane
               environmentId={activeThread.environmentId}
@@ -4339,6 +4394,7 @@ function ChatView(props: ChatViewProps) {
                       }}
                     >
                       <ThreadTimeline
+                        turnNavigationRef={turnNavigationRef}
                         pendingApprovals={pendingApprovals}
                         heldApprovalRequestIds={heldApprovalRequestIds}
                         showApprovalChordHints={!embedded}
@@ -4648,9 +4704,7 @@ function ChatView(props: ChatViewProps) {
                                   freshSessionCommandAvailable ? armFreshSessionStable : undefined
                                 }
                                 onUsageLimitsCommand={
-                                  usageLimitsOffered &&
-                                  usageLimitsKey !== null &&
-                                  !composerHasNonPromptContent
+                                  usageLimitsOffered && usageLimitsKey !== null
                                     ? openUsageLimits
                                     : undefined
                                 }
@@ -4948,6 +5002,8 @@ function ChatView(props: ChatViewProps) {
             activeTerminalOpen={Boolean(terminalUiState.terminalOpen)}
             composerHeight={composerReservedHeight}
             launchContext={activeTerminalLaunchContext ?? null}
+            onTerminalOpenChange={setTerminalOpenStable}
+            toggleShortcutLabel={toggleTerminalShortcutLabel ?? undefined}
             splitShortcutLabel={splitTerminalShortcutLabel ?? undefined}
             splitVerticalShortcutLabel={splitTerminalVerticalShortcutLabel ?? undefined}
             newShortcutLabel={newTerminalShortcutLabel ?? undefined}
@@ -4964,6 +5020,7 @@ function ChatView(props: ChatViewProps) {
       {rightPanelPresent && activeThreadRef && !embedded ? (
         <ChatRightPanel
           ref={rightPanelTabsRef}
+          threadRef={activeThreadRef}
           sheet={shouldUsePlanSidebarSheet}
           workspaceLayoutElement={workspaceLayoutElement}
           widthStorageKey={`t3code:preview-panel-width:${activeThreadKey}`}
@@ -4990,9 +5047,6 @@ function ChatView(props: ChatViewProps) {
           environmentId={activeThreadRef.environmentId}
           activeSurfaceId={renderedRightPanelSurface?.id ?? null}
           pendingSurfaceIds={pendingFileSurfaceIds}
-          previewSessions={activePreviewState.sessions}
-          desktopByTabId={activePreviewState.desktopByTabId}
-          previewRuntimeTabId={resolvePreviewRuntimeTabId}
           terminalLabelsById={activeTerminalLabelsById}
           onActivate={activateRightPanelSurfaceStable}
           onKeepFile={keepFileSurfaceStable}
@@ -5085,6 +5139,33 @@ function ChatView(props: ChatViewProps) {
 
 // The route layout re-renders when a modal page opens over the thread, with the same props.
 export default memo(ChatView);
+
+// Keep a standalone handoff footer stable when provider checks only change timestamps.
+function usePendingHandoffRow(
+  environmentId: EnvironmentId,
+  providerEnvironmentId: EnvironmentId | undefined,
+  cwd: string | null,
+  projection: ThreadStructure | null,
+  selection: ModelSelection | null | undefined,
+  freshSession: boolean,
+) {
+  const providers = useAtomValue(
+    providersIgnoringCheckedAtAtom(providerEnvironmentId ?? environmentId),
+  );
+  const available = providerEnvironmentId === undefined ? EMPTY_PROVIDERS : providers;
+  const endpoints = resolvePendingHandoff(projection, selection, available, freshSession);
+  if (endpoints === null) return null;
+  return (
+    <div className="chat-content-lane">
+      <HandoffRow
+        environmentId={environmentId}
+        endpoints={endpoints}
+        providers={resolveProvidersForCwd(available, cwd)}
+        pending
+      />
+    </div>
+  );
+}
 
 // Chromium on Linux pastes PRIMARY into the focused editable unless the middle mouseup is cancelled.
 function preventMiddleClickPasteOutsideEditable(event: ReactMouseEvent) {

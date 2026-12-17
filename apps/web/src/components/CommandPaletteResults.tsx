@@ -318,7 +318,11 @@ const CommandPaletteResultRow = memo(function CommandPaletteResultRow(props: {
   const content = resolveItemContent(props.item);
   const timestamp = itemTimestamp(props.item);
   const shortcutLabel = props.item.shortcutCommand
-    ? shortcutLabelForCommand(props.keybindings, props.item.shortcutCommand)
+    ? shortcutLabelForCommand(
+        props.keybindings,
+        props.item.shortcutCommand,
+        props.item.shortcutContext && { context: props.item.shortcutContext },
+      )
     : null;
 
   return (

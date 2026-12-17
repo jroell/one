@@ -812,6 +812,8 @@ const COMMAND_LABELS: Partial<Record<KeybindingCommand, string>> = {
   "thread.stop": msg("Thread: stop"),
   "thread.previous": msg("Thread: previous"),
   "thread.next": msg("Thread: next"),
+  "thread.previousTurn": msg("Thread: previous turn"),
+  "thread.nextTurn": msg("Thread: next turn"),
   "thread.toggleRead": msg("Thread: toggle read/unread"),
   "thread.settle": msg("Thread: settle"),
   "thread.pin": msg("Thread: pin"),
@@ -1005,6 +1007,7 @@ function normalizeShortcutKeyToken(key: string): string | null {
   if (normalized === "delete" || normalized === "home" || normalized === "end") {
     return normalized;
   }
+  if (normalized === "insert") return normalized;
   if (normalized === "pageup" || normalized === "pagedown") return normalized;
   return null;
 }

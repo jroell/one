@@ -18,8 +18,8 @@ const bar = (counting: boolean) => (
     settled={!counting}
     focusRequestId={0}
     onQueryChange={noop}
-    onNext={noop}
-    onPrevious={noop}
+    stepRef={null}
+    onStep={noop}
     onClose={noop}
   />
 );

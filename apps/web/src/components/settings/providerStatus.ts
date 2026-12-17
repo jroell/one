@@ -6,6 +6,7 @@ import type {
 import { mSource, msg } from "gt-react";
 
 import type { MessageResolver } from "../../i18n/messages";
+import { welcomeAgentState } from "../../onboarding/welcomePage.logic";
 
 const PROVIDER_STATUS_STYLES = {
   disabled: {
@@ -84,6 +85,12 @@ export function getProviderSummary(
         provider.message ??
         resolve(msg("This provider is installed but disabled for new sessions in One.")),
       restatesStatus: true,
+    };
+  }
+  if (welcomeAgentState(provider, null) === "checking") {
+    return {
+      headline: resolve(msg("Checking provider status")),
+      detail: provider.message ?? null,
     };
   }
   if (!provider.installed) {

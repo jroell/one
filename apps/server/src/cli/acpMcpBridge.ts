@@ -14,7 +14,7 @@ export const acpMcpCallCommand = Command.make("acp-mcp-call", {
   tool: Argument.String("tool"),
   argumentsJson: Argument.String("arguments-json"),
 }).pipe(
-  Command.withDescription("Call one One MCP tool from an ACP agent terminal."),
+  Command.withDescription("Call a single One MCP tool from an ACP agent terminal."),
   Command.unlisted,
   Command.withHandler(({ tool, argumentsJson }) =>
     Effect.promise(() => runAcpMcpCliFastPath("acp-mcp-call", [tool, argumentsJson])),

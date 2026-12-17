@@ -19,13 +19,14 @@ const view = vi.hoisted(() => ({
 // (merging, the cache, the skeleton, the headline) real.
 vi.mock(import("../../state/usage"), async (original) => {
   const actual = await original();
+  const { mergeAnsweredUsage } = await import("@t3tools/client-runtime/state/usage-selection");
   return {
     ...actual,
     useUsage: ((window: unknown) => {
       const environments = view.environments as readonly EnvironmentUsageStatus[];
       const selected = environments;
       const answered = selected.filter((environment) => environment.summary !== null);
-      const merged = actual.mergeAnsweredUsage(selected.filter((e) => e.canReadDiagnostics));
+      const merged = mergeAnsweredUsage(selected.filter((e) => e.canReadDiagnostics));
       return {
         merged,
         environments,
