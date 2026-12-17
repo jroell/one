@@ -2315,16 +2315,18 @@ const ThreadGitActionsControl = memo(function ThreadGitActionsControl({
     ...(activeServerThread ? { threadId: activeServerThread.id } : {}),
     ...(activeDraftThread ? { projectId: activeDraftThread.projectId } : {}),
   };
-  // Read per render: a granted or revoked scope re-renders this wrapper, and the control reads
-  // `canFollow` while it renders, so the follower must change with it.
-  const canFollowNow =
-    isLocalDraftThread ||
-    (activeEnvironmentId !== null &&
-      readEnvironmentScope(activeEnvironmentId, AuthOrchestrationOperateScope));
   const followBranch = useStableCallback((branch: string | null) =>
     persistThreadBranchSync(branch, true),
   );
-  const branchFollower = { canFollow: () => canFollowNow, follow: followBranch };
+  // Read the scope inside `canFollow`: the compiler caches a render-time read by its arguments,
+  // so a scope granted after the first render would never reach the control.
+  const branchFollower = {
+    canFollow: () =>
+      isLocalDraftThread ||
+      (activeEnvironmentId !== null &&
+        readEnvironmentScope(activeEnvironmentId, AuthOrchestrationOperateScope)),
+    follow: followBranch,
+  };
 
   return (
     <GitActionsControl
