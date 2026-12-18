@@ -656,7 +656,7 @@ const make = Effect.gen(function* () {
         const updatedConfig = customConfig.map(
           (entry, index) =>
             replacements.find((late) => isSameKeybindingRule(entry, late.match))?.replaceWith ??
-            runtimeConfig.entries[index],
+            (entry === runtimeConfig.keybindings[index] ? runtimeConfig.entries[index] : entry),
         );
         yield* writeConfigAtomically([...defaultsToAppend, ...updatedConfig]);
       } else if (rekeyedAny) {
