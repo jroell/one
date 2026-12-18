@@ -11,7 +11,7 @@ import {
   fleetEnvironmentNodeId,
   fleetStacks,
   type FleetEnvironmentInput,
-} from "./environmentsMap.logic";
+} from "@t3tools/client-runtime/environments-map";
 
 const builder: FleetEnvironmentInput = {
   environmentId: EnvironmentId.make("builder"),

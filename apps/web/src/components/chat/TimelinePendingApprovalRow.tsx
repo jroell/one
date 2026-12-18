@@ -31,7 +31,8 @@ import {
 import { ApprovalText } from "./ApprovalText";
 import { ComposerPendingApprovalActions } from "./ComposerPendingApprovalActions";
 import { PushHooksApprovalDetails } from "./PushHooksApprovalDetails";
-import { ToolActivityIconView, type WorkEntryIconName } from "./TimelineToolActivityIcon";
+import type { WorkEntryIconName } from "@t3tools/client-runtime/work-log/entry-icon";
+import { ToolActivityIconView } from "./TimelineToolActivityIcon";
 import { TimelineRowCtx } from "./timelineRowContext";
 
 const APPROVAL_PRESENTATION = {

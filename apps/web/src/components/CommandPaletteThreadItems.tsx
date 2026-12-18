@@ -1,7 +1,6 @@
 import { scopedThreadKey, scopeThreadRef } from "@t3tools/client-runtime/environment";
 import { findForMessageMatch, openThreadFindOnQuery } from "./chat/threadFindStore";
 import {
-  claimThreadOpen,
   nextShownOrder,
   type EnvironmentThreadSearchMatch,
   type ShownOrder,
@@ -47,6 +46,7 @@ import { ThreadCommandSubtitle } from "./ThreadCommandSubtitle";
 import { ProviderInstanceIcon } from "./chat/ProviderInstanceIcon";
 import { ThreadRowLeadingStatus, ThreadRowTrailingStatus } from "./ThreadStatusIndicators";
 import { PaletteThreadPullRequestNumber } from "./commandPalette/paletteQuery";
+import { threadOpens } from "~/state/threadOpens";
 
 const REMOTE_LABEL = msg({ context: "machine location" })`Remote`;
 
@@ -176,7 +176,7 @@ export function useCommandPaletteThreadItems(input: {
     const isOpen =
       activeThread?.environmentId === thread.environmentId && activeThread.id === thread.id;
     if (threadSearchQuery.trim().length > 0 && !threadSearchQuery.startsWith(">") && !isOpen) {
-      claimThreadOpen(thread.environmentId, thread.id, Date.now());
+      threadOpens.claim(thread.environmentId, thread.id, Date.now());
     }
     if (
       threadSearchQuery.trim().length > 0 &&

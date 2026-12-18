@@ -3,7 +3,7 @@ import type { DiagramType, MathResolver } from "pele/lazy";
 import { T, useGT, Var } from "gt-react";
 import { use, useState } from "react";
 
-import { serializeCodeBlockToMarkdown } from "../../markdown-clipboard";
+import { serializeCodeBlockToMarkdown } from "@t3tools/shared/markdownClipboard";
 import { Button, InlineButton } from "../ui/button";
 import { cn } from "~/lib/utils";
 import { drawDiagramOn, readSerifStack } from "~/one/chatDiagram";

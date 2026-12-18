@@ -215,7 +215,9 @@ function StatTile({
 }) {
   return (
     <div className="group min-w-0 px-4 py-4 sm:px-5">
-      <div className="truncate text-xs font-medium text-(--settings-description)">{label}</div>
+      <div className="min-w-0 break-words text-xs font-medium text-(--settings-description)">
+        {label}
+      </div>
       <div
         className={cn(
           "mt-2.5 text-xl font-semibold tracking-tight tabular-nums text-foreground [overflow-wrap:anywhere] sm:text-2xl",
@@ -1061,7 +1063,7 @@ function ResourceTelemetryDiagnosticsBody({
                 : gt`Sampling every ...`}
             </div>
           </div>
-          <div className="grid grid-cols-2 divide-x divide-y divide-border/55 md:grid-cols-3">
+          <div className="grid grid-cols-1 divide-x divide-y divide-border/55 sm:grid-cols-2 lg:grid-cols-3">
             <StatTile
               label={gt`Current CPU`}
               value={allT3 ? `${formatCpuPercent(allT3.currentCpuPercent)}%` : "..."}

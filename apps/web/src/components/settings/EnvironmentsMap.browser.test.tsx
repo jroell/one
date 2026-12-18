@@ -15,7 +15,7 @@ import {
   fleetEnvironmentNodeId,
   fleetStacks,
   layoutFleetGraph,
-} from "./environmentsMap.logic";
+} from "@t3tools/client-runtime/environments-map";
 
 vi.mock("../chat/GlobalVoiceInputIndicator", () => ({ GlobalVoiceInputIndicator: () => null }));
 // One linked machine on the map, so a search can reach a node that is not this browser.

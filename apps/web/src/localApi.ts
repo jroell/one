@@ -67,6 +67,7 @@ export function createLocalApi(): LocalApi {
         items: readonly ContextMenuItem<T>[],
         position?: ContextMenuPoint,
         source?: ContextMenuSource,
+        options?: { minWidth: number },
       ): Promise<T | null> => {
         const m = await getMessages();
         if (window.desktopBridge && window.desktopBridge.getClientPlatform() !== "darwin") {
@@ -74,7 +75,7 @@ export function createLocalApi(): LocalApi {
           const point = position && { x: position.x, y: position.y };
           return window.desktopBridge.showContextMenu(items, point, source) as Promise<T | null>;
         }
-        return showContextMenuFallback(items, position, source, m);
+        return showContextMenuFallback(items, position, source, m, options?.minWidth);
       },
       close: async () => {
         dismissContextMenu();
