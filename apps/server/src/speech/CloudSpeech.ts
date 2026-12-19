@@ -149,6 +149,8 @@ const endpoints = {
 const OPENROUTER_SPEECH_URL = "https://openrouter.ai/api/v1/audio/speech";
 const OPENROUTER_VOICE_CATALOG_URL = "https://openrouter.ai/api/v1/audio/speech/models";
 const ELEVENLABS_API = "https://api.elevenlabs.io";
+// Library voices list every verified language, up to about 28 KB each, so 100 can pass 1 MiB.
+const MAX_ELEVENLABS_CATALOG_BYTES = 4 * 1024 * 1024;
 const ELEVENLABS_DEFAULT_MODEL = "eleven_multilingual_v2";
 // George, a premade voice every account has, as in ElevenLabs' own examples.
 const ELEVENLABS_DEFAULT_VOICE = "JBFqnCBsd6RMkjVDRZzb";
@@ -279,8 +281,9 @@ function elevenLabsAudioBody(
   for (const term of speechRecognitionWords(
     options.speechHints,
     options.speechCustomWords.map(({ term }) => term),
+    (term) => term.length <= 50 && term.split(/\s+/).length <= 5,
   )) {
-    if (term.length <= 50 && term.split(/\s+/).length <= 5) form.append("keyterms", term);
+    form.append("keyterms", term);
   }
   form.set("tag_audio_events", "false");
   form.set("file", new Blob([audio], { type: "audio/wav" }), "dictation.wav");
@@ -299,8 +302,8 @@ function audioBody(
   for (const term of speechRecognitionWords(
     options.speechHints,
     options.speechCustomWords.map(({ term }) => term),
+    provider === "openai" ? (term) => !/[<>\r\n]/.test(term) : undefined,
   )) {
-    if (provider === "openai" && /[<>\r\n]/.test(term)) continue;
     form.append(provider === "openai" ? "keywords[]" : "keyterm", term);
   }
   if (provider === "xai") {
@@ -507,7 +510,7 @@ export const layer = Layer.effect(
                 reason: synthesisErrorReason(response.status),
               });
             return new TextDecoder().decode(
-              yield* readSynthesisBody(response, provider, 1024 * 1024),
+              yield* readSynthesisBody(response, provider, MAX_ELEVENLABS_CATALOG_BYTES),
             );
           });
           if (provider === "elevenlabs") {

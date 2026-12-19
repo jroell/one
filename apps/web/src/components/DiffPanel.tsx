@@ -1693,7 +1693,7 @@ export default function DiffPanel({
           >
             {fileCountLabel}
             <SharedTooltipTrigger
-              render={<span aria-hidden className="shrink-0" />}
+              render={<span aria-hidden className="shrink-0 whitespace-nowrap" />}
               label={`${comparisonHeadRef} → ${comparisonBaseRef}`}
             >
               {summaryFileCount > 0 ? <span className="me-2">·</span> : null}
@@ -1853,7 +1853,7 @@ export default function DiffPanel({
             <RefreshIcon size="sm" refreshing={isRefreshingDiff} />
           </DiffHeaderAction>
         )}
-        {diffFileKeys.length > 0 && (
+        {shownFileKeys.length > 0 && (
           <DiffHeaderAction
             label={allDiffFilesCollapsed ? gt`Expand all files` : gt`Collapse all files`}
             tooltip={allDiffFilesCollapsed ? gt`Expand all files` : gt`Collapse all files`}
@@ -1930,7 +1930,7 @@ export default function DiffPanel({
                 </span>
               </DropdownMenuCheckboxItem>
             ) : null}
-            {diffFileKeys.length > 0 ? (
+            {shownFileKeys.length > 0 ? (
               <DropdownMenuCheckboxItem
                 checked={fileTreeOpen}
                 onCheckedChange={(checked) => setFileTreeOpen(Boolean(checked))}

@@ -694,7 +694,9 @@ html[data-one-mode="chat"]
   }
 }
 
-.one-chat-outline ~ [data-testid="timeline-minimap"] {
+/* The minimap lives inside the scroller, so the rule reaches it from the timeline's own area. */
+[data-assistant-citation-viewport]:has(> .one-chat-nav > .one-chat-outline)
+  [data-testid="timeline-minimap"] {
   display: none;
 }
 

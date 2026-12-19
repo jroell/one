@@ -289,6 +289,7 @@ patchedDependencies:
   # Tree rows split a long name before its last separator, so the tail keeps "latest.svg" and
   # "nightly.svg" apart; the library split at the extension, leaving "dmg-back… svg" for both.
   # Only splitExtension in dist/components/OverflowText.js changes.
+  # Names whose middle-truncation split falls inside right-to-left text stay in one piece: split, their halves swapped places.
   "@pierre/trees@1.0.0": patches/@pierre__trees@1.0.0.patch
   "@react-native-menu/menu@2.0.0": patches/@react-native-menu__menu@2.0.0.patch
   "@react-navigation/native-stack@7.21.0": patches/@react-navigation%2Fnative-stack@7.21.0.patch

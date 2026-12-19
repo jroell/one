@@ -11,6 +11,7 @@ function Subtitle() {
   return (
     <ThreadCommandSubtitle
       project={null}
+      projectIconFallbacks={[]}
       projectTitle="server"
       environmentLabel="Local"
       branch="custom/main"

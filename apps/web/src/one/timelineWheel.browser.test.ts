@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vite-plus/test";
 
-import { fakeTimers } from "../../../test/render";
-import { forwardWheelToTimeline } from "./timelineMinimapWheel";
+import { fakeTimers } from "../../test/render";
+import { forwardWheelToTimeline } from "./timelineWheel";
 
 function mountTimeline() {
   const timeline = document.createElement("div");

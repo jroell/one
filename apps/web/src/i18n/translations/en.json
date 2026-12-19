@@ -14203,7 +14203,6 @@
   "fd70fd2901ce4695": "Attach to chat",
   "f5c8b08a9b00899b": "Unable to copy screenshot path",
   "a46a40ee11ab130e": "Unable to copy recording path",
-  "b0f0eb1ac68d5dc8": "Clipboard API unavailable.",
   "409b7b3fddc75973": "Unable to stop recording",
   "cb25da6e6a0ee47f": "Unable to start recording",
   "51c6114e19228270": "Unable to capture screenshot",
@@ -19981,7 +19980,6 @@
     " to manage its secret providers."
   ],
   "13d4f258e93f1dc1": "Connect an environment to manage the secret providers its provider variables read from.",
-  "88466f5a03be2419": "Environment-wide setting. Select an environment to change it.",
   "086f5a6d6476d383": [
     "Remove ",
     {
@@ -22154,7 +22152,6 @@
   "ddc3377ea8cd893d": "Built-in default",
   "ee3a7b625ec7399d": "This connection lacks permission to change settings on the primary environment.",
   "68449937bfdab97c": "Reconnect the selected environment to change this setting.",
-  "2e31de228d8d4aa6": "Environment-wide setting. Select an environment to change it.",
   "ef28651b439c7ef2": "Saved on this device. Select All projects to change it.",
   "1ae0f59f32d82ff4": "Reset to default",
   "2275c11955885196": "Select a project to choose one of its checkouts.",
@@ -24837,5 +24834,14 @@
   "db7510b9fd01d062": "Overrides",
   "4b0d04596075e4c8": "Every repository uses the default account. Add an override to use another login for one owner or repository.",
   "1c62629150f90c20": "All of this owner's repositories",
-  "d474542c17ada902": "Add override"
+  "d474542c17ada902": "Add override",
+  "b4761d662bed1fc9": "Cannot fork from the last response.",
+  "2f138fe15b316411": "Loading totals",
+  "055d31a92a3431ab": [["projects"], " · ", ["environments"]],
+  "18617c48ad63b6fb": "Fork from the last response",
+  "fd0322cdd77dacec": "Preparing file download…",
+  "7baeba88b961ec4c": "Environment-wide setting. Select All projects to change it.",
+  "613ad09677b05c45": "Environment-wide setting. Select All projects to change it.",
+  "6595ad358d877e28": "Filter environments",
+  "8077d6efcae6cf94": "Loading issues"
 }

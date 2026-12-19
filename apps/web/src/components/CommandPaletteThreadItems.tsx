@@ -163,7 +163,7 @@ export function useCommandPaletteThreadItems(input: {
     providerEntryByEnvironmentAndInstanceIdAtom,
   );
   const messageSearch = useConnectedThreadSearch(threadSearchQuery);
-  const { projectByKey } = useProjectLookups();
+  const { projectByKey, projectIconFallbacksByKey } = useProjectLookups();
   const visitThread = useAtomCommand(threadEnvironment.visit, { reportFailure: false });
   // Ranking is relative to when the palette opened, so rows do not reorder as time passes.
   const [now] = useState(() => Date.now());
@@ -278,6 +278,7 @@ export function useCommandPaletteThreadItems(input: {
             );
           },
           renderDescription: (thread, { projectTitle }) => {
+            const projectKey = `${thread.environmentId}:${thread.projectId}`;
             const modelInstanceId =
               thread.runtime?.providerInstanceId ?? thread.modelSelection.instanceId;
             const providerEntry =
@@ -286,7 +287,8 @@ export function useCommandPaletteThreadItems(input: {
               ) ?? null;
             return (
               <ThreadCommandSubtitle
-                project={projectByKey.get(`${thread.environmentId}:${thread.projectId}`) ?? null}
+                project={projectByKey.get(projectKey) ?? null}
+                projectIconFallbacks={projectIconFallbacksByKey.get(projectKey) ?? []}
                 projectTitle={projectTitle ?? null}
                 environmentLabel={
                   projectEnvironmentLocationById.get(thread.environmentId)?.label ??

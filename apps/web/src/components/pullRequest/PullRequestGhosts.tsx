@@ -99,11 +99,13 @@ function useElapsed(afterMs: number): boolean {
 export function PullRequestListGhost({
   rows = 7,
   caption,
+  ariaLabel,
   slowCaption,
   onRetry,
 }: {
   rows?: number;
   caption?: string;
+  ariaLabel?: string;
   /** Replaces the caption once the load has run long, with Retry when `onRetry` is given. */
   slowCaption?: string;
   onRetry?: () => void;
@@ -113,7 +115,7 @@ export function PullRequestListGhost({
   return (
     <div
       role="status"
-      aria-label={caption ?? gt`Loading pull requests`}
+      aria-label={ariaLabel ?? caption ?? gt`Loading pull requests`}
       data-one-panel=""
       data-one-ghost=""
     >

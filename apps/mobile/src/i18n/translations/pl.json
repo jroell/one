@@ -498,7 +498,7 @@
   "3ca50086601d8df1": "Skopiuj ścieżkę",
   "477da4673de3dc5d": "Za dużo elementów kontekstu",
   "b8e9427dcf37abec": "Usuń część kontekstu ze szkicu i spróbuj ponownie.",
-  "d3fb0919525e849b": "This file contains binary data and cannot be shown as text.",
+  "d3fb0919525e849b": "Ten plik zawiera dane binarne i nie można go wyświetlić jako tekstu.",
   "aba618e6a2fb5f83": "Podgląd ograniczony do pierwszego 1 MB obciętego pliku.",
   "2f88c222a37f8bb1": "Stuknij inny wiersz, aby zaznaczyć zakres",
   "96d0a9d0e6ec43e4": [
@@ -15957,5 +15957,7 @@
   "aa0df4eab06f5182": "Litery",
   "76d55f86413808ad": "Tło w kolorze grupy",
   "908656813038aaad": "Usuń ikonę",
-  "b7a6a8d6c37949f6": ["Przenieś ", ["name"], " na inną maszynę"]
+  "b7a6a8d6c37949f6": ["Przenieś ", ["name"], " na inną maszynę"],
+  "18617c48ad63b6fb": "Forkuj z ostatniej odpowiedzi",
+  "b4761d662bed1fc9": "Nie można utworzyć forka z ostatniej odpowiedzi."
 }
