@@ -760,8 +760,13 @@ function answerValueToStrings(value: unknown): ReadonlyArray<string> {
   return [JSON.stringify(value)];
 }
 
-// Granular Full access has no switch for these questions, and `never` would also reject
-// browser and app prompts. Answer only Codex's own tool approvals; leave the model's questions.
+// Documented exception to "do not fake a mode by auto-answering approvals in T3": Codex's
+// granular policy has no switch that auto-allows MCP tool-call approvals. When
+// `tool_call_mcp_elicitation` is off (#41114), Codex sends the approval as a
+// `mcp_tool_call_approval_` question on `item/tool/requestUserInput` instead of an elicitation
+// request, and `never` would also reject browser and app prompts before the client sees them.
+// So answer only Codex's own tool approvals here, as Full access already does for command
+// approvals (#40773) and elicitation requests (#37104); leave the model's questions to the user.
 const CODEX_MCP_TOOL_APPROVAL_QUESTION_PREFIX = "mcp_tool_call_approval_";
 const CODEX_MCP_TOOL_APPROVAL_ALLOW = "Allow";
 
