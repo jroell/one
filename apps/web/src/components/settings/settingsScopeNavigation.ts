@@ -37,7 +37,7 @@ export function redirectSettingsEntry({ location }: { location: ParsedLocation }
   // redirects must too.
   const pathname = location.pathname.replace(/\/+$/, "").toLowerCase();
   if (pathname === "/settings") {
-    throw redirect({ to: "/settings/general", replace: true });
+    throw redirect({ to: "/settings/general", hash: true, replace: true });
   }
   const moved = movedSettingsPath(pathname, location.hash);
   if (moved) throw redirect({ to: moved, search: true, hash: true, replace: true });

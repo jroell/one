@@ -346,12 +346,14 @@ interface PendingDiscoveryItem {
 
 /** The tools this page asks about, named while the server checks which are installed. */
 export function SourceControlPendingSection({
+  id,
   title,
   titleAction,
   headerAction,
   waiting,
   items,
 }: {
+  readonly id?: string | undefined;
   readonly title: ReactNode;
   readonly titleAction?: ReactNode;
   readonly headerAction?: ReactNode;
@@ -361,7 +363,7 @@ export function SourceControlPendingSection({
 }) {
   const gt = useGT();
   return (
-    <SettingsSection title={title} titleAction={titleAction} headerAction={headerAction}>
+    <SettingsSection id={id} title={title} titleAction={titleAction} headerAction={headerAction}>
       {waiting ? (
         <div
           role="status"
@@ -440,7 +442,7 @@ export function prefetchSourceControlDiscovery(environmentId: EnvironmentId): vo
 export function SourceControlSettingsPanel() {
   const searchableSetting = useSearchableSetting();
   const gt = useGT();
-  const { scope, environment, connectedEnvironments } = useSettingsScope();
+  const { scope, environment, connectedEnvironments, configPending } = useSettingsScope();
 
   const environmentId =
     environment?.connection.phase === "connected" ? environment.environmentId : null;
@@ -569,7 +571,7 @@ export function SourceControlSettingsPanel() {
   return (
     <SettingsPageContainer>
       <ProjectDefaultsSettings category="source-control" />
-      {environmentId === null ? (
+      {environmentId === null && !configPending ? (
         <SettingsSection id={searchableSetting("source-control").id} title={gt`Server environment`}>
           <p className="px-4 py-3 text-sm text-muted-foreground">
             <T>
@@ -577,9 +579,10 @@ export function SourceControlSettingsPanel() {
             </T>
           </p>
         </SettingsSection>
-      ) : isInitialScanPending ? (
+      ) : environmentId === null || isInitialScanPending ? (
         <>
           <SourceControlPendingSection
+            id={environmentId === null ? searchableSetting("source-control").id : undefined}
             items={[
               { key: "git", label: gt`Git`, icon: <GitIcon className="size-4.5" aria-hidden /> },
               {
@@ -594,7 +597,7 @@ export function SourceControlSettingsPanel() {
                 {environmentSuffix}
               </>
             }
-            headerAction={scanButton}
+            headerAction={environmentId === null ? undefined : scanButton}
             waiting={
               scanIsSlow ? (
                 <>

@@ -37,6 +37,19 @@ function appearance(scheme: "light" | "dark"): Disposable {
   };
 }
 
+it("adds the shared sprite when the first file icon mounts", async () => {
+  expect(document.querySelector("symbol")).toBeNull();
+
+  await using screen = await render(
+    <PierreEntryIcon pathValue="src/main.ts" kind="file" theme="light" />,
+    { router: false },
+  );
+
+  const href = screen.container.querySelector("svg[data-pierre-icon] use")?.getAttribute("href");
+  expect(href).toMatch(/^#/);
+  expect(document.getElementById(href!.slice(1))?.tagName).toBe("symbol");
+});
+
 it.each(["light", "dark"] as const)(
   "every file and language icon draws in the one muted icon tone, with no colour of its own, in %s",
   async (scheme) => {
