@@ -4,8 +4,10 @@ import { memo } from "react";
 import { ensurePierreIconSprite, resolvePierreIconForEntry } from "../../pierre-icons";
 import { cn } from "~/lib/utils";
 
-// Every icon references the one shared sprite, so it is in the document before any renders.
-ensurePierreIconSprite();
+// Every icon references the one shared sprite. The first icon to mount adds it, before paint.
+function attachPierreIconSprite(node: SVGSVGElement | null) {
+  if (node) ensurePierreIconSprite(node.ownerDocument);
+}
 
 /**
  * A file or folder icon in one bone tone, whatever the language: colour is kept for status, so
@@ -32,6 +34,7 @@ export const PierreEntryIcon = memo(function PierreEntryIcon(props: {
 
   return (
     <svg
+      ref={attachPierreIconSprite}
       aria-hidden="true"
       data-pierre-icon={icon.name}
       data-icon-token={icon.token}

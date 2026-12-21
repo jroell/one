@@ -210,14 +210,12 @@ export function useCommandPaletteThreadItems(input: {
     liveRunThread = runThreadNow;
   });
 
-  const { environments } = useEnvironments();
   const threadItems = cachedThreadActionItems(
     [
       threads,
       projectByKey,
       projectEnvironmentLocationById,
       providerEntryByEnvironmentAndInstanceId,
-      environments,
       activeThread?.environmentId,
       activeThread?.id,
       locale,
@@ -227,7 +225,7 @@ export function useCommandPaletteThreadItems(input: {
         {
           threads,
           locale,
-          ...(environments.length > 1
+          ...(projectEnvironmentLocationById.size > 1
             ? {
                 environmentLabelOf: (thread: (typeof threads)[number]) =>
                   projectEnvironmentLocationById.get(thread.environmentId)?.label ?? null,

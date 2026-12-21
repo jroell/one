@@ -43,14 +43,15 @@ const isShown = (button: HTMLButtonElement) =>
   shown.get(button) ?? button.getClientRects().length > 0;
 
 // The newest marked button that is on screen and enabled; one kept mounted out of sight is skipped.
-const favoriteEditorButton = () =>
-  [...document.querySelectorAll<HTMLButtonElement>(`[${OPEN_FAVORITE_EDITOR_ATTRIBUTE}]`)]
+const favoriteEditorButton = (view: Window = window) =>
+  [...view.document.querySelectorAll<HTMLButtonElement>(`[${OPEN_FAVORITE_EDITOR_ATTRIBUTE}]`)]
     .reverse()
     .find((button) => !button.disabled && isShown(button));
 
-const canPressFavoriteEditorButton = () => favoriteEditorButton() !== undefined;
+const canPressFavoriteEditorButton = (view: Window = window) =>
+  favoriteEditorButton(view) !== undefined;
 
-const pressFavoriteEditorButton = () => favoriteEditorButton()?.click();
+const pressFavoriteEditorButton = (view: Window = window) => favoriteEditorButton(view)?.click();
 
 /**
  * `editor.openFavorite` presses the marked OpenInPicker primary button, so the shortcut opens
@@ -58,20 +59,27 @@ const pressFavoriteEditorButton = () => favoriteEditorButton()?.click();
  * button does the chord reach the project fallback below, for a key and a palette row alike.
  * Capture phase, so a focused terminal does not swallow the chord.
  */
-export function registerOpenFavoriteEditorCommand(): () => void {
+export function registerOpenFavoriteEditorCommand(view: Window = window): () => void {
   const disposeKey = registerCommands(
     {
       "editor.openFavorite": (event) => {
-        if (event.repeat || !canPressFavoriteEditorButton()) return false;
+        if (event.repeat || !canPressFavoriteEditorButton(view)) return false;
         event.preventDefault();
-        pressFavoriteEditorButton();
+        pressFavoriteEditorButton(view);
       },
     },
-    { capture: true },
+    { view, capture: true },
   );
-  const disposeRow = registerCommandHandlers({
-    "editor.openFavorite": { run: pressFavoriteEditorButton, canRun: canPressFavoriteEditorButton },
-  });
+  // Palette rows run in the main window, so only its registration answers them.
+  const disposeRow =
+    view === window
+      ? registerCommandHandlers({
+          "editor.openFavorite": {
+            run: () => pressFavoriteEditorButton(),
+            canRun: () => canPressFavoriteEditorButton(),
+          },
+        })
+      : () => {};
   return () => {
     disposeKey();
     disposeRow();
