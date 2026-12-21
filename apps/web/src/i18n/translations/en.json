@@ -24977,7 +24977,7 @@
   "af82430ae1f4707a": "Show a notification when a machine asks to join. Dismissing or rejecting a request silences new notifications for 24 hours.",
   "01a419e11bbdf6df": "Add machine",
   "db97f5806fa2df30": "Reported name",
-  "39eb42530b90180f": [
+  "27d99341560a520f": [
     "Reported: ",
     {
       "i": 1,
@@ -24988,7 +24988,8 @@
       "i": 2,
       "v": "v"
     },
-    ", One ",
+    ", One",
+    " ",
     {
       "i": 3,
       "v": "v"

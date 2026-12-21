@@ -25368,8 +25368,8 @@
   "af82430ae1f4707a": "Benachrichtigen, wenn eine Maschine beitreten möchte. Wenn du die Benachrichtigung schließt oder die Anfrage ablehnst, erhältst du 24 Stunden lang keine neuen Benachrichtigungen.",
   "01a419e11bbdf6df": "Maschine hinzufügen",
   "db97f5806fa2df30": "Gemeldeter Name",
-  "39eb42530b90180f": [
-    "Reported: ",
+  "27d99341560a520f": [
+    "Gemeldet: ",
     {
       "i": 1,
       "v": "v"
@@ -25379,7 +25379,8 @@
       "i": 2,
       "v": "v"
     },
-    ", One ",
+    ", One",
+    " ",
     {
       "i": 3,
       "v": "v"

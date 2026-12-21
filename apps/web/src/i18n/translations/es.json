@@ -25308,8 +25308,8 @@
   "af82430ae1f4707a": "Recibe una notificación cuando una máquina solicite unirse. Si descartas la notificación o rechazas la solicitud, se silenciarán las notificaciones durante 24 horas.",
   "01a419e11bbdf6df": "Añadir máquina",
   "db97f5806fa2df30": "Nombre declarado",
-  "39eb42530b90180f": [
-    "Reported: ",
+  "27d99341560a520f": [
+    "Informado: ",
     {
       "i": 1,
       "v": "v"
@@ -25319,7 +25319,8 @@
       "i": 2,
       "v": "v"
     },
-    ", One ",
+    ", One",
+    " ",
     {
       "i": 3,
       "v": "v"
