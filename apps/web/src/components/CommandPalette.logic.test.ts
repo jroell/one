@@ -243,7 +243,8 @@ describe("buildThreadActionItems", () => {
         runThread: async () => undefined,
       });
 
-      expect(item?.timestamp).toBe("1m ago");
+      // One builds the label when the row shows (c1d4ec2bbd), so read it through itemTimestamp.
+      expect(item && itemTimestamp(item)).toBe("1m ago");
     } finally {
       vi.useRealTimers();
     }
