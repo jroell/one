@@ -5,6 +5,10 @@ import * as Schema from "effect/Schema";
 import { useGT } from "gt-react";
 
 import { ProviderSettingsPanel } from "../components/settings/ProviderSettingsPanel";
+import {
+  SettingsLoadingNotice,
+  SettingsPageContainer,
+} from "../components/settings/settingsLayout";
 import { useSettingsScope } from "../components/settings/SettingsScopeContext";
 import { useProviderInstanceRoute } from "../components/settings/useProviderInstanceRoute";
 
@@ -13,8 +17,15 @@ const decodeProviderInstanceId = Schema.decodeUnknownOption(ProviderInstanceId);
 
 function SettingsProvidersRoute() {
   const { instanceId, onSelectInstance, returnFocusRow } = useProviderInstanceRoute();
-  const { environment, scope } = useSettingsScope();
+  const { environment, scope, configPending } = useSettingsScope();
   const gt = useGT();
+  if (!environment && configPending) {
+    return (
+      <SettingsPageContainer>
+        <SettingsLoadingNotice />
+      </SettingsPageContainer>
+    );
+  }
   if (!environment) {
     return (
       <p className="p-8 text-sm text-muted-foreground">

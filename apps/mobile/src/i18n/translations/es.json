@@ -2395,12 +2395,6 @@
   "db330a304b3c7a17": "Sin conexión",
   "f642a2c310cf519a": "Borrada.",
   "cb3de01825167957": "No se pudo borrar la caché.",
-  "bb9c3e90a29d5145": "Este dispositivo guarda en caché la lista de hilos de cada entorno, los hilos abiertos y la configuración del servidor en el directorio de caché de la app para que los hilos se muestren antes de cargarse. Al borrarla se mantienen tus entornos, sesiones y ajustes; la caché se volverá a llenar mientras usas la app. Android también puede borrarla cuando quede poco almacenamiento.",
-  "fc4c03fcf791c13d": [
-    "Este dispositivo guarda en caché la lista de hilos de cada entorno, los hilos abiertos y la configuración del servidor en ",
-    ["path"],
-    " para que los hilos se muestren antes de cargarse. Borrarla conserva tus entornos, inicios de sesión y ajustes; la caché se vuelve a llenar mientras usas la app. iOS también puede borrarla cuando queda poco almacenamiento."
-  ],
   "d08ab04f7b784240": "Entornos en caché",
   "544ce45e6b104f54": "No hay entornos en caché.",
   "1ad69e8ba2851141": ["Borrar ", ["environment"]],
@@ -12831,7 +12825,7 @@
   "7a9aecbb0df4bf6b": ["Mover ", ["item"], " a ", ["line"]],
   "2c1b72057929c0eb": ["Quitar ", ["item"]],
   "fcb9ef646dba3b14": "Los ajustes de Labs pertenecen a un entorno. Añade uno para probarlos.",
-  "186d9736a03ce618": "Los agentes acceden a los servidores MCP HTTP a través de One, que inicia sesión en ellos y mantiene la sesión fuera de la configuración del agente. Los servidores con sesión iniciada en otro lugar vuelven a iniciarla aquí. Los hilos abiertos cambian cuando su agente se reinicia.",
+  "f3d92afbc3190236": "One gestiona el inicio de sesión en servidores MCP HTTP. Si iniciaste sesión en otro lugar, vuelve a hacerlo aquí. Una vez que One conoce las herramientas, Claude inicia los servidores de comandos al usarlos por primera vez. Para iniciar un servidor en cada sesión, ve a Configuración → Herramientas. Los cambios se aplican al reiniciar el agente.",
   "9f93cd2411723c4a": "Mantén pulsado un hilo. Elige «Más» → «Añadir al grupo» o, si ya está agrupado, «Más» → «Grupo». Las bifurcaciones y los hilos iniciados por el agente se añaden automáticamente. Los subagentes quedan aparte.",
   "3842b7c563d94e76": "Mantén pulsado un hilo. En «Más» y luego «Organizar» si aparece, elige «Añadir al grupo» o «Mover al grupo». Las bifurcaciones y los hilos iniciados por el agente se añaden automáticamente. Los subagentes quedan aparte.",
   "102f9f4f290734c2": "Los agentes no envían comentarios a los responsables de One.",
@@ -14753,7 +14747,6 @@
   "81db114dcfa23e26": "Comentarios de agentes",
   "84629ebbe25ce4a5": ["Comentarios de agentes · ", ["label"]],
   "889c35cc22f62748": "Pasarela MCP",
-  "4674823505f89562": "Los agentes acceden a los servidores MCP HTTP a través de T3 Code, que inicia sesión en ellos y mantiene la sesión fuera de la configuración del agente. Los servidores con sesión iniciada en otro lugar vuelven a iniciarla aquí. Los hilos abiertos cambian cuando su agente se reinicia.",
   "6c58d7f5133ae3a8": "Empezar desde un ejemplo",
   "ab8c13ed56c1c28b": "Sugerir el siguiente prompt",
   "8c876bf61f962449": "Muestra un mensaje siguiente previsto en el cuadro de mensaje vacío tras un turno, en los proveedores que lo admiten. Tab lo usa en la web y el escritorio, y Espacio en el móvil. Cada uno es una solicitud extra en caché de tu plan. Los hilos abiertos pueden necesitar reiniciarse para aplicar un cambio.",
@@ -14822,7 +14815,6 @@
   "599789f783e8fee1": "Sin inicio de sesión",
   "c81395b5770debd2": "No necesita iniciar sesión. Todos los agentes de este proyecto lo reciben.",
   "9eac33b5dfe37339": "No necesita iniciar sesión. Todos los agentes lo reciben.",
-  "df44fd2648fe2216": "Se ejecuta en esta máquina; los agentes lo inician ellos mismos.",
   "24a8928b5ea2e07b": "HTTP sin cifrar a otra máquina; One no le enviará un inicio de sesión.",
   "87f474254f5564fe": "Desactivado en la configuración.",
   "d6064ab3de2ceb9b": "¿Olvidar este intento de envío?",
@@ -14994,5 +14986,70 @@
   "3a213909e52af774": "Cada 6 horas",
   "6cb54d08789d796f": "Vigilar pruebas inestables",
   "0b56144cfba079e9": "Vuelve a ejecutar la suite inestable e informa de las pruebas que fallaron dos veces.",
-  "69b9a667f6add019": ["Referencia en ", ["source"]]
+  "69b9a667f6add019": ["Referencia en ", ["source"]],
+  "9e2624f11f648c4c": "Este dispositivo guarda en caché la lista de hilos de cada entorno, los hilos abiertos, sus imágenes y la configuración del servidor en el directorio de caché de la app para que los hilos se muestren antes de cargarse. Al borrarla se mantienen tus entornos, sesiones y ajustes; la caché se volverá a llenar mientras usas la app. Android también puede borrarla cuando quede poco almacenamiento.",
+  "e82d9cb4f8739fb0": [
+    "Este dispositivo guarda en caché la lista de hilos de cada entorno, los hilos abiertos, sus imágenes y la configuración del servidor en ",
+    ["path"],
+    " para que los hilos se muestren antes de cargarse. Borrarla conserva tus entornos, inicios de sesión y ajustes; la caché se vuelve a llenar mientras usas la app. iOS también puede borrarla cuando queda poco almacenamiento."
+  ],
+  "26cd67453faa971d": "T3 Code gestiona el inicio de sesión en servidores MCP HTTP. Si iniciaste sesión en otro lugar, vuelve a hacerlo aquí. Una vez que T3 Code conoce las herramientas, Claude inicia los servidores de comandos al usarlos por primera vez. Para iniciar un servidor en cada sesión, ve a Configuración → Herramientas. Los cambios se aplican al reiniciar el agente.",
+  "500ee9f256ddaf2f": "Certificado no confiable",
+  "8c1b1ec0597da323": "One no pudo verificar el certificado TLS del servidor MCP al comprobar las opciones de inicio de sesión. Si usas una autoridad de certificación privada, asigna la ruta de su archivo PEM a NODE_EXTRA_CA_CERTS y reinicia el servidor de One.",
+  "ad480c858a398334": "Se ejecuta en esta máquina.",
+  "2aabcddd7a2b2a6b": [
+    "'",
+    ["name"],
+    "' supera el límite de adjuntos de ",
+    ["limit"],
+    " MB a través de T3 Connect. Conéctate por LAN o Tailscale para adjuntar archivos de hasta ",
+    ["directLimit"],
+    " GB."
+  ],
+  "41bbc658cf19dbe0": [
+    "'",
+    ["name"],
+    "' supera el límite de adjuntos de ",
+    ["limit"],
+    " MB en esta conexión. Conéctate por LAN o Tailscale para adjuntar archivos de hasta ",
+    ["directLimit"],
+    " GB."
+  ],
+  "8d7d4c2cb1e435e6": ["Reintentando con el proveedor (", ["progress"], ")"],
+  "263afa19a3ef31de": [
+    [
+      "attempt",
+      "plural",
+      {
+        "one": ["El proveedor se recuperó (", ["progress"], " reintento)"],
+        "other": ["El proveedor se recuperó (", ["progress"], " reintentos)"]
+      }
+    ]
+  ],
+  "52d574b7f1eaf3ce": [
+    [
+      "attempt",
+      "plural",
+      {
+        "one": ["Límite de uso alcanzado tras ", ["progress"], " reintento"],
+        "other": ["Límite de uso alcanzado tras ", ["progress"], " reintentos"]
+      }
+    ]
+  ],
+  "a0b431fe56ba143a": [
+    [
+      "attempt",
+      "plural",
+      {
+        "one": ["Error del proveedor tras ", ["progress"], " reintento"],
+        "other": ["Error del proveedor tras ", ["progress"], " reintentos"]
+      }
+    ]
+  ],
+  "aa136a6a72e0aa8b": ["Se detuvieron los reintentos con el proveedor (", ["progress"], ")"],
+  "e30ed48a0b98a0ca": ["Reintentando en ", ["delay"], " ms."],
+  "6a566abbb26c0730": ["Reintentando en ", ["delay"], " s."],
+  "9e0d01a5e08c6f0a": "Esta línea es demasiado larga para los lectores de pantalla. Desactiva el ajuste de línea para leerla.",
+  "01bec54f937f8e44": "Buscando usuarios...",
+  "737cf82c622fa96f": "Iniciar con cada sesión de Claude"
 }

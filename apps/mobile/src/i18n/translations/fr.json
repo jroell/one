@@ -2408,12 +2408,6 @@
   "db330a304b3c7a17": "Non connecté",
   "f642a2c310cf519a": "Vidé.",
   "cb3de01825167957": "Impossible de vider le cache.",
-  "bb9c3e90a29d5145": "This device caches each environment's thread list, opened threads and server config in the app cache directory so threads paint before they load. Clearing it keeps your environments, sign-ins and settings; the cache refills as you use the app. Android may also clear it when storage runs low.",
-  "fc4c03fcf791c13d": [
-    "Cet appareil met en cache la liste des fils de chaque environnement, les fils ouverts et la configuration du serveur sous ",
-    ["path"],
-    " pour afficher les fils avant leur chargement. Le vider conserve vos environnements, connexions et paramètres ; le cache se remplit à nouveau à mesure que vous utilisez l’app. iOS peut aussi le vider quand l’espace de stockage se fait rare."
-  ],
   "d08ab04f7b784240": "Environnements en cache",
   "544ce45e6b104f54": "Aucun environnement en cache.",
   "1ad69e8ba2851141": ["Vider ", ["environment"]],
@@ -12881,7 +12875,7 @@
   "7a9aecbb0df4bf6b": ["Déplacer ", ["item"], " vers ", ["line"]],
   "2c1b72057929c0eb": ["Retirer ", ["item"]],
   "fcb9ef646dba3b14": "Les réglages Labs appartiennent à un environnement. Ajoutez-en un pour les essayer.",
-  "186d9736a03ce618": "Les agents accèdent aux serveurs MCP HTTP via One, qui s'y connecte et garde la connexion hors de la configuration de l'agent. Les serveurs connectés ailleurs se reconnectent ici. Les fils ouverts basculent au redémarrage de leur agent.",
+  "f3d92afbc3190236": "One gère la connexion aux serveurs MCP HTTP. Si vous vous êtes connecté ailleurs, reconnectez-vous ici. Dès que One connaît les outils, Claude démarre les serveurs de commandes à la première utilisation. Pour démarrer un serveur à chaque session, ouvrez Paramètres → Outils. Les changements prennent effet au redémarrage de l’agent.",
   "9f93cd2411723c4a": "Appuyez longuement sur un fil. Choisissez « Plus » → « Ajouter au groupe » ou, s’il est déjà groupé, « Plus » → « Groupe ». Les forks et les fils lancés par l’agent rejoignent automatiquement le groupe. Les sous-agents restent à part.",
   "3842b7c563d94e76": "Appuyez longuement sur un fil. Dans « Plus » puis « Organiser » si présent, choisissez « Ajouter au groupe » ou « Déplacer vers le groupe ». Les forks et les fils lancés par l’agent rejoignent automatiquement le groupe. Les sous-agents restent à part.",
   "102f9f4f290734c2": "Les agents n’envoient aucun retour aux mainteneurs de One.",
@@ -14806,7 +14800,6 @@
   "81db114dcfa23e26": "Retours des agents",
   "84629ebbe25ce4a5": ["Retours des agents · ", ["label"]],
   "889c35cc22f62748": "Passerelle MCP",
-  "4674823505f89562": "Les agents accèdent aux serveurs MCP HTTP via T3 Code, qui s'y connecte et garde la connexion hors de la configuration de l'agent. Les serveurs connectés ailleurs se reconnectent ici. Les fils ouverts basculent au redémarrage de leur agent.",
   "6c58d7f5133ae3a8": "Partir d’un exemple",
   "ab8c13ed56c1c28b": "Suggérer le prochain prompt",
   "8c876bf61f962449": "Affiche un prochain message suggéré dans la zone de saisie vide après un tour, pour les fournisseurs qui le prennent en charge. Tab l’utilise sur le web et le bureau, Espace sur mobile. Chaque suggestion est une requête en cache supplémentaire sur votre forfait. Les fils ouverts peuvent nécessiter un redémarrage pour appliquer un changement.",
@@ -14875,7 +14868,6 @@
   "599789f783e8fee1": "Sans connexion",
   "c81395b5770debd2": "Aucune connexion requise. Chaque agent de ce projet le reçoit.",
   "9eac33b5dfe37339": "Aucune connexion requise. Chaque agent le reçoit.",
-  "df44fd2648fe2216": "S'exécute sur cette machine ; les agents le lancent eux-mêmes.",
   "24a8928b5ea2e07b": "HTTP non chiffré vers une autre machine ; One n'y enverra pas de connexion.",
   "87f474254f5564fe": "Désactivé dans les paramètres.",
   "d6064ab3de2ceb9b": "Oublier cette tentative d’envoi ?",
@@ -15047,5 +15039,70 @@
   "3a213909e52af774": "Toutes les 6 heures",
   "6cb54d08789d796f": "Surveiller les tests instables",
   "0b56144cfba079e9": "Relancer la suite instable et signaler les tests qui ont échoué deux fois.",
-  "69b9a667f6add019": ["Référence dans ", ["source"]]
+  "69b9a667f6add019": ["Référence dans ", ["source"]],
+  "9e2624f11f648c4c": "Cet appareil met en cache la liste des fils de chaque environnement, les fils ouverts, leurs images et la configuration du serveur dans le répertoire de cache de l’app pour afficher les fils avant leur chargement. Le vider conserve vos environnements, connexions et paramètres ; le cache se remplit à nouveau à mesure que vous utilisez l’app. Android peut aussi le vider quand l’espace de stockage se fait rare.",
+  "e82d9cb4f8739fb0": [
+    "Cet appareil met en cache la liste des fils de chaque environnement, les fils ouverts, leurs images et la configuration du serveur sous ",
+    ["path"],
+    " pour afficher les fils avant leur chargement. Le vider conserve vos environnements, connexions et paramètres ; le cache se remplit à nouveau à mesure que vous utilisez l’app. iOS peut aussi le vider quand l’espace de stockage se fait rare."
+  ],
+  "26cd67453faa971d": "T3 Code gère la connexion aux serveurs MCP HTTP. Si vous vous êtes connecté ailleurs, reconnectez-vous ici. Dès que T3 Code connaît les outils, Claude démarre les serveurs de commandes à la première utilisation. Pour démarrer un serveur à chaque session, ouvrez Paramètres → Outils. Les changements prennent effet au redémarrage de l’agent.",
+  "500ee9f256ddaf2f": "Certificat non approuvé",
+  "8c1b1ec0597da323": "One n'a pas pu vérifier le certificat TLS du serveur MCP lors de la vérification des options de connexion. Si vous utilisez une autorité de certification privée, définissez NODE_EXTRA_CA_CERTS sur le chemin de son fichier PEM et redémarrez le serveur One.",
+  "ad480c858a398334": "S’exécute sur cette machine.",
+  "2aabcddd7a2b2a6b": [
+    "« ",
+    ["name"],
+    " » dépasse la limite de ",
+    ["limit"],
+    " Mo par pièce jointe via T3 Connect. Connectez-vous via le réseau local ou Tailscale pour joindre des fichiers jusqu’à ",
+    ["directLimit"],
+    " Go."
+  ],
+  "41bbc658cf19dbe0": [
+    "« ",
+    ["name"],
+    " » dépasse la limite de ",
+    ["limit"],
+    " Mo par pièce jointe sur cette connexion. Connectez-vous via le réseau local ou Tailscale pour joindre des fichiers jusqu’à ",
+    ["directLimit"],
+    " Go."
+  ],
+  "8d7d4c2cb1e435e6": ["Nouvelle tentative auprès du fournisseur (", ["progress"], ")"],
+  "263afa19a3ef31de": [
+    [
+      "attempt",
+      "plural",
+      {
+        "one": ["Fournisseur rétabli (", ["progress"], " tentative)"],
+        "other": ["Fournisseur rétabli (", ["progress"], " tentatives)"]
+      }
+    ]
+  ],
+  "52d574b7f1eaf3ce": [
+    [
+      "attempt",
+      "plural",
+      {
+        "one": ["Limite d’utilisation atteinte après ", ["progress"], " tentative"],
+        "other": ["Limite d’utilisation atteinte après ", ["progress"], " tentatives"]
+      }
+    ]
+  ],
+  "a0b431fe56ba143a": [
+    [
+      "attempt",
+      "plural",
+      {
+        "one": ["Erreur du fournisseur après ", ["progress"], " tentative"],
+        "other": ["Erreur du fournisseur après ", ["progress"], " tentatives"]
+      }
+    ]
+  ],
+  "aa136a6a72e0aa8b": ["Nouvelles tentatives auprès du fournisseur arrêtées (", ["progress"], ")"],
+  "e30ed48a0b98a0ca": ["Nouvelle tentative dans ", ["delay"], " ms."],
+  "6a566abbb26c0730": ["Nouvelle tentative dans ", ["delay"], " s."],
+  "9e0d01a5e08c6f0a": "Cette ligne est trop longue pour les lecteurs d’écran. Désactivez le retour à la ligne pour la lire.",
+  "01bec54f937f8e44": "Recherche d’utilisateurs...",
+  "737cf82c622fa96f": "Démarrer à chaque session Claude"
 }

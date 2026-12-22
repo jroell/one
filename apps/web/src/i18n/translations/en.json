@@ -6109,36 +6109,6 @@
   "6201064c845571c1": "Reconnect to the environment and try again.",
   "973ddef4f49f2163": "Device",
   "8d7d4c2cb1e435e6": ["Retrying provider (", ["progress"], ")"],
-  "bbcaa620cee86923": [
-    [
-      "attempt",
-      "plural",
-      {
-        "one": ["Provider recovered (", ["progress"], " retries)"],
-        "other": ["Provider recovered (", ["progress"], " retries)"]
-      }
-    ]
-  ],
-  "4eabca0c205a03e4": [
-    [
-      "attempt",
-      "plural",
-      {
-        "one": ["Usage limit reached after ", ["progress"], " retries"],
-        "other": ["Usage limit reached after ", ["progress"], " retries"]
-      }
-    ]
-  ],
-  "16c4ec04bb4ced1f": [
-    [
-      "attempt",
-      "plural",
-      {
-        "one": ["Provider error after ", ["progress"], " retries"],
-        "other": ["Provider error after ", ["progress"], " retries"]
-      }
-    ]
-  ],
   "aa136a6a72e0aa8b": ["Provider retry stopped (", ["progress"], ")"],
   "e30ed48a0b98a0ca": ["Retrying in ", ["delay"], "ms."],
   "6a566abbb26c0730": ["Retrying in ", ["delay"], "s."],
@@ -13438,7 +13408,6 @@
   "72676bb6ee0259c2": "State",
   "b41dac24853bef0c": "Involvement",
   "b80b9f86f2172c46": "All projects",
-  "5bcb1854d06fdb27": [["hidden"], " hidden"],
   "e339f34bb2e4ad66": "Any",
   "2b234896c0ffea22": [
     [
@@ -17278,7 +17247,6 @@
   "8eb707d9834e4ba3": ["Reachable at ", ["url"]],
   "ceb45e2895196b36": ["Exposed on all interfaces. Pairing links use ", ["host"], "."],
   "366db3049be070cc": "Exposed on all interfaces.",
-  "e296d3b314d1ec4c": "Limited to this machine.",
   "792ac45bbfe850bd": "This connection cannot view or change network exposure.",
   "95fdc73f6ac30759": "Remote access is already configured. Change network exposure where the server starts.",
   "1e4d5e6ebf87d535": "Only this computer can connect. To let other devices connect, run t3 up --lan where the server starts.",
@@ -18341,7 +18309,7 @@
   "b02798098387a77e": "Skipped runs kept",
   "bb45f1f3e73b1a88": "Mixed",
   "bfe8496c33b2169d": "Background compaction",
-  "186d9736a03ce618": "Agents reach HTTP MCP servers through One, which signs them in and keeps the sign-in out of the agent's config. Servers signed in elsewhere sign in again here. Open threads switch over when their agent restarts.",
+  "f3d92afbc3190236": "One handles HTTP MCP sign-in. Sign in again here if you signed in elsewhere. Once One knows the tools, Claude starts command servers on first use. To start a server every session, use Settings → Tools. Changes apply when the agent restarts.",
   "889c35cc22f62748": "MCP gateway",
   "a9a30551ce8c448f": "Simlock device hosts",
   "b78ba8c598bb070f": "On a Mac, make new worktrees from a cached checkout instead of writing every file. Git’s normal checkout is used when that is not possible. Turning this off deletes the cache.",
@@ -21738,7 +21706,6 @@
   "f32721eb9465ffc3": "Uses the headers set here. Every agent gets it.",
   "599789f783e8fee1": "No sign-in",
   "9eac33b5dfe37339": "Needs no sign-in. Every agent gets it.",
-  "df44fd2648fe2216": "Runs on this machine; agents start it themselves.",
   "24a8928b5ea2e07b": "Plain HTTP to another machine; One won't send it a sign-in.",
   "87f474254f5564fe": "Turned off in settings.",
   "d7bf7c4fdd617190": "Checking your MCP servers…",
@@ -22164,6 +22131,7 @@
   "5e44213d3518a6cd": "beta group related threads sidebar machines add to group move to group organize by topic projects forks subagents",
   "43eeee8c6cc810b8": "beta boring sidebar folder rows multiline branch pull request details",
   "0419a86dcbff1088": "beta popout pop out detach floating standalone thread window",
+  "3b2d9ef9d4799c03": "Opening threads",
   "87826b0c9c56666e": "hide tool calls commands edits searches work log activity quiet chat zen final answers only",
   "462456781d898293": "Chat reading font",
   "0d71d3872a3a8d33": "serif sans typeface font answers reading text book",
@@ -24825,7 +24793,6 @@
   ],
   "08e4f118ba567126": "Waiting to retry",
   "d081e3732b61a373": "Add a key or password, kept out of chat",
-  "ddadb39f4b251309": [["count"], "+ files"],
   "652e3e4292197762": "Only when a thread needs you",
   "80a5a5cada75eaa6": "Approvals, questions and failures. Finished turns stay quiet.",
   "0aa70bdc67e51816": "notification sound quiet completion finished approval input failure",
@@ -24994,5 +24961,94 @@
       "i": 3,
       "v": "v"
     }
-  ]
+  ],
+  "2aabcddd7a2b2a6b": [
+    "'",
+    ["name"],
+    "' exceeds the ",
+    ["limit"],
+    " MB attachment limit over T3 Connect. Connect over LAN or Tailscale to attach files up to ",
+    ["directLimit"],
+    " GB."
+  ],
+  "41bbc658cf19dbe0": [
+    "'",
+    ["name"],
+    "' exceeds the ",
+    ["limit"],
+    " MB attachment limit on this connection. Connect over LAN or Tailscale to attach files up to ",
+    ["directLimit"],
+    " GB."
+  ],
+  "24d9cbd49d4a3685": "The connection dropped before this finished.",
+  "263afa19a3ef31de": [
+    [
+      "attempt",
+      "plural",
+      {
+        "one": ["Provider recovered (", ["progress"], " retry)"],
+        "other": ["Provider recovered (", ["progress"], " retries)"]
+      }
+    ]
+  ],
+  "52d574b7f1eaf3ce": [
+    [
+      "attempt",
+      "plural",
+      {
+        "one": ["Usage limit reached after ", ["progress"], " retry"],
+        "other": ["Usage limit reached after ", ["progress"], " retries"]
+      }
+    ]
+  ],
+  "a0b431fe56ba143a": [
+    [
+      "attempt",
+      "plural",
+      {
+        "one": ["Provider error after ", ["progress"], " retry"],
+        "other": ["Provider error after ", ["progress"], " retries"]
+      }
+    ]
+  ],
+  "4c0c891c91aca1dd": "Could not mark thread unread",
+  "9e0d01a5e08c6f0a": "This line is too long for screen readers. Disable line wrapping to read it.",
+  "09f1f528b665c4e2": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["[blob: ", ["count"], " byte]"],
+        "other": ["[blob: ", ["count"], " bytes]"]
+      }
+    ]
+  ],
+  "f05f9e7ce750bfdf": [
+    ["path"],
+    " changed on disk while you were editing. Open it again to choose which version to keep."
+  ],
+  "eeb78eea8e8a26a5": [
+    [
+      "hidden",
+      "plural",
+      {
+        "other": [["hidden"], " hidden"]
+      }
+    ]
+  ],
+  "4b385e7de73cb88a": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], "+ files"],
+        "other": [["count"], "+ files"]
+      }
+    ]
+  ],
+  "f81210ecb91f54fd": "Only this machine can connect, plus your own devices when T3 Connect is on.",
+  "e3dc3aec2178d44a": "Start with every Claude session",
+  "500ee9f256ddaf2f": "Untrusted certificate",
+  "8c1b1ec0597da323": "One couldn't verify the MCP server's TLS certificate when checking for sign-in. If you use a private CA, set NODE_EXTRA_CA_CERTS to its PEM file and restart the One server.",
+  "ad480c858a398334": "Runs on this machine."
 }

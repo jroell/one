@@ -46,10 +46,10 @@ function AutocompleteInput({
       <AutocompletePrimitive.Input
         className={cn(
           startAddon &&
-            "data-[size=sm]:*:data-[slot=autocomplete-input]:ps-[calc(--spacing(7.5)-1px)] *:data-[slot=autocomplete-input]:ps-[calc(--spacing(8.5)-1px)] sm:data-[size=sm]:*:data-[slot=autocomplete-input]:ps-[calc(--spacing(7)-1px)] sm:*:data-[slot=autocomplete-input]:ps-[calc(--spacing(8)-1px)]",
+            "data-[size=sm]:*:data-[slot=autocomplete-input]:pl-[calc(--spacing(7.5)-1px)] *:data-[slot=autocomplete-input]:pl-[calc(--spacing(8.5)-1px)] sm:data-[size=sm]:*:data-[slot=autocomplete-input]:pl-[calc(--spacing(7)-1px)] sm:*:data-[slot=autocomplete-input]:pl-[calc(--spacing(8)-1px)]",
           sizeValue === "sm"
-            ? "*:data-[slot=autocomplete-input]:pe-[var(--autocomplete-pe,calc(var(--spacing)*2.5_-_1px))]"
-            : "*:data-[slot=autocomplete-input]:pe-[var(--autocomplete-pe,calc(var(--spacing)*3_-_1px))]",
+            ? "*:data-[slot=autocomplete-input]:pr-[var(--autocomplete-pe,calc(var(--spacing)*2.5_-_1px))]"
+            : "*:data-[slot=autocomplete-input]:pr-[var(--autocomplete-pe,calc(var(--spacing)*3_-_1px))]",
           className,
         )}
         data-slot="autocomplete-input"

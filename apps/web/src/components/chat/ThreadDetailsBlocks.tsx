@@ -178,8 +178,8 @@ export function ThreadDetailsBlocks(props: {
                 // later unit shows, unless the next one shows without one. Each :has() stays on the
                 // unit itself, so a change restyles only that unit.
                 className={cn(
-                  "border-border/65 not-has-[[data-thread-details-block]:not(:empty)]:hidden",
-                  "[&:has(~[data-thread-details-unit]_[data-thread-details-block]:not(:empty)):not(:has(+[data-thread-details-no-divider]_[data-thread-details-block]:not(:empty)))]:border-b",
+                  "border-border/65 not-has-[[data-thread-details-block]>*]:hidden",
+                  "[&:has(~[data-thread-details-unit]_[data-thread-details-block]>*):not(:has(+[data-thread-details-no-divider]_[data-thread-details-block]>*))]:border-b",
                 )}
               >
                 {group === null ? (

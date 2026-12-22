@@ -359,7 +359,7 @@ export function ThreadDetailsPanel(props: ThreadDetailsPanelProps) {
         };
         return (
           <>
-            <div className="has-[[data-thread-details-block]:not(:empty)]:[--details-refill-display:none]">
+            <div className="has-[[data-thread-details-block]>*]:[--details-refill-display:none]">
               <ThreadDetailsBlocks order={order} blocks={blocks} density={density} />
 
               {/* Shown only when no section above has content, so an emptied card can be refilled. */}
