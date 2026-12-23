@@ -2,43 +2,24 @@
   "8bf800c8d3a170be": "One kunde inte starta",
   "eb7a98801da6a8d7": "Den här T3-hemkatalogen är inte tillgänglig",
   "a296e790f9a214aa": ["Byt till ", ["requestedApp"], "?"],
-  "0ce4afa127b42905": [
-    "Vid bytet stängs ",
-    ["runningApp"],
-    ". Kommandon i lokala terminaler stoppas, och agenter som körs kan avbrytas."
-  ],
+  "0ce4afa127b42905": ["Vid bytet stängs ", ["runningApp"], ". Kommandon i lokala terminaler stoppas, och agenter som körs kan avbrytas."],
   "ca6445ddae9080f7": ["Byt till ", ["requestedApp"]],
   "744985ab3a0d1e4e": "Avbryt",
   "a1f25b9eb19f653d": ["Det går inte att byta till ", ["requestedApp"]],
   "e596d72661bcd5cc": "Kontrollera att appen fortfarande är installerad och att du har behörighet att öppna den.",
-  "bc6141a0927f0417": [
-    "Efter det här meddelandet stängs ",
-    ["runningApp"],
-    ". Öppna ",
-    ["requestedApp"],
-    " själv för att fortsätta."
-  ],
+  "bc6141a0927f0417": ["Efter det här meddelandet stängs ", ["runningApp"], ". Öppna ", ["requestedApp"], " själv för att fortsätta."],
   "69f450341c233680": "Ange rotadressen till en aktiv One-utvecklingsserver på den här enheten, i ditt lokala nätverk eller i ditt tailnet.",
   "be9c862bf6362cf6": "Ange hela sökvägen till en byggmapp med index.html.",
   "2fcf62b16083c240": "Det gick inte att spara valet av gränssnitt",
   "e65bbe9fcd576a10": "OK",
   "0d4569fb5cff90e0": "Söker efter en nyare version…",
-  "be924a534cb8ecc5": [
-    "Version ",
-    ["version"],
-    " är tillgänglig. Den kan innehålla en korrigering."
-  ],
+  "be924a534cb8ecc5": ["Version ", ["version"], " är tillgänglig. Den kan innehålla en korrigering."],
   "72dea87608e4858d": ["Uppdatera till ", ["version"]],
   "542df728e6d87def": "Sök efter uppdateringar på versionssidan.",
   "c53bda742e62e95f": "Öppna versioner",
   "d0dfc4a6c771e9b7": "Din organisations hanterade policy stoppade One från att starta. Skicka uppgifterna nedan till din IT-administratör.",
   "4b99117c06a10209": ["Version ", ["version"], ". Loggar: ", ["logDir"]],
-  "68cdd98e06a91720": [
-    "Version ",
-    ["version"],
-    ". One försöker igen i bakgrunden. Loggar: ",
-    ["logDir"]
-  ],
+  "68cdd98e06a91720": ["Version ", ["version"], ". One försöker igen i bakgrunden. Loggar: ", ["logDir"]],
   "ac0eb4313b3bb78b": "One kunde inte starta",
   "2a1bb6d6e945a5e9": "Kopiera detaljer",
   "36376190a4b2e0fa": "Avsluta",
@@ -54,26 +35,8 @@
     ["flag"],
     "` till varje kommando. Öppna sedan One igen. Du kan också ange en separat T3CODE_HOME och parkoppla med servern som körs."
   ],
-  "34cd0347f84c09eb": [
-    "Ones bakgrundstjänst använder den här T3-hemkatalogen (PID ",
-    ["pid"],
-    ", port ",
-    ["port"],
-    ", version ",
-    ["version"],
-    "). Stoppa den med `",
-    ["command"],
-    "` och öppna One igen. Du kan också ange en separat T3CODE_HOME och parkoppla med servern som körs."
-  ],
-  "b74beded5f5d4d0d": [
-    "Ones bakgrundstjänst använder den här T3-hemkatalogen (PID ",
-    ["pid"],
-    ", port ",
-    ["port"],
-    "). Stoppa den med `",
-    ["command"],
-    "` och öppna One igen. Du kan också ange en separat T3CODE_HOME och parkoppla med servern som körs."
-  ],
+  "34cd0347f84c09eb": ["Ones bakgrundstjänst använder den här T3-hemkatalogen (PID ", ["pid"], ", port ", ["port"], ", version ", ["version"], "). Stoppa den med `", ["command"], "` och öppna One igen. Du kan också ange en separat T3CODE_HOME och parkoppla med servern som körs."],
+  "b74beded5f5d4d0d": ["Ones bakgrundstjänst använder den här T3-hemkatalogen (PID ", ["pid"], ", port ", ["port"], "). Stoppa den med `", ["command"], "` och öppna One igen. Du kan också ange en separat T3CODE_HOME och parkoppla med servern som körs."],
   "5d221069b3c18140": [
     "En annan One-server (till exempel `t3 serve`, eller en som startats över SSH) använder den här T3-hemmappen (PID ",
     ["pid"],
@@ -134,11 +97,7 @@
   "936b24e87270b744": "Nightly",
   "e0b83984bb26f730": "Stable",
   "401d077e95c45668": "Du har den senaste versionen!",
-  "01ab3ecc002af8b6": [
-    "One ",
-    ["version"],
-    " är för närvarande den senaste tillgängliga versionen."
-  ],
+  "01ab3ecc002af8b6": ["One ", ["version"], " är för närvarande den senaste tillgängliga versionen."],
   "bc180ba81f137d59": "Uppdatering tillgänglig",
   "1f93ea68e65a357b": "En ny version av One finns tillgänglig.",
   "ee310a1cabdbc4f6": ["One ", ["version"], " finns tillgänglig."],
@@ -155,17 +114,7 @@
   "2a756fa33474e953": "Starta om",
   "ff98238d55935e08": "Sökningen efter uppdateringar misslyckades",
   "fd5639b545281ae6": "Kunde inte söka efter uppdateringar.",
-  "e370358afa225f8f": [
-    "Den här ",
-    ["build"],
-    "-versionen kan inte uppdatera sig själv från spåret ",
-    ["saved"],
-    ". Byt tillbaka uppdateringsspåret till ",
-    ["build"],
-    ", eller använd Granska bredvid Uppdateringsspår för att försöka byta till ",
-    ["saved"],
-    " igen."
-  ],
+  "e370358afa225f8f": ["Den här ", ["build"], "-versionen kan inte uppdatera sig själv från spåret ", ["saved"], ". Byt tillbaka uppdateringsspåret till ", ["build"], ", eller använd Granska bredvid Uppdateringsspår för att försöka byta till ", ["saved"], " igen."],
   "1f5f812f6dfbddce": "Ett okänt fel inträffade. Försök igen senare.",
   "21f3082feec7a4a3": "Uppdateringar är inte tillgängliga",
   "f50c240922fc42a6": "Automatiska uppdateringar är inte tillgängliga just nu.",

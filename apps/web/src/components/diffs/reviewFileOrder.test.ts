@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
 
-import { diffFileTreePositions } from "@t3tools/client-runtime/diff-file-order";
-
+import { diffFileTreePositions } from "./diffFileTree.logic";
 import { compareReviewFiles } from "./reviewFileOrder";
 
 const order = (files: ReadonlyArray<{ path: string; binary?: boolean }>) =>

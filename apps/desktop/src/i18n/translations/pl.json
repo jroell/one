@@ -2,22 +2,12 @@
   "8bf800c8d3a170be": "Nie udało się uruchomić One",
   "eb7a98801da6a8d7": "Ten katalog domowy T3 jest niedostępny",
   "a296e790f9a214aa": ["Przełączyć na ", ["requestedApp"], "?"],
-  "0ce4afa127b42905": [
-    "Przełączenie zamknie ",
-    ["runningApp"],
-    ". Polecenia w lokalnych terminalach zostaną zatrzymane, a uruchomieni agenci mogą zostać przerwani."
-  ],
+  "0ce4afa127b42905": ["Przełączenie zamknie ", ["runningApp"], ". Polecenia w lokalnych terminalach zostaną zatrzymane, a uruchomieni agenci mogą zostać przerwani."],
   "ca6445ddae9080f7": ["Przełącz na ", ["requestedApp"]],
   "744985ab3a0d1e4e": "Anuluj",
   "a1f25b9eb19f653d": ["Nie można przełączyć na ", ["requestedApp"]],
   "e596d72661bcd5cc": "Sprawdź, czy aplikacja jest nadal zainstalowana i czy masz uprawnienia do jej otwarcia.",
-  "bc6141a0927f0417": [
-    "Po tym komunikacie nastąpi zamknięcie ",
-    ["runningApp"],
-    ". Aby kontynuować, otwórz ",
-    ["requestedApp"],
-    " samodzielnie."
-  ],
+  "bc6141a0927f0417": ["Po tym komunikacie nastąpi zamknięcie ", ["runningApp"], ". Aby kontynuować, otwórz ", ["requestedApp"], " samodzielnie."],
   "69f450341c233680": "Podaj główny adres URL działającego serwera deweloperskiego One na tym urządzeniu, w sieci LAN lub w sieci Tailscale.",
   "be9c862bf6362cf6": "Podaj pełną ścieżkę do folderu kompilacji z plikiem index.html.",
   "2fcf62b16083c240": "Nie udało się zapisać wyboru interfejsu",
@@ -29,12 +19,7 @@
   "c53bda742e62e95f": "Otwórz stronę wydań",
   "d0dfc4a6c771e9b7": "Zarządzana zasada Twojej organizacji zablokowała uruchomienie One. Przekaż poniższe szczegóły administratorowi IT.",
   "4b99117c06a10209": ["Wersja ", ["version"], ". Dzienniki: ", ["logDir"]],
-  "68cdd98e06a91720": [
-    "Wersja ",
-    ["version"],
-    ". One spróbuje ponownie w tle. Dzienniki: ",
-    ["logDir"]
-  ],
+  "68cdd98e06a91720": ["Wersja ", ["version"], ". One spróbuje ponownie w tle. Dzienniki: ", ["logDir"]],
   "ac0eb4313b3bb78b": "Nie udało się uruchomić One",
   "2a1bb6d6e945a5e9": "Skopiuj szczegóły",
   "36376190a4b2e0fa": "Zakończ",
@@ -50,26 +35,8 @@
     ["flag"],
     "`. Następnie otwórz One ponownie. Możesz też ustawić oddzielne T3CODE_HOME i sparować się z uruchomionym serwerem."
   ],
-  "34cd0347f84c09eb": [
-    "Usługa w tle One korzysta z tego katalogu domowego T3 (PID ",
-    ["pid"],
-    ", port ",
-    ["port"],
-    ", wersja ",
-    ["version"],
-    "). Zatrzymaj ją poleceniem `",
-    ["command"],
-    "`, a następnie otwórz One ponownie. Możesz też ustawić oddzielne T3CODE_HOME i sparować się z uruchomionym serwerem."
-  ],
-  "b74beded5f5d4d0d": [
-    "Usługa w tle One korzysta z tego katalogu domowego T3 (PID ",
-    ["pid"],
-    ", port ",
-    ["port"],
-    "). Zatrzymaj ją poleceniem `",
-    ["command"],
-    "`, a następnie otwórz One ponownie. Możesz też ustawić oddzielne T3CODE_HOME i sparować się z uruchomionym serwerem."
-  ],
+  "34cd0347f84c09eb": ["Usługa w tle One korzysta z tego katalogu domowego T3 (PID ", ["pid"], ", port ", ["port"], ", wersja ", ["version"], "). Zatrzymaj ją poleceniem `", ["command"], "`, a następnie otwórz One ponownie. Możesz też ustawić oddzielne T3CODE_HOME i sparować się z uruchomionym serwerem."],
+  "b74beded5f5d4d0d": ["Usługa w tle One korzysta z tego katalogu domowego T3 (PID ", ["pid"], ", port ", ["port"], "). Zatrzymaj ją poleceniem `", ["command"], "`, a następnie otwórz One ponownie. Możesz też ustawić oddzielne T3CODE_HOME i sparować się z uruchomionym serwerem."],
   "5d221069b3c18140": [
     "Inny serwer One (na przykład `t3 serve` albo serwer uruchomiony przez SSH) korzysta z tego katalogu domowego T3 (PID ",
     ["pid"],
@@ -147,17 +114,7 @@
   "2a756fa33474e953": "Uruchom ponownie",
   "ff98238d55935e08": "Nie udało się sprawdzić aktualizacji",
   "fd5639b545281ae6": "Nie można sprawdzić aktualizacji.",
-  "e370358afa225f8f": [
-    "Ta kompilacja ",
-    ["build"],
-    " nie może samodzielnie zaktualizować się z kanału ",
-    ["saved"],
-    ". Przełącz kanał aktualizacji z powrotem na ",
-    ["build"],
-    " albo użyj opcji Przejrzyj obok ustawienia Kanał aktualizacji, aby ponowić przełączenie na ",
-    ["saved"],
-    "."
-  ],
+  "e370358afa225f8f": ["Ta kompilacja ", ["build"], " nie może samodzielnie zaktualizować się z kanału ", ["saved"], ". Przełącz kanał aktualizacji z powrotem na ", ["build"], " albo użyj opcji Przejrzyj obok ustawienia Kanał aktualizacji, aby ponowić przełączenie na ", ["saved"], "."],
   "1f5f812f6dfbddce": "Wystąpił nieznany błąd. Spróbuj ponownie później.",
   "21f3082feec7a4a3": "Aktualizacje niedostępne",
   "f50c240922fc42a6": "Automatyczne aktualizacje są obecnie niedostępne.",

@@ -65,8 +65,10 @@ import {
   XIcon,
 } from "lucide-react";
 import {
+  createContext,
   memo,
   Fragment,
+  use,
   useRef,
   useState,
   useSyncExternalStore,
@@ -2186,8 +2188,8 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
             ) : (
               <span
                 className={cn(
-                  "relative ml-auto flex h-6 shrink-0 items-center justify-end",
-                  !outline && "min-w-8",
+                  "relative flex h-6 shrink-0 items-center justify-end",
+                  outline ? "-ml-2.5 *:not-empty:ml-2.5" : "ml-auto min-w-8",
                   props.sweepAction !== null && "hidden",
                   jumpHintLabel && JUMP_HINT_SLOT_CLASS_NAME,
                 )}
@@ -2538,10 +2540,19 @@ const scrollHighlightedResultIntoView = (node: HTMLLIElement | null) => {
 
 const NO_TITLE_RANGES: ReadonlyArray<SearchRange> = [];
 
+/**
+ * Title characters the search scorer matched, by thread; none for a message match. Kept in a
+ * context so typing draws the matched titles again, not their rows.
+ */
+export const SearchTitleRangesContext = createContext<
+  ReadonlyMap<SidebarThreadSummary, ReadonlyArray<SearchRange>>
+>(new Map());
+
 /** A result title with the ranges the title scorer matched in semibold foreground. */
-function HighlightedResultTitle(props: { title: string; ranges: ReadonlyArray<SearchRange> }) {
-  if (props.ranges.length === 0) return props.title;
-  return splitSearchText(props.title, props.ranges).map((part) =>
+function HighlightedResultTitle(props: { title: string; thread: SidebarThreadSummary }) {
+  const ranges = use(SearchTitleRangesContext).get(props.thread) ?? NO_TITLE_RANGES;
+  if (ranges.length === 0) return props.title;
+  return splitSearchText(props.title, ranges).map((part) =>
     part.highlighted ? (
       <mark className="bg-transparent font-semibold text-foreground" key={part.start}>
         {part.text}
@@ -2566,14 +2577,13 @@ export const SidebarSearchResultRow = memo(function SidebarSearchResultRow(props
   scrollIntoView: boolean;
   isRouteActive: boolean;
   resultId: string;
+  resultIndex: number;
   searchMatch: EnvironmentThreadSearchMatch | null;
   searchQuery: string;
-  /** Title characters the search scorer matched; none for a typo or message match. */
-  titleRanges?: ReadonlyArray<SearchRange> | undefined;
   /** The query `searchMatch` was found for, which lags `searchQuery` while a search runs. */
   searchMatchQuery?: string;
-  onHighlight: () => void;
-  onSelect: () => void;
+  onHighlight: (resultIndex: number) => void;
+  onSelect: (thread: SidebarThreadSummary) => void;
   onContextMenu: (
     threadRef: ScopedThreadRef,
     position: { x: number; y: number },
@@ -2699,7 +2709,7 @@ export const SidebarSearchResultRow = memo(function SidebarSearchResultRow(props
             }
             aria-label={accessibility.label}
             {...dragListeners}
-            onMouseMove={props.onHighlight}
+            onMouseMove={() => props.onHighlight(props.resultIndex)}
             // Focus stays in the search box, as for Enter. A focused result would lose focus as
             // the results close, and its recovery scrolls the list away from the opened thread.
             // dnd-kit ignores a prevented press, so the drag listener runs first.
@@ -2707,7 +2717,7 @@ export const SidebarSearchResultRow = memo(function SidebarSearchResultRow(props
               dragListeners?.onPointerDown?.(event);
               event.preventDefault();
             }}
-            onClick={props.onSelect}
+            onClick={() => props.onSelect(props.thread)}
             onContextMenu={(event) => {
               event.preventDefault();
               const rowRect = event.currentTarget.getBoundingClientRect();
@@ -2747,10 +2757,7 @@ export const SidebarSearchResultRow = memo(function SidebarSearchResultRow(props
               )}
               dir={textDirection(thread.title)}
             >
-              <HighlightedResultTitle
-                title={thread.title}
-                ranges={props.titleRanges ?? NO_TITLE_RANGES}
-              />
+              <HighlightedResultTitle title={thread.title} thread={props.thread} />
               {isRegeneratingTitle ? (
                 <ActivityShimmerOverlay className="truncate">{thread.title}</ActivityShimmerOverlay>
               ) : null}

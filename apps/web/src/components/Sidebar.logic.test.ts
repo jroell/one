@@ -132,15 +132,15 @@ describe("searchSidebarThreads", () => {
 
   it("reports the title characters a two-letter prefix query matched", () => {
     const git = searchThread("thread-5", "Git hooks", "2026-10-22T00:00:00.000Z");
-    const { titleMatches, titleRanges } = searchSidebarThreads([git], "gi", new Set(), now);
-    expect(titleMatches).toEqual([git]);
+    const { results, titleRanges } = searchSidebarThreads([git], "gi", new Map(), now);
+    expect(results).toEqual([git]);
     expect(titleRanges.get(git)).toEqual([{ start: 0, end: 2 }]);
   });
 
   it("reports the matched word for a typo query, which the message matcher would miss", () => {
     const hooks = searchThread("thread-6", "Git hooks", "2026-10-22T00:00:00.000Z");
-    const { titleMatches, titleRanges } = searchSidebarThreads([hooks], "hoosk", new Set(), now);
-    expect(titleMatches).toEqual([hooks]);
+    const { results, titleRanges } = searchSidebarThreads([hooks], "hoosk", new Map(), now);
+    expect(results).toEqual([hooks]);
     expect(titleRanges.get(hooks)).toEqual([{ start: 4, end: 9 }]);
   });
 });

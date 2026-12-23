@@ -2,21 +2,12 @@
   "8bf800c8d3a170be": "One failed to start",
   "eb7a98801da6a8d7": "This T3 home is unavailable",
   "a296e790f9a214aa": ["Switch to ", ["requestedApp"], "?"],
-  "0ce4afa127b42905": [
-    "Switching will close ",
-    ["runningApp"],
-    ". Commands in local terminals will stop, and running agents may be interrupted."
-  ],
+  "0ce4afa127b42905": ["Switching will close ", ["runningApp"], ". Commands in local terminals will stop, and running agents may be interrupted."],
   "ca6445ddae9080f7": ["Switch to ", ["requestedApp"]],
   "744985ab3a0d1e4e": "Cancel",
   "a1f25b9eb19f653d": ["Can't switch to ", ["requestedApp"]],
   "e596d72661bcd5cc": "Check that the app is still installed and you have permission to open it.",
-  "bc6141a0927f0417": [
-    ["runningApp"],
-    " will close after this message. Open ",
-    ["requestedApp"],
-    " yourself to continue."
-  ],
+  "bc6141a0927f0417": [["runningApp"], " will close after this message. Open ", ["requestedApp"], " yourself to continue."],
   "69f450341c233680": "Enter the root URL of a running One development server on this device, your LAN or your tailnet.",
   "be9c862bf6362cf6": "Enter the full path to a build folder containing index.html.",
   "2fcf62b16083c240": "Could not save the frontend preference",
@@ -28,12 +19,7 @@
   "c53bda742e62e95f": "Open releases",
   "d0dfc4a6c771e9b7": "Your organization's managed policy stopped One from starting. Send the details below to your IT administrator.",
   "4b99117c06a10209": ["Version ", ["version"], ". Logs: ", ["logDir"]],
-  "68cdd98e06a91720": [
-    "Version ",
-    ["version"],
-    ". One tries again in the background. Logs: ",
-    ["logDir"]
-  ],
+  "68cdd98e06a91720": ["Version ", ["version"], ". One tries again in the background. Logs: ", ["logDir"]],
   "ac0eb4313b3bb78b": "One could not start",
   "2a1bb6d6e945a5e9": "Copy details",
   "36376190a4b2e0fa": "Quit",
@@ -49,26 +35,8 @@
     ["flag"],
     "` to each command. Then reopen One. You can also set a separate T3CODE_HOME and pair with the running server."
   ],
-  "34cd0347f84c09eb": [
-    "The One background service is using this T3 home (PID ",
-    ["pid"],
-    ", port ",
-    ["port"],
-    ", version ",
-    ["version"],
-    "). Stop it with `",
-    ["command"],
-    "` and reopen One. You can also set a separate T3CODE_HOME and pair with the running server."
-  ],
-  "b74beded5f5d4d0d": [
-    "The One background service is using this T3 home (PID ",
-    ["pid"],
-    ", port ",
-    ["port"],
-    "). Stop it with `",
-    ["command"],
-    "` and reopen One. You can also set a separate T3CODE_HOME and pair with the running server."
-  ],
+  "34cd0347f84c09eb": ["The One background service is using this T3 home (PID ", ["pid"], ", port ", ["port"], ", version ", ["version"], "). Stop it with `", ["command"], "` and reopen One. You can also set a separate T3CODE_HOME and pair with the running server."],
+  "b74beded5f5d4d0d": ["The One background service is using this T3 home (PID ", ["pid"], ", port ", ["port"], "). Stop it with `", ["command"], "` and reopen One. You can also set a separate T3CODE_HOME and pair with the running server."],
   "5d221069b3c18140": [
     "Another One server (for example `t3 serve`, or one started over SSH) is using this T3 home (PID ",
     ["pid"],
@@ -146,17 +114,7 @@
   "2a756fa33474e953": "Restart",
   "ff98238d55935e08": "Update check failed",
   "fd5639b545281ae6": "Could not check for updates.",
-  "e370358afa225f8f": [
-    "This ",
-    ["build"],
-    " build can't update from the ",
-    ["saved"],
-    " track on its own. Switch the update track back to ",
-    ["build"],
-    ", or use Review beside Update track to retry the switch to ",
-    ["saved"],
-    "."
-  ],
+  "e370358afa225f8f": ["This ", ["build"], " build can't update from the ", ["saved"], " track on its own. Switch the update track back to ", ["build"], ", or use Review beside Update track to retry the switch to ", ["saved"], "."],
   "1f5f812f6dfbddce": "An unknown error occurred. Please try again later.",
   "21f3082feec7a4a3": "Updates unavailable",
   "f50c240922fc42a6": "Automatic updates are not available right now.",

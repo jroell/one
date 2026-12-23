@@ -815,11 +815,14 @@ export function SettingsLoadingNotice() {
 }
 
 export function SettingsPageContainer({
+  banner,
   children,
   className,
   width = "readable",
   searchTargetFallbacks,
 }: {
+  /** Goes above the scope sentence. */
+  banner?: ReactNode;
   children: ReactNode;
   className?: string;
   width?: WorkspacePageWidth;
@@ -864,6 +867,7 @@ export function SettingsPageContainer({
         >
           <div data-settings-page-top="" className="flex flex-col gap-3 empty:hidden">
             <SettingsPageHeader />
+            {banner}
             <SettingsScopeSentence />
           </div>
           <SettingsPageTitleContext value={pageTitle}>{children}</SettingsPageTitleContext>

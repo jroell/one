@@ -237,6 +237,13 @@ export function useDictationShortcut(input: ShortcutInput) {
     targets.set(id.current, () => current.current);
     shortcutTargets.set(id.current, () => current.current);
 
+    let composingIn: EventTarget | null = null;
+    const onCompositionStart = (event: CompositionEvent) => {
+      composingIn = event.target;
+    };
+    const onCompositionEnd = () => {
+      composingIn = null;
+    };
     const onKeyDown = (event: KeyboardEvent) => {
       // The first key press on a fresh launch lifts the opening and does nothing else.
       if (isOpeningPlaying()) return;
@@ -260,8 +267,10 @@ export function useDictationShortcut(input: ShortcutInput) {
             ? speech
             : backgroundVoiceInput();
         if (!recording) return;
-        event.preventDefault();
         event.stopImmediatePropagation();
+        // Some browsers drop isComposing on an Escape the input method still owns.
+        if (event.target === composingIn) return;
+        event.preventDefault();
         recording.cancel();
         cancelHold();
         return;
@@ -336,12 +345,16 @@ export function useDictationShortcut(input: ShortcutInput) {
       keyup: relay,
       blur: releaseHoldOnBlur,
     });
+    view.addEventListener("compositionstart", onCompositionStart, true);
+    view.addEventListener("compositionend", onCompositionEnd, true);
     view.addEventListener("keydown", onKeyDown, true);
     return () => {
       targets.delete(id.current);
       shortcutTargets.delete(id.current);
       disposeRow();
       unsubscribe?.();
+      view.removeEventListener("compositionstart", onCompositionStart, true);
+      view.removeEventListener("compositionend", onCompositionEnd, true);
       view.removeEventListener("keydown", onKeyDown, true);
     };
   }, [mode, subscribeKeys, view]);

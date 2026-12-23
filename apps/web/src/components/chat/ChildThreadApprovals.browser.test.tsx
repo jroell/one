@@ -53,7 +53,9 @@ function setup() {
 
 it("shows a failed decision and clears the error when the user retries", async () => {
   const thread = setup();
-  await using screen = await render(<ChildThreadApprovals threadRef={thread} />);
+  await using screen = await render(
+    <ChildThreadApprovals threadRef={thread} onOpenThread={() => {}} />,
+  );
   await screen.getByRole("button", { name: "Approve", exact: true }).click();
   await expect.element(screen.getByRole("alert")).toHaveTextContent("Child environment offline");
   await screen.getByRole("button", { name: "Approve", exact: true }).click();
@@ -66,7 +68,7 @@ it("drops the recorded answer of a child approval once it leaves the pending lis
   const registry = AtomRegistry.make();
   await using screen = await render(
     <RegistryContext.Provider value={registry}>
-      <ChildThreadApprovals threadRef={thread} />
+      <ChildThreadApprovals threadRef={thread} onOpenThread={() => {}} />
     </RegistryContext.Provider>,
   );
   await screen.getByRole("button", { name: "Approve", exact: true }).click();
@@ -87,7 +89,7 @@ it("leaves the answer of a child approval to the timeline that still shows its c
   try {
     await using screen = await render(
       <RegistryContext.Provider value={registry}>
-        <ChildThreadApprovals threadRef={thread} />
+        <ChildThreadApprovals threadRef={thread} onOpenThread={() => {}} />
       </RegistryContext.Provider>,
     );
     await screen.getByRole("button", { name: "Approve", exact: true }).click();

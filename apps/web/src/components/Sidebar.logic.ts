@@ -7,6 +7,7 @@ import {
 import { isShownUnderParent } from "@t3tools/client-runtime/state/threads";
 import {
   searchThreadList,
+  type ThreadListMessageMatches,
   type ThreadListSearchOptions,
   type ThreadListSection,
 } from "@t3tools/client-runtime/state/thread-list";
@@ -1250,18 +1251,20 @@ export function searchSidebarThreads<
 >(
   threads: readonly T[],
   query: string,
-  contentMatchKeys?: ReadonlySet<string>,
+  messageMatches?: ThreadListMessageMatches,
   now = Date.now(),
   searchOptions?: ThreadListSearchOptions<T>,
 ): {
-  readonly titleMatches: T[];
-  readonly contentMatches: T[];
+  readonly results: ReadonlyArray<T>;
+  readonly contentMatches: ReadonlyArray<T>;
   readonly titleRanges: ReadonlyMap<T, ReadonlyArray<SearchRange>>;
 } {
-  const results = searchThreadList(threads, query, contentMatchKeys, now, searchOptions);
+  const results = searchThreadList(threads, query, messageMatches, now, searchOptions);
+  const listedForMessages = new Set(results.contentMatches);
   const normalizedQuery = foldSearchQuery(query);
   const titleRanges = new Map(
-    results.titleMatches.map((thread) => {
+    results.results.flatMap((thread) => {
+      if (listedForMessages.has(thread)) return [];
       const subject = threadSearchSubject(
         thread,
         searchOptions?.projectTitleOf?.(thread) ?? null,
@@ -1272,7 +1275,7 @@ export function searchSidebarThreads<
       const match =
         scoreThreadSearch(normalizedQuery, subject, now, { picks: false }) ??
         scoreThreadSearch(normalizedQuery, subject, now, { picks: false, typos: true });
-      return [thread, match?.ranges ?? []] as const;
+      return match?.ranges?.length ? [[thread, match.ranges] as const] : [];
     }),
   );
   return { ...results, titleRanges };

@@ -42,8 +42,9 @@ it("a phone header in a translated language gives the title the whole row and dr
         activeThreadTitle="Fix login redirect"
         isServerThread
         activeProject={project}
-        parentThreadLink={null}
-        onOpenThread={() => {}}
+        originTitle={null}
+        originDescription={null}
+        onOpenOrigin={() => {}}
         rightPanelOpen={false}
         onNewThreadInProject={() => {}}
       />
