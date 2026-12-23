@@ -10,8 +10,6 @@ test(
     // The scope bar hides itself when there is only one project to choose from.
     await t3.project("other");
     await t3.open("/settings/labs");
-    // Labs asks once per device before it shows its switches.
-    await screen.getByRole("button", "I understand").tap();
 
     await screen.getByRole("switch", "Group threads by project").check();
     await expect(screen.getByRole("switch", "Two-line folder rows")).toBeVisible();
