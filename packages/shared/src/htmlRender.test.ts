@@ -65,10 +65,10 @@ describe("injectHtmlRenderBootstrap", () => {
   });
 
   it("paints the focus ring with an outline gap, not a box-shadow a control can override", () => {
-    const css = /<style id="t3-theme">([\s\S]*?)<\/style>/.exec(
-      injectHtmlRenderBootstrap("<p>x</p>"),
-    )?.[1];
-    const focusRules = css?.match(/[^{}]*:focus-visible[^{}]*\{[^}]*\}/g) ?? [];
+    const css = [
+      ...injectHtmlRenderBootstrap("<p>x</p>").matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g),
+    ].map((style) => style[1]);
+    const focusRules = css.join("").match(/[^{}]*:focus-visible[^{}]*\{[^}]*\}/g) ?? [];
     expect(focusRules.length).toBeGreaterThan(0);
     expect(focusRules.join("")).toContain("outline:2px solid var(--ring)");
     expect(focusRules.join("")).toContain("outline-offset:2px!important");
