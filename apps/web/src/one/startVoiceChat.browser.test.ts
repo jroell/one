@@ -82,7 +82,9 @@ function shownNotice() {
   return {
     add,
     close,
-    last: () => {
+    /** The words load first, so the notice shows a moment after the shortcut. */
+    last: async () => {
+      await vi.waitFor(() => expect(add).toHaveBeenCalled());
       const options = add.mock.calls.at(-1)?.[0];
       const action = (options?.actionProps ?? undefined) as
         | { children?: unknown; onClick?: () => void }
@@ -113,7 +115,7 @@ function composerBridge(
 
 it.each(["off", "never-chosen"] as const)(
   "pressing the voice shortcut with transcription %s says why and opens Voice settings from the notice",
-  (setting) => {
+  async (setting) => {
     using notice = shownNotice();
     let opened = 0;
     publishVoiceBridge("toggle", composerBridge(setting, { openSetup: () => void (opened += 1) }));
@@ -121,7 +123,7 @@ it.each(["off", "never-chosen"] as const)(
 
     toggleVoiceChat();
 
-    const { title, description, action } = notice.last();
+    const { title, description, action } = await notice.last();
     expect(title).toBe("Voice input is off");
     expect(description).toBe("Choose where your speech is turned into text.");
     expect(action?.children).toBe("Open Voice settings");
@@ -133,7 +135,7 @@ it.each(["off", "never-chosen"] as const)(
   },
 );
 
-it("the shortcut with a conversation that cannot offer voice chat says so and still offers the setting", () => {
+it("the shortcut with a conversation that cannot offer voice chat says so and still offers the setting", async () => {
   using notice = shownNotice();
   let opened = 0;
   publishVoiceBridge("toggle", bridge({ available: false, openSetup: () => void (opened += 1) }));
@@ -141,14 +143,14 @@ it("the shortcut with a conversation that cannot offer voice chat says so and st
 
   toggleVoiceChat();
 
-  const { title, description, action } = notice.last();
+  const { title, description, action } = await notice.last();
   expect(title).toBe("Voice chat is not available here");
   expect(description).toBe("Voice input is not set up for this conversation.");
   action?.onClick?.();
   expect(opened).toBe(1);
 });
 
-it("a refused shortcut leaves Code mode as it is, and an allowed one switches to Chat mode", () => {
+it("a refused shortcut leaves Code mode as it is, and an allowed one switches to Chat mode", async () => {
   using notice = shownNotice();
   using _session = { [Symbol.dispose]: () => dispatchVoiceSession({ type: "stop" }) };
   using _bridge = { [Symbol.dispose]: () => retractVoiceBridge("toggle") };
@@ -165,7 +167,7 @@ it("a refused shortcut leaves Code mode as it is, and an allowed one switches to
     expect(getWorkspaceMode()).toBe("code");
     expect(getVoiceSession().stage).toBe("off");
   }
-  expect(notice.add).toHaveBeenCalledTimes(2);
+  await vi.waitFor(() => expect(notice.add).toHaveBeenCalledTimes(2));
 
   publishVoiceBridge("toggle", composerBridge("on"));
   toggleVoiceChat();
@@ -198,12 +200,12 @@ it("the composer's rule offers voice chat with transcription off, and needs setu
   expect(offer({})).toEqual({ available: false, needsSetup: false });
 });
 
-it("the shortcut with no conversation open says what voice chat needs and offers no control it could not use", () => {
+it("the shortcut with no conversation open says what voice chat needs and offers no control it could not use", async () => {
   using notice = shownNotice();
 
   toggleVoiceChat();
 
-  const { description, action } = notice.last();
+  const { description, action } = await notice.last();
   expect(description).toBe("Voice chat works inside a conversation you can write in.");
   expect(action).toBeUndefined();
 });
