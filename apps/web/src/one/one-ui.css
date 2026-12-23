@@ -2427,6 +2427,11 @@ html[data-theme-id=""] {
   background-color: color-mix(in oklab, var(--one-brand) 5%, transparent);
 }
 
+/* The modal's page is see-through, so a toolbar pinned over scrolling rows needs its own fill. */
+[data-app-modal] [data-settings-sticky] {
+  background: var(--m-opaque);
+}
+
 /* ---- the opaque fallbacks */
 @media (prefers-reduced-transparency: reduce) {
   [data-app-modal],
