@@ -1,7 +1,8 @@
 import { getCloudSpeechVoices } from "@t3tools/client-runtime/voice-input";
-import { AuthOrchestrationOperateScope, type CloudSpeechVoiceModel } from "@t3tools/contracts";
+import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
+import type { CloudSpeechVoiceModel } from "@t3tools/contracts/speech";
 import * as Option from "effect/Option";
-import { AsyncResult } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { useGT } from "gt-react";
 
 import { useCloudRead } from "~/components/settings/CloudVoiceConfiguration";

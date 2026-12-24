@@ -1,13 +1,13 @@
 import {
   MessageId,
-  ProviderDriverKind,
   ProviderTurnId,
   RunId,
   RuntimeRequestId,
   ThreadId,
   TurnItemId,
-  type OrchestrationV2TurnItem,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/baseSchemas";
+import type { OrchestrationV2TurnItem } from "@t3tools/contracts/orchestrationV2";
+import { ProviderDriverKind } from "@t3tools/contracts/providerInstance";
 import * as DateTime from "effect/DateTime";
 import { describe, expect, it } from "vite-plus/test";
 

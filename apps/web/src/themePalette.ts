@@ -1,8 +1,8 @@
-import type { EnvironmentTheme } from "@t3tools/contracts";
+import type { EnvironmentTheme } from "@t3tools/contracts/server";
 import * as Equal from "effect/Equal";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
-import { Atom } from "effect/reactivity";
+import * as Atom from "effect/reactivity/Atom";
 import { msg } from "gt-react";
 
 import type { MessageResolver } from "./i18n/messages";
@@ -301,7 +301,7 @@ function publishedThemeColors(
   const base =
     appearance === theme.appearance && theme.canvas !== undefined && theme.accent !== undefined
       ? createVividThemeColors(appearance, theme.canvas, theme.accent)
-      : getDefaultThemeColors(appearance);
+      : getStandardPaintedThemeColors(appearance);
   return { ...base, ...lenientThemeColorOverrides(colors ?? {}) };
 }
 
@@ -463,23 +463,29 @@ function legacyThemeMode(theme: ThemePreference): ThemeAppearance | null {
 }
 
 // one-ui.css paints both themes with the material ramp (--m-base, --m-raised, --m-card) and a warm
-// light bubble, not the shared palette mobile uses.
+// light bubble, not the shared palette mobile uses. Chrome, toolbar and terminal follow the canvas.
 const STANDARD_WEB_PAINTED_COLORS: Record<ThemeAppearance, Partial<ThemeColors>> = {
   light: {
     canvas: "#faf7f1",
+    chrome: "#faf7f1",
+    toolbar: "#faf7f1",
+    terminalBackground: "#faf7f1",
     surface: "#fffaf0",
     surfaceRaised: "#fffaf0",
     messageSurface: "#f1ebe0",
   },
   dark: {
     canvas: "#0a0908",
+    chrome: "#0a0908",
+    toolbar: "#0a0908",
+    terminalBackground: "#0a0908",
     surface: "#17140f",
     surfaceRaised: "#17140f",
     messageSurface: "#17140f",
   },
 };
 
-/** The standard theme as index.css paints it, for solves that measure the page. */
+/** Close to what index.css paints with no theme selected; other roles, like muted text, differ. */
 function getStandardPaintedThemeColors(appearance: ThemeAppearance): ThemeColors {
   return { ...getStandardThemeColors(appearance), ...STANDARD_WEB_PAINTED_COLORS[appearance] };
 }

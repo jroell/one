@@ -1,4 +1,4 @@
-import type { CloudSpeechAudioFormat } from "@t3tools/contracts";
+import type { CloudSpeechAudioFormat } from "@t3tools/contracts/speech";
 import { useSyncExternalStore } from "react";
 
 /**

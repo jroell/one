@@ -1,9 +1,9 @@
 import type {
-  ClientSettings,
   KeybindingCommand,
   KeybindingWhenNode,
   ResolvedKeybindingsConfig,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/keybindings";
+import type { ClientSettings } from "@t3tools/contracts/settings";
 import { mSource, msg } from "gt-react";
 
 import type { MessageResolver } from "../../i18n/messages";

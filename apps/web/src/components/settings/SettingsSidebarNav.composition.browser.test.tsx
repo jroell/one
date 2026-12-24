@@ -29,7 +29,6 @@ function setup(items: ReadonlyArray<SettingsSearchItem> = [THEME_ITEM]) {
 vi.mock("./useAvailableSettingsSearchItems", () => ({
   useAvailableSettingsSearchItems: () => settingsSearch.items,
   useHasSecretProvidersEnvironment: () => false,
-  useHasMcpGatewayEnvironment: () => false,
 }));
 vi.mock("../chat/GlobalVoiceInputIndicator", () => ({ GlobalVoiceInputIndicator: () => null }));
 
@@ -395,7 +394,7 @@ it("loads a page's route as the pointer reaches its rail item, and every page on
   expect(preload).toHaveBeenCalledWith({ to: "/settings/open-source-licenses" });
 
   // Idle: each page's route is asked for, one per idle slice, with no hover at all.
-  const pages = settingsNavGroups(false, false).flatMap((group) => group.paths);
+  const pages = settingsNavGroups(false).flatMap((group) => group.paths);
   await vi.waitFor(() => {
     const asked = new Set(preload.mock.calls.map(([options]) => options.to));
     expect(pages.every((path) => asked.has(path))).toBe(true);

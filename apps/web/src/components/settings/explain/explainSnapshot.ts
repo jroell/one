@@ -1,6 +1,10 @@
-import type { ServerProvider } from "@t3tools/contracts";
+import type { ServerProvider } from "@t3tools/contracts/server";
 import type { MessageResolver } from "../../../i18n/messages";
-import { getProviderStatusKey, providerAuthLabel, providerPlanLabel } from "../providerStatus";
+import {
+  getProviderStatusKey,
+  providerAuthLabel,
+  providerPlanLabel,
+} from "@t3tools/client-runtime/provider-status";
 import type { SetupSnapshot } from "./explainTypes";
 
 /**

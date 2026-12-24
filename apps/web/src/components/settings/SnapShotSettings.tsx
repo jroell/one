@@ -1,13 +1,15 @@
 import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
 
 import { RegistryContext, useAtomValue } from "@effect/atom-react";
+import type {
+  DesktopSnapShotShortcutAvailability,
+  DesktopSnapShotSetupAction,
+} from "@t3tools/contracts/ipc";
 import {
   isModifierPairShortcut,
   type ClientSettingsPatch,
-  type DesktopSnapShotShortcutAvailability,
-  type DesktopSnapShotSetupAction,
   type SnapShotShortcut,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/settings";
 import { PlayIcon, ScanIcon } from "lucide-react";
 import { GetDesktopAppButton } from "./GetDesktopAppButton";
 import { SettingsEmptyState } from "./SettingsEmptyState";

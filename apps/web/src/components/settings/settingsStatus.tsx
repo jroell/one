@@ -1,7 +1,7 @@
 import { useGT } from "gt-react";
 
 import { Badge } from "../ui/badge";
-import type { ProviderStatusKey } from "./providerStatus";
+import type { ProviderStatusKey } from "@t3tools/client-runtime/provider-status";
 
 /**
  * The one set of states a Settings row can be in, as chips: Ready, Needs attention, Failed, Off and

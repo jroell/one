@@ -1,4 +1,4 @@
-import type { ServerProviderUsageWindow } from "@t3tools/contracts";
+import type { ServerProviderUsageWindow } from "@t3tools/contracts/providerUsageLimits";
 import type { LimitPace } from "@t3tools/shared/usageLimits";
 
 /** The mobile subscription widgets already turn the figure to the danger color at 10% left. */

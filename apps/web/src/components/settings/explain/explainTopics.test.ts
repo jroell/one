@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
 
-import { MESSAGE_AGENT_CONTEXT_MAX_CHARS } from "@t3tools/contracts";
+import { MESSAGE_AGENT_CONTEXT_MAX_CHARS } from "@t3tools/contracts/composerContext";
 
 import { mSource as m } from "gt-react";
 import { buildHiddenContext } from "./explainConversation";

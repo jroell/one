@@ -1,4 +1,4 @@
-import type { ProviderInstanceId } from "@t3tools/contracts";
+import type { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
 import { useBlocker, useLocation, useNavigate, useSearch } from "@tanstack/react-router";
 
 import { commitFocusedField } from "./providerInstanceFocus";

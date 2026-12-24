@@ -1,7 +1,7 @@
 import { useGT } from "gt-react";
 
 import { Button } from "~/components/ui/button";
-import type { TimestampFormat } from "@t3tools/contracts";
+import type { TimestampFormat } from "@t3tools/contracts/settings";
 import { formatUpcomingTimestamp } from "~/timestampFormat";
 
 import type { UsageLimitRecovery } from "./chatUsageRecovery";

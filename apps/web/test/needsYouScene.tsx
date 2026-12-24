@@ -1,9 +1,9 @@
 import { createMemoryHistory } from "@tanstack/react-router";
+import { RuntimeRequestId } from "@t3tools/contracts/baseSchemas";
 import { DEFAULT_CLIENT_SETTINGS } from "@t3tools/contracts/settings";
 import { vi } from "vite-plus/test";
 import { page } from "vite-plus/test/browser";
 
-import { RuntimeRequestId } from "@t3tools/contracts";
 import { AppRoot } from "~/AppRoot";
 import "~/components/ChatView";
 import { __setClientSettingsForTests } from "~/hooks/useSettings";

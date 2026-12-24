@@ -189,5 +189,6 @@
   "50423d47fe8e463f": "Den här kopian kan inte installera uppdateringar. Kör AppImage-filen direkt eller installera .deb-paketet på Ubuntu eller Debian.",
   "9836bb67559ddebc": "Öppna nedladdningssidan",
   "6c20f0e321c37953": ["Laddar ner ", ["version"], "."],
-  "c94fd55a1205c79a": ["Laddar ner ", ["version"], " (", ["percent"], " %)."]
+  "c94fd55a1205c79a": ["Laddar ner ", ["version"], " (", ["percent"], " %)."],
+  "7ac6c5e098aabe51": "Tidsgränsen för wslpath överskreds i väntan på svar från WSL."
 }

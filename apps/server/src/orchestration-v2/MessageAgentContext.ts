@@ -1,9 +1,9 @@
+import type { OrchestrationMessageContext } from "@t3tools/contracts/composerContext";
 import {
   isFirstPartyMessageOrigin,
-  type OrchestrationMessageContext,
   type OrchestrationV2Actor,
   type OrchestrationV2CreationSource,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/orchestrationV2";
 
 /** Who made a message, as far as the fields that say so go. A missing field never grants trust. */
 export interface MessageOrigin {

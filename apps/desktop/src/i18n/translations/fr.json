@@ -189,5 +189,6 @@
   "50423d47fe8e463f": "Cette copie ne peut pas installer les mises à jour. Lancez directement l’AppImage ou installez le paquet .deb sous Ubuntu ou Debian.",
   "9836bb67559ddebc": "Voir les téléchargements",
   "6c20f0e321c37953": ["Téléchargement de ", ["version"], "."],
-  "c94fd55a1205c79a": ["Téléchargement de ", ["version"], " (", ["percent"], " %)."]
+  "c94fd55a1205c79a": ["Téléchargement de ", ["version"], " (", ["percent"], " %)."],
+  "7ac6c5e098aabe51": "Le délai d’attente de wslpath a expiré sans réponse de WSL."
 }

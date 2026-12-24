@@ -1,4 +1,4 @@
-import type { KeybindingCommand } from "@t3tools/contracts";
+import type { KeybindingCommand } from "@t3tools/contracts/keybindings";
 
 import { shortcutLabelForCommand } from "../keybindings";
 import { appAtomRegistry } from "../rpc/atomRegistry";

@@ -1,4 +1,4 @@
-import type { IssueListEntry } from "@t3tools/contracts";
+import type { IssueListEntry } from "@t3tools/contracts/issue";
 import type { EnvironmentIssueEntry } from "@t3tools/client-runtime/issue-list";
 import { describe, expect, it, vi } from "vite-plus/test";
 

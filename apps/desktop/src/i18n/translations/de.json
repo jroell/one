@@ -189,5 +189,6 @@
   "50423d47fe8e463f": "Diese Kopie kann keine Updates installieren. Starte das AppImage direkt oder installiere unter Ubuntu oder Debian das .deb-Paket.",
   "9836bb67559ddebc": "Downloads öffnen",
   "6c20f0e321c37953": [["version"], " wird heruntergeladen."],
-  "c94fd55a1205c79a": [["version"], " wird heruntergeladen (", ["percent"], " %)."]
+  "c94fd55a1205c79a": [["version"], " wird heruntergeladen (", ["percent"], " %)."],
+  "7ac6c5e098aabe51": "WSL hat nicht rechtzeitig auf die Anfrage von wslpath geantwortet."
 }

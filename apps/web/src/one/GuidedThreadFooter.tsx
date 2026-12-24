@@ -1,5 +1,5 @@
 import { useRouter } from "@tanstack/react-router";
-import type { TimestampFormat } from "@t3tools/contracts";
+import type { TimestampFormat } from "@t3tools/contracts/settings";
 import { useGT } from "gt-react";
 import { ArrowRightIcon } from "lucide-react";
 import { use } from "react";

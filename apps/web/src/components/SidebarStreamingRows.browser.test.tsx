@@ -1,6 +1,6 @@
-import { RunId } from "@t3tools/contracts";
-import { createMemoryHistory } from "@tanstack/react-router";
+import { RunId } from "@t3tools/contracts/baseSchemas";
 import { DEFAULT_CLIENT_SETTINGS } from "@t3tools/contracts/settings";
+import { createMemoryHistory } from "@tanstack/react-router";
 import type * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import { expect, it, vi } from "vite-plus/test";

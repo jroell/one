@@ -1,13 +1,15 @@
 import { exhaustedUsageWindow } from "@t3tools/shared/usageLimits";
+import { PROVIDER_DISPLAY_NAMES } from "@t3tools/contracts/model";
+import type {
+  ProviderInstanceConfig,
+  ProviderInstanceId,
+} from "@t3tools/contracts/providerInstance";
+import type { ServerProvider } from "@t3tools/contracts/server";
 import {
   isUnconfiguredDefaultInstanceEnabled,
-  PROVIDER_DISPLAY_NAMES,
   providerInstanceConfigEnabledFlag,
   resolveProviderInstanceEnabled,
-  type ProviderInstanceConfig,
-  type ProviderInstanceId,
-  type ServerProvider,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/settings";
 
 export type ProviderFix =
   | { readonly kind: "none" }

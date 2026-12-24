@@ -1,9 +1,6 @@
 import { RegistryContext } from "@effect/atom-react";
-import {
-  AuthDiagnosticsReadScope,
-  type AuthSessionState,
-  type UsageSummary,
-} from "@t3tools/contracts";
+import { AuthDiagnosticsReadScope, type AuthSessionState } from "@t3tools/contracts/auth";
+import type { UsageSummary } from "@t3tools/contracts/usage";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";
 

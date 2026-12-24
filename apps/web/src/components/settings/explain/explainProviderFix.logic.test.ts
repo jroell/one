@@ -1,5 +1,6 @@
-import type { ProviderInstanceConfig, ServerProvider } from "@t3tools/contracts";
-import { resolveProviderInstanceEnabled } from "@t3tools/contracts";
+import type { ProviderInstanceConfig } from "@t3tools/contracts/providerInstance";
+import type { ServerProvider } from "@t3tools/contracts/server";
+import { resolveProviderInstanceEnabled } from "@t3tools/contracts/settings";
 import { describe, expect, it } from "vite-plus/test";
 
 import { chooseProviderFix, withProviderInstanceEnabled } from "./explainProviderFix.logic";

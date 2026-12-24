@@ -1,10 +1,13 @@
-import type { ConfirmDialogOptions, ConfirmDialogVariant } from "@t3tools/contracts";
+import type { ConfirmDialogOptions, ConfirmDialogVariant } from "@t3tools/contracts/ipc";
+import type { ReactNode } from "react";
 
 import { useThreadPopoutStore } from "./threadPopoutStore";
 
 /** `confirmLabel` names the action on the confirm button ("Delete thread"); callers build it with `destructiveConfirm`. */
 export type ConfirmDialogRequestOptions = ConfirmDialogOptions & {
   readonly confirmLabel?: string;
+  /** Scrolls between the question and the buttons. */
+  readonly details?: ReactNode;
 };
 
 export function destructiveConfirm(confirmLabel: string): ConfirmDialogRequestOptions {
@@ -16,6 +19,7 @@ type Confirmation = {
   readonly variant: ConfirmDialogVariant;
   readonly initialFocus: ConfirmDialogOptions["initialFocus"];
   readonly confirmLabel: string | undefined;
+  readonly details: ReactNode;
 };
 
 type ConfirmDialogState =
@@ -37,8 +41,8 @@ function createConfirmDialogQueue() {
   function showNext() {
     const next = pending[0];
     if (!next) return publish(idleState);
-    const { message, variant, initialFocus, confirmLabel } = next;
-    publish({ status: "confirming", message, variant, initialFocus, confirmLabel });
+    const { message, variant, initialFocus, confirmLabel, details } = next;
+    publish({ status: "confirming", message, variant, initialFocus, confirmLabel, details });
   }
 
   function reset() {
@@ -63,6 +67,7 @@ function createConfirmDialogQueue() {
           variant: options?.variant ?? "default",
           initialFocus: options?.initialFocus,
           confirmLabel: options?.confirmLabel,
+          details: options?.details,
           resolve,
         });
         if (state.status === "idle") showNext();

@@ -1,12 +1,10 @@
 import { useAtomValue } from "@effect/atom-react";
 import { resolveProviderInstanceDisplayName } from "@t3tools/client-runtime/state/provider-instance-display";
 import { isAtomCommandInterrupted } from "@t3tools/client-runtime/state/runtime";
-import {
-  AuthSettingsWriteScope,
-  type EnvironmentId,
-  type ModelSelection,
-  type ServerProvider,
-} from "@t3tools/contracts";
+import { AuthSettingsWriteScope } from "@t3tools/contracts/auth";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { ModelSelection } from "@t3tools/contracts/modelSelection";
+import type { ServerProvider } from "@t3tools/contracts/server";
 import { modelSelectionsEqual } from "@t3tools/shared/model";
 import { exhaustedUsageWindow, fallbackOfferFor } from "@t3tools/shared/usageLimits";
 import { formatUpcomingTimestamp } from "../../timestampFormat";

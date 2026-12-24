@@ -1,5 +1,5 @@
 import { synthesizeCloudSpeech } from "@t3tools/client-runtime/voice-input";
-import type { EnvironmentId } from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import * as Option from "effect/Option";
 import { useGT } from "gt-react";
 import { useSyncExternalStore } from "react";

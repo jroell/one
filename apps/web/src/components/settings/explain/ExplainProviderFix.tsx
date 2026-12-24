@@ -1,5 +1,5 @@
 import { useAtomValue } from "@effect/atom-react";
-import type { EnvironmentId } from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import { useRouter } from "@tanstack/react-router";
 import { useGT } from "gt-react";
 import { useState } from "react";
@@ -25,7 +25,7 @@ export function ExplainProviderFix({
   const gt = useGT();
   const providers = useAtomValue(providersIgnoringCheckedAtAtom(environmentId));
   const settings = useEnvironmentSettings(environmentId);
-  const persist = useProviderInstancePersister(environmentId, settings);
+  const persist = useProviderInstancePersister(environmentId);
   const [busy, setBusy] = useState(false);
   const now = Date.parse(`${useNowMinute()}:00.000Z`);
   const fix = chooseProviderFix({ instances: settings.providerInstances, providers, now });

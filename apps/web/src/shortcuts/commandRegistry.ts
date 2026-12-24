@@ -1,4 +1,4 @@
-import type { KeybindingCommand } from "@t3tools/contracts";
+import type { KeybindingCommand } from "@t3tools/contracts/keybindings";
 import { useSyncExternalStore } from "react";
 
 /** What a palette row knows that a key press does not. A key passes none. */

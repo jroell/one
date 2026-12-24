@@ -1,12 +1,12 @@
 import {
   MessageId,
-  ProviderDriverKind,
   ProviderThreadId,
   ProviderTurnId,
   RunId,
   RuntimeRequestId,
   TurnItemId,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/baseSchemas";
+import { ProviderDriverKind } from "@t3tools/contracts/providerInstance";
 import { type LegendListRef } from "@legendapp/list/react";
 import { createRef, type ComponentProps } from "react";
 import { expect, it, onTestFinished, vi } from "vite-plus/test";

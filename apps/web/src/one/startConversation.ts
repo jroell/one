@@ -5,19 +5,17 @@ import {
   scopedThreadKey,
 } from "@t3tools/client-runtime/environment";
 import { resolveProviderInstanceDisplayName } from "@t3tools/client-runtime/state/provider-instance-display";
-import {
-  MESSAGE_AGENT_CONTEXT_MAX_CHARS,
-  type EnvironmentId,
-  type ModelSelection,
-  type ScopedThreadRef,
-  type ServerProvider,
-  type TimestampFormat,
-} from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import { MESSAGE_AGENT_CONTEXT_MAX_CHARS } from "@t3tools/contracts/composerContext";
+import type { ScopedThreadRef } from "@t3tools/contracts/environment";
+import type { ModelSelection } from "@t3tools/contracts/modelSelection";
+import type { ServerProvider } from "@t3tools/contracts/server";
+import type { TimestampFormat } from "@t3tools/contracts/settings";
 import { type M, mSource, msg, useMessages } from "gt-react";
 import { useContext } from "react";
 import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
 import { RegistryContext } from "@effect/atom-react";
-import type { AtomRegistry } from "effect/reactivity";
+import type * as AtomRegistry from "effect/reactivity/AtomRegistry";
 import { useRouter } from "@tanstack/react-router";
 
 import { useComposerDraftStore } from "~/composerDraftStore";

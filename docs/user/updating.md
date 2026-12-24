@@ -54,3 +54,10 @@ Turn on **Automatically update provider CLIs** in **Settings → Providers → A
 - **Failed update**: Run `vp i` again, confirm you rebuilt on the host machine (not just the client), and check that only one server owns the One home directory (`~/.one` for an installed app).
 - **Update refused: run the command from the refusal on the server machine**: With a large database, or after an earlier database upgrade timed out, the server refuses an update from the app and keeps running. Stop the background service, copy the database file the message names (with any `-wal` and `-shm` files beside it), then run the command from the message in a terminal outside One, since stopping the service closes One's terminals. It has no time limit but makes no backup, and the server is down until the upgrade ends. Follow "Upgrading database (N of M)" in `userdata/logs/boot-service.log` in that One home.
 - **Desktop won't start**: If the recovery window reports an incompatible migration history, a newer build already wrote to the database: build that commit or a later one again. Otherwise use **Copy details** in the recovery window for a bug report, then rebuild from the last commit that worked (`git checkout <commit>`, `vp i`, build again).
+
+### Update refused: old service launcher
+
+Updating from the app replaces the server, but the background service's launcher keeps running until the service restarts. A launcher from before December 17, 2026 can damage the database if an update rolls back, so One refuses the update and leaves everything running.
+
+- If the message gives a `t3 service restart` command, run it on the server machine, wait for the server to reconnect, then update again.
+- Otherwise, rebuild and reinstall One on that machine from this repo, as in [Update One](#update-one), then run `t3 service restart`.

@@ -1,4 +1,4 @@
-import type { VcsDiscoveryItem } from "@t3tools/contracts";
+import type { VcsDiscoveryItem } from "@t3tools/contracts/sourceControl";
 import * as Option from "effect/Option";
 import { describe, expect, it } from "vite-plus/test";
 
