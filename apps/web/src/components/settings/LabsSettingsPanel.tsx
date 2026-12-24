@@ -61,9 +61,7 @@ export function LabsSettingsPanel() {
         <BackgroundCompactionRow />
         <DeleteOldToolCallsRow />
       </SettingsSection>
-      <SettingsSection title={gt`Worktrees`}>
-        <FastWorktreeCheckoutRow />
-      </SettingsSection>
+      <WorktreesSection />
     </SettingsPageContainer>
   );
 }
@@ -408,7 +406,8 @@ function BackgroundCompactionRow() {
 }
 
 /** Shows only when every machine in scope is a Mac, since only macOS servers honor it. */
-function FastWorktreeCheckoutRow() {
+/** Its only row needs a machine that can do it, so the heading goes with the row. */
+function WorktreesSection() {
   const searchableSetting = useSearchableSetting();
   const { scope, connectedEnvironments } = useSettingsScope();
   const settings = useScopedSettings();
@@ -425,20 +424,24 @@ function FastWorktreeCheckoutRow() {
   )
     return null;
   return (
-    <SettingsRow
-      serverScoped
-      {...searchableSetting("worktree-fast-checkout")}
-      settingKeys={["fastWorktreeCheckout"]}
-      description={gt`On a Mac, make new worktrees from a cached checkout instead of writing every file. Git’s normal checkout is used when that is not possible. Turning this off deletes the cache.`}
-      control={
-        <ScopedSwitch
-          settingKeys={["fastWorktreeCheckout"]}
-          checked={settings.fastWorktreeCheckout}
-          onCheckedChange={(checked) => updateSettings({ fastWorktreeCheckout: Boolean(checked) })}
-          aria-label={gt`Fast worktree checkout`}
-        />
-      }
-    />
+    <SettingsSection title={gt`Worktrees`}>
+      <SettingsRow
+        serverScoped
+        {...searchableSetting("worktree-fast-checkout")}
+        settingKeys={["fastWorktreeCheckout"]}
+        description={gt`On a Mac, make new worktrees from a cached checkout instead of writing every file. Git’s normal checkout is used when that is not possible. Turning this off deletes the cache.`}
+        control={
+          <ScopedSwitch
+            settingKeys={["fastWorktreeCheckout"]}
+            checked={settings.fastWorktreeCheckout}
+            onCheckedChange={(checked) =>
+              updateSettings({ fastWorktreeCheckout: Boolean(checked) })
+            }
+            aria-label={gt`Fast worktree checkout`}
+          />
+        }
+      />
+    </SettingsSection>
   );
 }
 

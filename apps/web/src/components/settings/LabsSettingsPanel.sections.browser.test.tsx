@@ -25,7 +25,7 @@ vi.mock(import("./SettingsScopeContext"), async (original) => ({
 import { LabsSettingsPanel } from "./LabsSettingsPanel";
 
 describe("Labs page", () => {
-  it("groups its switches under four headings of at most three rows each, not one wall of rows", async () => {
+  it("groups its switches under headings of at most four rows each, and draws no heading without a row", async () => {
     await using screen = await render(<LabsSettingsPanel />, { router: "/settings/labs" });
 
     const sections = [...screen.container.querySelectorAll("section")];
@@ -33,7 +33,6 @@ describe("Labs page", () => {
       "Sidebar and composer",
       "Sharing and linking",
       "Agents and workflows",
-      "Devices and worktrees",
     ]);
     for (const section of sections) {
       const rows = section.querySelectorAll('[data-slot="settings-row"]').length;
