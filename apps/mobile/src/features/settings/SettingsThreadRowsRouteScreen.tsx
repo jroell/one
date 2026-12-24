@@ -95,7 +95,7 @@ function useSampleChipContent(): ThreadRowItemContent {
       workspaceRoot: null,
       faviconPath: null,
     },
-    projectDisplayName: "t3code",
+    projectDisplayName: "one",
     branch: "t3/mobile-workflows",
     isWorktree: true,
     issues: [{ displayKey: "#41" }, { displayKey: "#42" }],
