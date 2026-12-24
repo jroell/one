@@ -62,16 +62,23 @@ describe("environment themes", () => {
     );
     expect(partial?.colors).toEqual({
       ...getStandardThemeColors("dark"),
-      canvas: "#000000",
-      chrome: "#000000",
-      toolbar: "#000000",
-      terminalBackground: "#000000",
-      messageSurface: "#1e1e1e",
+      canvas: "#0a0908",
+      chrome: "#0a0908",
+      toolbar: "#0a0908",
+      terminalBackground: "#0a0908",
+      surface: "#17140f",
+      surfaceRaised: "#17140f",
+      messageSurface: "#17140f",
       text: toCanonicalThemeColor("#ffffff"),
     });
     expect(lightVariant?.variants?.light).toEqual({
       ...getStandardThemeColors("light"),
-      messageSurface: "#ebebed",
+      chrome: "#faf7f1",
+      toolbar: "#faf7f1",
+      terminalBackground: "#faf7f1",
+      surface: "#fffaf0",
+      surfaceRaised: "#fffaf0",
+      messageSurface: "#f1ebe0",
       canvas: toCanonicalThemeColor("#eff1f5"),
     });
   });
