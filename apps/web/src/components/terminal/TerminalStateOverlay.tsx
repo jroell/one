@@ -2,7 +2,7 @@ import type { TerminalSessionState } from "@t3tools/client-runtime/state/termina
 import { T, useGT, Var } from "gt-react";
 import { CircleAlertIcon } from "lucide-react";
 import { useSyncExternalStore } from "react";
-import type { Atom } from "effect/reactivity";
+import type * as Atom from "effect/reactivity/Atom";
 
 import { Button } from "~/components/ui/button";
 import { Spinner } from "~/components/ui/spinner";

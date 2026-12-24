@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vite-plus/test";
 
 import { render } from "../../test/render";
 import { status, summary } from "../components/usage/usageFixtures";
-import { AsyncResult } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 
 import { type EnvironmentUsageStatus, settledSummaryCount, summaryUnder, useUsage } from "./usage";
 

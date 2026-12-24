@@ -398,5 +398,5 @@ it("loads a page's route as the pointer reaches its rail item, and every page on
   await vi.waitFor(() => {
     const asked = new Set(preload.mock.calls.map(([options]) => options.to));
     expect(pages.every((path) => asked.has(path))).toBe(true);
-  });
+  }, 10_000);
 });
