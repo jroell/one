@@ -10144,7 +10144,7 @@
   "390b19792f7b1601": ["Zapomnić ", ["label"], "? Agenci tutaj przestaną tam pracować, a ich sesja na ", ["label"], " również się zakończy, jeśli odpowiada."],
   "686a18e824097bd3": "Zapomnij komputer",
   "0c2beb684fd0c722": [["label"], " nie odpowiedział"],
-  "f9e11856ca5c2b7e": ["Odwołaj \"One · …\" w Udostępnianiu i dostępie ", ["label"], "'s, aby tam też zakończyć sesję."],
+  "06d55660ecf57ffd": ["Odwołaj ten komputer w Udostępnianiu i dostępie na ", ["label"], ", aby tam też zakończyć sesję."],
   "135dc50eb50cd920": "Nie udało się zapomnieć powiązania",
   "130e51beb6cf5aad": "Powiąż środowisko",
   "122c3e355699e69d": "Agenci tutaj będą wtedy mogli uruchamiać wątki tam, wysyłać wiadomości i czekać na nie. Pojawi się w sekcji Autoryzowani klienci w Udostępnianiu i dostępie tamtego środowiska, gdzie można to unieważnić.",

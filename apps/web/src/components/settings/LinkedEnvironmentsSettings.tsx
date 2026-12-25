@@ -788,7 +788,7 @@ export function useForgetPeerLink(environmentId: EnvironmentId, link: PeerLinkSu
         toastManager.add({
           type: "warning",
           title: gt`${{ label: link.label }} did not answer`,
-          description: gt`Revoke "One · …" in ${{ label: link.label }}'s Sharing & access to end the session there too.`,
+          description: gt`Revoke this machine in ${{ label: link.label }}'s Sharing & access to end the session there too.`,
         });
       }
     } else if (!isAtomCommandInterrupted(result)) {

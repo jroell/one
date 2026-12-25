@@ -9226,7 +9226,7 @@
   "390b19792f7b1601": ["Glöm ", ["label"], "? Agenter här slutar arbeta där, och deras session på ", ["label"], " avslutas också om den svarar."],
   "686a18e824097bd3": "Glöm datorn",
   "0c2beb684fd0c722": [["label"], " svarade inte"],
-  "f9e11856ca5c2b7e": ["Återkalla ”One · …” under Delning och åtkomst på ", ["label"], " för att avsluta sessionen där också."],
+  "06d55660ecf57ffd": ["Återkalla den här datorn under Delning och åtkomst på ", ["label"], " för att avsluta sessionen där också."],
   "135dc50eb50cd920": "Kunde inte glömma länken",
   "130e51beb6cf5aad": "Länka en miljö",
   "122c3e355699e69d": "Agenter här kan sedan starta, skicka meddelanden till och vänta på trådar där. Den visas under Auktoriserade klienter i miljöns Delning och åtkomst, där den kan återkallas.",

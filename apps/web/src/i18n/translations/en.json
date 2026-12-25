@@ -8954,7 +8954,7 @@
   "390b19792f7b1601": ["Forget ", ["label"], "? Agents here stop working there, and their session on ", ["label"], " ends too if it answers."],
   "686a18e824097bd3": "Forget machine",
   "0c2beb684fd0c722": [["label"], " did not answer"],
-  "f9e11856ca5c2b7e": ["Revoke \"One · …\" in ", ["label"], "'s Sharing & access to end the session there too."],
+  "06d55660ecf57ffd": ["Revoke this machine in ", ["label"], "'s Sharing & access to end the session there too."],
   "135dc50eb50cd920": "Could not forget the link",
   "130e51beb6cf5aad": "Link an environment",
   "122c3e355699e69d": "Agents here can then launch, message and wait on threads there. It appears under Authorized clients in that environment's Sharing & access, where it can be revoked.",
