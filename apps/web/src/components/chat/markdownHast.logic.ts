@@ -1,3 +1,5 @@
+import type { Nodes } from "hast";
+
 export function plainHastText(node: unknown): string | null {
   if (!node || typeof node !== "object" || !("children" in node) || !Array.isArray(node.children)) {
     return null;
@@ -74,4 +76,12 @@ export function isWhollyBoldParagraph(node: unknown): boolean {
   );
   const only = meaningful.length === 1 ? meaningful[0] : undefined;
   return only?.type === "element" && only.tagName === "strong" && hastHasText(only);
+}
+
+/** Every link target in `node`. */
+export function hastUrls(node: Nodes): string[] {
+  if (node.type !== "element" && node.type !== "root") return [];
+  const href = node.type === "element" ? node.properties.href : undefined;
+  const nested = node.children.flatMap(hastUrls);
+  return typeof href === "string" ? [href, ...nested] : nested;
 }

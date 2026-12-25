@@ -190,5 +190,8 @@
   "9836bb67559ddebc": "Abrir descargas",
   "6c20f0e321c37953": ["Descargando ", ["version"], "."],
   "c94fd55a1205c79a": ["Descargando ", ["version"], " (", ["percent"], " %)."],
-  "7ac6c5e098aabe51": "Se agotó el tiempo de espera de wslpath mientras esperaba una respuesta de WSL."
+  "7ac6c5e098aabe51": "Se agotó el tiempo de espera de wslpath mientras esperaba una respuesta de WSL.",
+  "98f22d2462790e6b": "¿Desactivar el entorno local?",
+  "50410c3b94fe5b60": "El servicio en segundo plano ya está en ejecución, así que One no puede iniciar su propio servidor. El servicio seguirá en ejecución y puedes conectarte a él en Ajustes → Entornos.",
+  "ef38662af2745542": "Desactivar y abrir"
 }

@@ -72,7 +72,7 @@ One runs the coding agents installed on your machine and puts every thread behin
   <tr>
     <td width="50%" valign="top">
       <h3>Multi-agent orchestration</h3>
-      Switch providers or models mid-thread without losing context. Run Claude Code, Codex, OpenCode, Grok Build, Antigravity, Kiro, Pi, Muse Code, fx, and any ACP agent side by side instead of babysitting six terminal tabs.
+      Switch providers or models mid-thread without losing context. Run Claude Code, Codex, OpenCode, Grok Build, Antigravity, Kiro, Pi, Muse Code, fx, GitHub Copilot, and any ACP agent side by side instead of babysitting six terminal tabs.
     </td>
     <td width="50%" valign="top">
       <h3>Bring your own subscriptions</h3>
@@ -132,7 +132,7 @@ flowchart LR
   subgraph Agents["Local & ACP Agent CLIs"]
     A1["Claude Code / Codex"]
     A2["OpenCode / Grok Build / Antigravity"]
-    A3["Kiro / Pi / Muse Code / fx / ACP Registry"]
+    A3["Kiro / Pi / Muse Code / fx / GitHub Copilot / ACP Registry"]
   end
 
   Desktop --> Route
@@ -150,19 +150,20 @@ flowchart LR
 
 Install and sign in to at least one provider on the machine running the server. You can add multiple instances of the same provider in **Settings -> Providers** for separate accounts, API keys, or custom binary paths.
 
-| Agent            | CLI / Setup                                                              | Authentication                          | Notes                                                                     |
-| ---------------- | ------------------------------------------------------------------------ | --------------------------------------- | ------------------------------------------------------------------------- |
-| **Claude Code**  | [Claude Code](https://claude.com/product/claude-code)                    | `claude auth login`                     | Full streaming, tool approvals, and mid-thread switching                  |
-| **Codex**        | [Codex CLI](https://developers.openai.com/codex/cli) or managed runtime  | `codex login` or ChatGPT sign-in        | Supports managed runtime without a manual `PATH` entry                    |
-| **Cursor**       | [Cursor CLI](https://cursor.com/cli) (`cursor-agent`)                    | `agent login`                           | Managed updates supported from provider settings                          |
-| **OpenCode**     | [OpenCode](https://opencode.ai)                                          | `opencode auth login`                   | Open-source provider integration                                          |
-| **Grok Build**   | [Grok Build CLI](https://x.ai/cli)                                       | `grok login`                            | Context usage tracking and streaming support                              |
-| **Antigravity**  | Managed runtime in Settings                                              | Google sign-in in Settings -> Providers | Installs and updates inside One                                           |
-| **Kiro**         | [Kiro CLI](https://kiro.dev/docs/cli/)                                   | `kiro-cli login`                        | CLI provider adapter                                                      |
-| **Pi**           | [Pi setup guide](./docs/user/providers-pi.md#set-up-pi) (Node.js 22.19+) | Run `pi`, then `/login`                 | Node-based agent runtime                                                  |
-| **Muse Code**    | [Muse Code](https://dev.meta.ai/docs/muse-code)                          | `muse login`                            | Enable in Settings -> Providers                                           |
-| **fx**           | [fx](https://fx.sh) (`fx.sh/setup.sh`)                                   | `fx login`                              | Lightweight CLI agent                                                     |
-| **ACP Registry** | Settings -> Providers -> Add provider -> Show more                       | Per-agent setup                         | Supports GitHub Copilot and any [ACP](./docs/user/providers-acp.md) agent |
+| Agent              | CLI / Setup                                                              | Authentication                          | Notes                                                    |
+| ------------------ | ------------------------------------------------------------------------ | --------------------------------------- | -------------------------------------------------------- |
+| **Claude Code**    | [Claude Code](https://claude.com/product/claude-code)                    | `claude auth login`                     | Full streaming, tool approvals, and mid-thread switching |
+| **Codex**          | [Codex CLI](https://developers.openai.com/codex/cli) or managed runtime  | `codex login` or ChatGPT sign-in        | Supports managed runtime without a manual `PATH` entry   |
+| **Cursor**         | [Cursor CLI](https://cursor.com/cli) (`cursor-agent`)                    | `agent login`                           | Managed updates supported from provider settings         |
+| **OpenCode**       | [OpenCode](https://opencode.ai)                                          | `opencode auth login`                   | Open-source provider integration                         |
+| **Grok Build**     | [Grok Build CLI](https://x.ai/cli)                                       | `grok login`                            | Context usage tracking and streaming support             |
+| **Antigravity**    | Managed runtime in Settings                                              | Google sign-in in Settings -> Providers | Installs and updates inside One                          |
+| **Kiro**           | [Kiro CLI](https://kiro.dev/docs/cli/)                                   | `kiro-cli login`                        | CLI provider adapter                                     |
+| **Pi**             | [Pi setup guide](./docs/user/providers-pi.md#set-up-pi) (Node.js 22.19+) | Run `pi`, then `/login`                 | Node-based agent runtime                                 |
+| **Muse Code**      | [Muse Code](https://dev.meta.ai/docs/muse-code)                          | `muse login`                            | Enable in Settings -> Providers                          |
+| **fx**             | [fx](https://fx.sh) (`fx.sh/setup.sh`)                                   | `fx login`                              | Lightweight CLI agent                                    |
+| **GitHub Copilot** | [Copilot CLI](./docs/user/providers-copilot.md)                          | Welcome page or Settings -> Providers   | Uses your Copilot plan; off by default                   |
+| **ACP Registry**   | Settings -> Providers -> Add provider -> Show more                       | Per-agent setup                         | Supports any [ACP](./docs/user/providers-acp.md) agent   |
 
 ## Quickstart and Build from Source
 

@@ -159,7 +159,12 @@ export function MarkdownTable({
           </MenuPopup>
         </Menu>
       </div>
-      <ScrollArea radius="none" chainVerticalScroll scrollFade className="w-full max-w-full">
+      <ScrollArea
+        radius="none"
+        chainVerticalScroll
+        scrollFade="horizontal"
+        className="w-full max-w-full"
+      >
         <table {...props}>{children}</table>
       </ScrollArea>
     </div>

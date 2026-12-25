@@ -190,5 +190,8 @@
   "9836bb67559ddebc": "Otwórz stronę pobierania",
   "6c20f0e321c37953": ["Pobieranie wersji ", ["version"], "."],
   "c94fd55a1205c79a": ["Pobieranie wersji ", ["version"], " (", ["percent"], "%)."],
-  "7ac6c5e098aabe51": "Upłynął limit czasu oczekiwania programu wslpath na odpowiedź WSL."
+  "7ac6c5e098aabe51": "Upłynął limit czasu oczekiwania programu wslpath na odpowiedź WSL.",
+  "98f22d2462790e6b": "Wyłączyć środowisko lokalne?",
+  "50410c3b94fe5b60": "Usługa w tle już działa, więc One nie może uruchomić własnego serwera. Usługa będzie nadal działać i możesz się z nią połączyć w sekcji Ustawienia → Środowiska.",
+  "ef38662af2745542": "Wyłącz i otwórz"
 }

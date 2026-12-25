@@ -190,5 +190,8 @@
   "9836bb67559ddebc": "Öppna nedladdningssidan",
   "6c20f0e321c37953": ["Laddar ner ", ["version"], "."],
   "c94fd55a1205c79a": ["Laddar ner ", ["version"], " (", ["percent"], " %)."],
-  "7ac6c5e098aabe51": "Tidsgränsen för wslpath överskreds i väntan på svar från WSL."
+  "7ac6c5e098aabe51": "Tidsgränsen för wslpath överskreds i väntan på svar från WSL.",
+  "98f22d2462790e6b": "Stänga av den lokala miljön?",
+  "50410c3b94fe5b60": "Bakgrundstjänsten körs redan, så One kan inte starta sin egen server. Tjänsten fortsätter köras och du kan ansluta till den under Inställningar → Miljöer.",
+  "ef38662af2745542": "Stäng av och öppna"
 }

@@ -190,5 +190,8 @@
   "9836bb67559ddebc": "Voir les téléchargements",
   "6c20f0e321c37953": ["Téléchargement de ", ["version"], "."],
   "c94fd55a1205c79a": ["Téléchargement de ", ["version"], " (", ["percent"], " %)."],
-  "7ac6c5e098aabe51": "Le délai d’attente de wslpath a expiré sans réponse de WSL."
+  "7ac6c5e098aabe51": "Le délai d’attente de wslpath a expiré sans réponse de WSL.",
+  "98f22d2462790e6b": "Désactiver l’environnement local ?",
+  "50410c3b94fe5b60": "Le service en arrière-plan fonctionne déjà, donc One ne peut pas démarrer son propre serveur. Le service continue de fonctionner et vous pouvez vous y connecter dans Paramètres → Environnements.",
+  "ef38662af2745542": "Désactiver et ouvrir"
 }

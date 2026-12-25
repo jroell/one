@@ -190,5 +190,8 @@
   "9836bb67559ddebc": "Open downloads",
   "6c20f0e321c37953": ["Downloading ", ["version"], "."],
   "c94fd55a1205c79a": ["Downloading ", ["version"], " (", ["percent"], "%)."],
-  "7ac6c5e098aabe51": "wslpath timed out waiting for WSL to respond."
+  "7ac6c5e098aabe51": "wslpath timed out waiting for WSL to respond.",
+  "98f22d2462790e6b": "Turn off local environment?",
+  "50410c3b94fe5b60": "The background service is already running, so One can't start its own server. The service keeps running, and you can connect to it in Settings → Environments.",
+  "ef38662af2745542": "Turn off and open"
 }
