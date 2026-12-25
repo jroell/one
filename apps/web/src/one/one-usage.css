@@ -18,6 +18,7 @@
   --usage-series-cursor: oklch(0.3 0.01 73);
   --usage-series-opencode: oklch(0.34 0.04 233);
   --usage-series-pi: oklch(0.7 0.065 22);
+  --usage-series-github-copilot: oklch(0.53 0.1 325);
   /* Healthy quota and every unstated fill: bone, never white. Attention and error are the status
      colors and appear only as state. */
   --usage-neutral: color-mix(in oklab, var(--st-done) 82%, transparent);
@@ -32,6 +33,7 @@
   --usage-series-cursor: oklch(0.6 0.012 75);
   --usage-series-opencode: oklch(0.89 0.037 230);
   --usage-series-pi: oklch(0.7 0.065 22);
+  --usage-series-github-copilot: oklch(0.74 0.1 325);
 }
 
 /* Provider marks keep their shape and lose their brand colour: identity is the mark and the name,
