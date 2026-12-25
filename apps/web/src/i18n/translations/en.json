@@ -10031,6 +10031,7 @@
   "bbec70d5e3e29c7c": "Capture part of your screen and send it to a thread.",
   "9950c1c10db0c92e": "Agent providers, their accounts and models, and where usage is counted.",
   "7073b6229a82f66a": "Defaults for new projects and threads, snoozing and settling.",
+  "f5f77dcade9a9a88": "The MCP servers your agents can use.",
   "c765d70f26595b59": "The shared browser agents use, its profiles and recordings.",
   "bb52a74f6cdeb28d": "Simulators and emulators for the Device panel.",
   "4903ddc14a2d37a3": "Prompts that start threads on a schedule.",

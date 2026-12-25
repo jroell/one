@@ -54,6 +54,7 @@ export const SETTINGS_PAGE_INTROS: Readonly<Record<string, SettingsPageIntro>> =
     "/settings/threads",
     msg("Defaults for new projects and threads, snoozing and settling."),
   ),
+  "/settings/tools": section("/settings/tools", msg("The MCP servers your agents can use.")),
   "/settings/browser": section(
     "/settings/browser",
     msg("The shared browser agents use, its profiles and recordings."),
