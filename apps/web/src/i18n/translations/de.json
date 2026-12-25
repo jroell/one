@@ -9718,7 +9718,7 @@
   "390b19792f7b1601": [["label"], " vergessen? Agenten hier arbeiten dort nicht mehr, und ihre Sitzung auf ", ["label"], " endet ebenfalls, wenn es antwortet."],
   "686a18e824097bd3": "Rechner vergessen",
   "0c2beb684fd0c722": [["label"], " hat nicht geantwortet"],
-  "f9e11856ca5c2b7e": ["Widerrufe „One · …“ unter „Freigabe & Zugriff“ auf ", ["label"], ", um die Sitzung auch dort zu beenden."],
+  "06d55660ecf57ffd": ["Widerrufe diesen Computer unter „Freigabe & Zugriff“ auf ", ["label"], ", um die Sitzung auch dort zu beenden."],
   "135dc50eb50cd920": "Verknüpfung konnte nicht vergessen werden",
   "130e51beb6cf5aad": "Umgebung verknüpfen",
   "122c3e355699e69d": "Agenten hier können dort dann Threads starten, ihnen Nachrichten senden und auf sie warten. Sie erscheint unter „Autorisierte Clients“ in „Freigabe & Zugriff“ dieser Umgebung und kann dort widerrufen werden.",

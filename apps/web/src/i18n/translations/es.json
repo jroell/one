@@ -9482,7 +9482,7 @@
   "390b19792f7b1601": ["¿Olvidar ", ["label"], "? Los agentes de aquí dejan de trabajar allí, y su sesión en ", ["label"], " también termina si responde."],
   "686a18e824097bd3": "Olvidar máquina",
   "0c2beb684fd0c722": [["label"], " no respondió"],
-  "f9e11856ca5c2b7e": ["Revoca \"One · …\" en Compartir y acceso de ", ["label"], " para cerrar también la sesión allí."],
+  "06d55660ecf57ffd": ["Revoca esta máquina en Compartir y acceso de ", ["label"], " para cerrar también la sesión allí."],
   "135dc50eb50cd920": "No se pudo olvidar el vínculo",
   "130e51beb6cf5aad": "Vincular un entorno",
   "122c3e355699e69d": "Así los agentes de aquí podrán iniciar hilos allí, enviarles mensajes y esperarlos. Aparece en Clientes autorizados, en Compartir y acceso de ese entorno, donde se puede revocar.",

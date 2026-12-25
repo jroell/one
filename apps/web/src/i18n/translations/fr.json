@@ -9534,7 +9534,7 @@
   "390b19792f7b1601": ["Oublier ", ["label"], " ? Les agents d’ici cessent d’y travailler, et leur session sur ", ["label"], " prend fin aussi s’il répond."],
   "686a18e824097bd3": "Oublier la machine",
   "0c2beb684fd0c722": [["label"], " n’a pas répondu"],
-  "f9e11856ca5c2b7e": ["Révoquez « One · … » dans Partage et accès sur ", ["label"], " pour y fermer aussi la session."],
+  "06d55660ecf57ffd": ["Révoquez cette machine dans Partage et accès sur ", ["label"], " pour y fermer aussi la session."],
   "135dc50eb50cd920": "Impossible d’oublier l’association",
   "130e51beb6cf5aad": "Associer un environnement",
   "122c3e355699e69d": "Les agents d’ici pourront alors lancer des fils là-bas, leur envoyer des messages et les attendre. L’association apparaît sous Clients autorisés dans Partage et accès de cet environnement, où elle peut être révoquée.",
