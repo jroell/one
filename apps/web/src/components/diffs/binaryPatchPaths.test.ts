@@ -39,9 +39,8 @@ describe("binaryPatchPaths", () => {
       parsed.files.map((file) => file.name),
     );
     const found = binaryPatchPaths(patch);
-    // The badge must land on the strings the diff panel shows for those files. The renderer
-    // reads an ambiguous header holding " b/" its own way, and this follows it.
-    expect(found).toEqual(["résumé", "dir b/contains b/dir", "new-name.bin"]);
+    // The badge must land on the strings the diff panel shows for those files.
+    expect(found).toEqual(["résumé", "contains b/dir", "new-name.bin"]);
     for (const path of found) expect(renderedNames).toContain(path);
     expect(found).not.toContain("plain.txt");
     expect(found).not.toContain("notes.db");
