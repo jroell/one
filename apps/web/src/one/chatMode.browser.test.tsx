@@ -1022,6 +1022,18 @@ it("Chat mode shows no stage in Code mode, none while a request waits on the per
     );
     expect(screen.container.querySelector("[data-chat-stage]")).toBeNull();
   }
+  {
+    // The request arrives while the stage is up: the stage makes way for the waiting line.
+    using _mode = inMode("chat");
+    const props = stageProps();
+    await using screen = await renderTimeline(props);
+    await vi.waitFor(() =>
+      expect(screen.container.querySelector("[data-chat-stage]")).not.toBeNull(),
+    );
+    await screen.rerender(<MessagesTimeline {...props} awaitingUser="input" />);
+    await expect.element(screen.getByText("Waiting for you")).toBeVisible();
+    await vi.waitFor(() => expect(screen.container.querySelector("[data-chat-stage]")).toBeNull());
+  }
 });
 
 it("Chat mode hands the stage to the answer by a cross-fade with nothing moving: the answer sits where it will rest, and the stage leaves after its hold", async () => {

@@ -1071,9 +1071,8 @@ const ConversationTimeline = memo(function ConversationTimeline({
   const turnRunning = isWorking && latestRun?.turnEnded !== true;
   // The turn that is running now: every row after the last question you sent. A thread with no
   // question in it (one that was delegated or scheduled) starts it after the last finished answer.
-  const liveTurnIds = new Set(
-    turnRunning ? rows.slice(liveTurnStart(rows)).map((row) => row.id) : [],
-  );
+  const liveTurnRows = turnRunning ? rows.slice(liveTurnStart(rows)) : [];
+  const liveTurnIds = new Set(liveTurnRows.map((row) => row.id));
   const chatStage = useChatStage(
     listIdentityKey,
     chatMode ? findChatStageTarget(rows, { turnRunning, awaitingPerson: false }) : null,
@@ -2377,6 +2376,8 @@ const ConversationTimeline = memo(function ConversationTimeline({
   // The list redraws rows from this; a finished arrival animation must reach them.
   const listExtraData = {
     identity: listIdentityKey,
+    liveTurnStartId: liveTurnRows[0]?.id ?? null,
+    chatStageKey: chatStage && `${chatStage.userRowId}:${chatStage.active}`,
     sharedState,
     arrivalFresh: arrival.fresh,
     approvalSubjects,
