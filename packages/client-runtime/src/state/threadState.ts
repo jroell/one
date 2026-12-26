@@ -36,8 +36,8 @@ export function resolveThreadSyncPhase(input: {
     case "empty":
     case "cached":
       // Nothing is outstanding: the thread shows what it has until something subscribes to it.
-      if (!input.detailExists) return "loading";
-      return input.hasError ? "failed" : null;
+      if (input.hasError) return "failed";
+      return input.detailExists ? null : "loading";
     case "synchronizing":
       if (input.hasError) return "failed";
       return input.detailExists ? "syncing" : "loading";
