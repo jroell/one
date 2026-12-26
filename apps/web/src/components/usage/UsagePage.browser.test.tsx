@@ -249,8 +249,8 @@ describe("UsagePage reopening", () => {
       view.environments = [status("heightA", { isPending: true })];
       await using screen = await open(30);
       await expect.element(page.getByText("Reading usage…")).toBeVisible();
-      const heightOf = () =>
-        document.querySelector(".usage-summary")!.getBoundingClientRect().height;
+      // The page scales in as it opens, so read the layout height, which transforms leave alone.
+      const heightOf = () => document.querySelector<HTMLElement>(".usage-summary")!.offsetHeight;
       const waiting = heightOf();
       view.environments = [
         status("heightA", {
