@@ -129,8 +129,11 @@ test(
         return null;
       }, active);
     const saveReplies = () => browser.evaluate(() => window.configHold!.saveReplies.size);
-    const rename = async (slug: string, name: string) => {
-      await screen.getByRole("button", `Edit ${slug}`, { exact: true }).tap();
+    const actions = (model: string) =>
+      screen.getByRole("button", `More actions for ${model}`, { exact: true });
+    const rename = async (model: string, name: string) => {
+      await actions(model).tap();
+      await screen.getByRole("menuitem", "Edit name and options", { exact: true }).tap();
       // The provider display name field above the models list has the same name.
       await screen.getByRole("textbox", "Display name", { exact: true }).last().fill(name);
       await screen.getByRole("button", "Save", { exact: true }).tap();
@@ -140,13 +143,13 @@ test(
     try {
       await runPromise(settings.seed);
       await t3.open("/settings/providers?instanceId=codex");
-      await expect(screen.getByRole("button", "Edit model-a", { exact: true })).toBeVisible();
+      await expect(actions("Original A")).toBeVisible();
 
       const before = await saveReplies();
       await hold(true);
-      await rename("model-a", "Entered A");
+      await rename("Original A", "Entered A");
       await expect.poll(saveReplies).toBe(before + 1);
-      await rename("model-b", "Entered B");
+      await rename("Original B", "Entered B");
       await expect.poll(saveReplies).toBe(before + 2);
       await hold(false);
 

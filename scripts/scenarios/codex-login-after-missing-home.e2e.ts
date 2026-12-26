@@ -91,9 +91,7 @@ test(
       await screen.getByText("Unavailable", { exact: true }).first().waitFor();
       await runPromise(run(binaryPath, ["login"]));
       try {
-        await expect(
-          screen.getByText("Authenticated · OpenAI API Key", { exact: true }).first(),
-        ).toBeVisible();
+        await expect(screen.getByText(/^OpenAI API Key/).first()).toBeVisible();
       } finally {
         await app.screenshot("codex-provider-status-after-terminal-login");
       }
@@ -107,11 +105,9 @@ test(
           yield* fs.makeDirectory(home);
         }),
       );
-      const status = screen
-        .getByText(/^(?:Authenticated · OpenAI API Key|Not authenticated)$/)
-        .first();
+      const status = screen.getByText(/^(?:OpenAI API Key|Not signed in$)/).first();
       try {
-        await expect.soft(status).toHaveText("Not authenticated");
+        await expect.soft(status).toHaveText("Not signed in");
       } finally {
         await app.screenshot("codex-provider-status-after-home-replacement");
       }
