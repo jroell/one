@@ -54,9 +54,9 @@ const TOPICS: Readonly<Record<ExplainTopicId, ExplainTopic>> = {
   ...MORE_TOPICS,
   "usage-providers": {
     id: "usage-providers",
-    title: msg("Usage providers"),
+    title: msg("Usage sources"),
     whatItIs: msg(
-      "Usage providers show how much of your AI subscriptions is left when your accounts live somewhere other than this device, such as on a server you run yourself. It appears under Usage.",
+      "Usage sources show how much of your AI subscriptions is left when your accounts live somewhere other than this device, such as on a server you run yourself. It appears under Usage.",
     ),
     verdict: msg(
       "Most people do not need this: if you sign in to one account per provider on this device, Usage already shows your limits.",

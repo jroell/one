@@ -70,7 +70,7 @@ describe("the Explain control", () => {
     await expect.element(popup).toBeVisible();
     const verdict = popup.querySelector<HTMLElement>("[data-explain-verdict]")!;
     expect(popup.textContent).toContain(
-      "Usage providers show how much of your AI subscriptions is left",
+      "Usage sources show how much of your AI subscriptions is left",
     );
     expect(verdict.textContent).toContain("Most people do not need this");
     const ask = page.getByRole("button", { name: "Ask One about this" });
