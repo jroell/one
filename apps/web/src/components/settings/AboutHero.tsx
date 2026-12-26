@@ -1,6 +1,7 @@
 import { T, useLocale } from "gt-react";
 
-import { APP_BASE_NAME, APP_BUILD_DATE, APP_STAGE_LABEL, APP_VERSION } from "../../branding";
+import { APP_BASE_NAME, APP_BUILD_DATE, APP_STAGE_LABEL } from "../../branding";
+import { useRunningAppVersion } from "../../state/desktopUpdate";
 import { OneMark } from "../../one/OneMark";
 import { SettingsSearchTarget } from "./settingsLayout";
 
@@ -17,6 +18,7 @@ export function formatBuildDay(day: string | null, locale?: string): string | nu
 export function AboutHero({ id }: { readonly id?: string }) {
   const locale = useLocale();
   const buildDay = formatBuildDay(APP_BUILD_DATE, locale);
+  const version = useRunningAppVersion();
   return (
     <SettingsSearchTarget
       {...(id === undefined ? {} : { id })}
@@ -29,7 +31,7 @@ export function AboutHero({ id }: { readonly id?: string }) {
       <div className="flex min-w-0 flex-col items-center gap-1.5">
         <p data-settings-about-name="">{APP_BASE_NAME}</p>
         <p data-settings-about-version="">
-          <T>Version</T> <span>{APP_VERSION}</span>
+          <T>Version</T> <span>{version}</span>
           {APP_STAGE_LABEL ? <span> · {APP_STAGE_LABEL}</span> : null}
         </p>
         {buildDay === null ? null : (

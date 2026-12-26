@@ -35,7 +35,7 @@ describe("device source row", () => {
           <SettingsRow title="Use devices" description={description} />
         </div>
         <div data-testid="source">
-          <DeviceSourceRow row={local()} />
+          <DeviceSourceRow row={local()} openCardRef={{ current: null }} />
         </div>
       </div>,
       { router: false },
@@ -50,16 +50,22 @@ describe("device source row", () => {
 
   it("says nothing has been checked until a platform is reported, then shows the platforms instead", async () => {
     const check = vi.fn();
-    await using unreported = await render(<DeviceSourceRow row={{ ...local(), check }} />, {
-      router: false,
-    });
+    await using unreported = await render(
+      <DeviceSourceRow row={{ ...local(), check }} openCardRef={{ current: null }} />,
+      {
+        router: false,
+      },
+    );
     await expect.element(page.getByText(/Not checked yet/)).toBeVisible();
     await userEvent.click(page.getByRole("button", { name: "Check now" }));
     expect(check).toHaveBeenCalledOnce();
     await unreported.unmount();
 
     await using reported = await render(
-      <DeviceSourceRow row={local([{ platform: "ios", available: true }])} />,
+      <DeviceSourceRow
+        row={local([{ platform: "ios", available: true }])}
+        openCardRef={{ current: null }}
+      />,
       { router: false },
     );
     expect(reported.container.textContent).not.toContain("Not checked yet");
@@ -71,7 +77,7 @@ describe("device source row", () => {
   it("keeps the title whole in a 300 px row by moving 'Not checked yet' under the text", async () => {
     await using screen = await render(
       <div className="w-[300px]">
-        <DeviceSourceRow row={{ ...local(), check: vi.fn() }} />
+        <DeviceSourceRow row={{ ...local(), check: vi.fn() }} openCardRef={{ current: null }} />
       </div>,
       { router: false },
     );

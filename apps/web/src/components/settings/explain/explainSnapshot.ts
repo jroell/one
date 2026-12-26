@@ -64,7 +64,7 @@ const STATE_WORDS = {
 
 function planOf(provider: ServerProvider, resolve: MessageResolver): string | null {
   if (provider.auth.status !== "authenticated") return null;
-  const label = providerAuthLabel(provider.auth, resolve);
+  const label = providerAuthLabel(provider, resolve);
   return label === undefined ? null : plainFreeText(providerPlanLabel(label));
 }
 

@@ -304,7 +304,7 @@ function PullRequestRowImpl({
               </span>
             </>
           }
-          metaClassName="@container/pr-row-meta"
+          metaClassName="@container/pr-row-meta container-unskipped"
           meta={
             <>
               {matchedElsewhere ? (

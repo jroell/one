@@ -6,6 +6,7 @@ import {
   dispatchCommandPalette,
   isCommandPaletteMounted,
   isCommandPalettePopupMounted,
+  useCommandPaletteStore,
 } from "./commandPaletteStore";
 
 export interface CommandPaletteLinkedThreads {
@@ -51,6 +52,7 @@ export function openCommandPalette(detail: CommandPaletteOpenDetail = {}): void 
 export function isCommandPaletteOpen(view?: Window): boolean {
   if (view !== undefined && view !== window) return false;
   return (
+    useCommandPaletteStore.getState().open ||
     isCommandPalettePopupMounted() ||
     (typeof document !== "undefined" && document.querySelector("[data-shortcuts-sheet]") !== null)
   );

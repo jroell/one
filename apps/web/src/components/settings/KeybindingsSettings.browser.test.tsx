@@ -115,7 +115,7 @@ it("keeps environment-wide keybindings read-only while a project is selected", a
   try {
     await using screen = await render(<KeybindingsSettingsPanel />);
 
-    await expect.element(screen.getByRole("button", { name: "Add keybinding" })).toBeDisabled();
+    await expect.element(screen.getByRole("button", { name: "Add shortcut" })).toBeDisabled();
     await expect
       .element(screen.getByText("Environment-wide setting. Select All projects to change it."))
       .toBeVisible();
@@ -131,9 +131,9 @@ it("finds a command with no shortcut in search and assigns one", async () => {
     async () => {
       await using screen = await render(<KeybindingsSettingsPanel />);
 
-      await userEvent.type(screen.getByRole("searchbox", { name: "Search keybindings" }), "cite");
+      await userEvent.type(screen.getByRole("searchbox", { name: "Search shortcuts" }), "cite");
       await screen
-        .getByRole("button", { name: "Edit shortcut for Chat: Cite Selection: Unassigned" })
+        .getByRole("button", { name: "Edit shortcut for Chat: cite selection: Unassigned" })
         .click();
       await userEvent.keyboard("{Control>}{Alt>}j{/Alt}{/Control}");
       await screen.getByRole("button", { name: "Save" }).click();
@@ -271,3 +271,28 @@ it.each([
     ).toHaveLength(0);
   },
 );
+
+it("adds a condition row that changes nothing until a variable is picked", async () => {
+  await using screen = await render(
+    <RegistryProvider>
+      <KeybindingsSettingsPanel />
+    </RegistryProvider>,
+  );
+  const expression = screen.getByRole("textbox", { name: "When expression" });
+
+  // A default condition shows only while its row has focus.
+  const pill = screen.getByRole("button", { name: /^Edit shortcut for Terminal: toggle:/ });
+  await expect.element(pill).toBeVisible();
+  (pill.element() as HTMLElement).focus();
+  await screen.getByRole("button", { name: "Edit when clause for Terminal: toggle" }).click();
+  await userEvent.type(expression, "!terminalFocus");
+  await screen.getByRole("button", { name: "Condition" }).first().click();
+
+  await expect.element(expression).toHaveValue("!terminalFocus");
+  await expect.element(screen.getByRole("button", { name: "Negate condition" })).toBeVisible();
+
+  await screen.getByRole("combobox").last().click();
+  await screen.getByRole("option", { name: "terminalOpen" }).click();
+
+  await expect.element(expression).toHaveValue("!terminalFocus && terminalOpen");
+});

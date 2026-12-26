@@ -10,7 +10,7 @@ import { removeLocalStorageItem } from "../hooks/useLocalStorage";
 import { makeThreadFixture } from "../test-fixtures";
 import type { Project, Thread } from "../types";
 import type { ThreadRouteTarget } from "../threadRoutes";
-import { CommandPalette } from "./CommandPalette";
+import { CommandPalette } from "./CommandPaletteHost";
 import { type CommandPaletteActionItem } from "./CommandPalette.logic";
 
 const builds = vi.hoisted(() => ({ count: 0 }));

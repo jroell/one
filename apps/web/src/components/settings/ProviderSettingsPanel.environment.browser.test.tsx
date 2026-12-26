@@ -37,9 +37,9 @@ const state = vi.hoisted(() => ({
   acceptUrlAuth: vi.fn(),
   updateSettings: vi.fn(),
   updateModelPreferences: vi.fn(),
-  toggleFavorite: vi.fn(),
   mutateProviderInstance: vi.fn(),
   confirm: vi.fn<() => Promise<boolean>>(),
+  openInstance: vi.fn(),
 }));
 
 vi.mock(import("../../state/server"), async (original) => {
@@ -112,7 +112,6 @@ vi.mock(import("../../hooks/useSettings"), async (original) => ({
     return state.updateSettings;
   }) as never,
   useUpdateEnvironmentModelPreferences: (() => state.updateModelPreferences) as never,
-  useToggleEnvironmentModelFavorite: (() => state.toggleFavorite) as never,
   usePersistEnvironmentProviderInstanceMutation: ((environmentId: string) => {
     state.mutationEnvironmentIds.push(environmentId);
     return state.mutateProviderInstance;
@@ -175,7 +174,7 @@ vi.mock(import("../ProviderUpdatesAction"), async (original) => ({
 import { appAtomRegistry } from "~/rpc/atomRegistry";
 import { providerManualRefreshStampAtom } from "../../state/server";
 import { EnvironmentProviderSettings } from "./ProviderSettingsPanel";
-import { UNREPORTED_PROVIDER_MS } from "./ProviderInstanceCard";
+import { UNREPORTED_PROVIDER_MS } from "./ProviderInstanceRow";
 import { SettingsBreadcrumb } from "./SettingsBreadcrumb";
 import { SettingsPageHeader } from "./SettingsPageHeader";
 import { useProviderInstanceRoute } from "./useProviderInstanceRoute";
@@ -215,7 +214,7 @@ const setProviders = (providers: ReadonlyArray<ServerProvider>) =>
 
 function panel(options?: {
   readonly readOnly?: boolean;
-  readonly targetInstanceId?: ProviderInstanceId;
+  readonly openInstanceId?: ProviderInstanceId;
 }) {
   return (
     <RegistryContext.Provider value={appAtomRegistry}>
@@ -224,16 +223,13 @@ function panel(options?: {
           environmentId={environmentId}
           environmentLabel="Remote device"
           {...(options?.readOnly === undefined ? {} : { readOnly: options.readOnly })}
-          {...(options?.targetInstanceId === undefined
-            ? {}
-            : { targetInstanceId: options.targetInstanceId })}
+          openInstanceId={options?.openInstanceId}
+          onOpenInstance={state.openInstance}
         />
       </div>
     </RegistryContext.Provider>
   );
 }
-
-// The section header and the end of the provider list both offer Add provider.
 
 async function setup() {
   await page.viewport(1280, 900);
@@ -247,9 +243,9 @@ async function setup() {
   state.mutationEnvironmentIds = [];
   state.updateSettings.mockReset();
   state.updateModelPreferences.mockReset();
-  state.toggleFavorite.mockReset();
   state.mutateProviderInstance.mockReset().mockResolvedValue(AsyncResult.success({}));
   state.confirm.mockReset().mockResolvedValue(false);
+  state.openInstance.mockReset();
   state.refresh.mockReset().mockResolvedValue(AsyncResult.success(undefined));
   state.updateProvider.mockReset().mockResolvedValue(AsyncResult.success(undefined));
   state.uninstall.mockReset().mockResolvedValue(AsyncResult.success({}));
@@ -261,9 +257,9 @@ describe("EnvironmentProviderSettings routing", () => {
   it("does not substitute another account when the requested instance was removed", async () => {
     await setup();
     await setProviders([provider()]);
-    await using _screen = await render(panel({ targetInstanceId: customId }));
+    await using _screen = await render(panel({ openInstanceId: customId }));
     await expect
-      .element(page.getByText("This provider instance is no longer available on this device."))
+      .element(page.getByText("This provider is no longer available on this device."))
       .toBeVisible();
     expect(state.updateSettings).not.toHaveBeenCalled();
   });
@@ -280,7 +276,7 @@ describe("EnvironmentProviderSettings routing", () => {
         },
       },
     };
-    await using _screen = await render(panel());
+    await using _screen = await render(panel({ openInstanceId: customId }));
     await userEvent.click(page.getByRole("switch", { name: "Enable Work" }).first());
 
     expect(state.mutateProviderInstance).toHaveBeenCalledWith(
@@ -319,7 +315,7 @@ describe("EnvironmentProviderSettings routing", () => {
         auth: { status: "unauthenticated", action },
       },
     ]);
-    await using _screen = await render(panel({ targetInstanceId: instanceId }));
+    await using _screen = await render(panel({ openInstanceId: instanceId }));
     const link = page.getByRole("link", { name: "Continue authentication" });
     link.element().addEventListener("click", (event) => event.preventDefault());
     await userEvent.click(link);
@@ -353,11 +349,10 @@ describe("EnvironmentProviderSettings routing", () => {
       },
     ]);
     await using _screen = await render(panel());
-    await expect
-      .element(page.getByRole("switch", { name: "Enable Antigravity" }).first())
-      .toBeVisible();
+    const rows = page.getByRole("button", { name: "Open Antigravity" });
+    await expect.element(rows.first()).toBeVisible();
 
-    expect(page.getByRole("switch", { name: "Enable Antigravity" }).elements()).toHaveLength(1);
+    expect(rows.elements()).toHaveLength(1);
   });
 
   it("lets a signed-out managed Codex account switch to the existing CLI", async () => {
@@ -389,7 +384,7 @@ describe("EnvironmentProviderSettings routing", () => {
         setup: { canAuthenticate: true, canInstall: true },
       },
     ]);
-    await using _screen = await render(panel({ targetInstanceId: codexId }));
+    await using _screen = await render(panel({ openInstanceId: codexId }));
     await expect.element(page.getByRole("button", { name: "Reconnect account" })).toBeVisible();
     await userEvent.click(page.getByRole("button", { name: "Use existing CLI" }).element());
 
@@ -412,23 +407,19 @@ describe("EnvironmentProviderSettings provider list", () => {
   it("opens a provider as its own page from a click near its row's edge, and the trail returns to the list", async () => {
     await setup();
     await setProviders([provider()]);
-    await using _screen = await render(
-      <>
-        <SettingsBreadcrumb pathname="/settings/providers" />
-        {panel()}
-      </>,
-      { router: "/settings/providers" },
-    );
+    const router = providersRouter("/settings/providers");
+    await using _screen = await render(<RouterProvider router={router} />, { router: false });
     const open = page.getByRole("button", { name: "Open Claude" });
+    await expect.element(open).toBeVisible();
     const row = page.elementLocator(open.element().closest('[data-slot="settings-row"]')!);
+    const name = page.getByRole("textbox", { name: "Display name" });
     // The list is rows to open, not an editor beside them.
-    expect(document.querySelector("[data-provider-detail]")).toBeNull();
-    await expect.element(page.getByText("Display name")).not.toBeInTheDocument();
+    await expect.element(name).not.toBeInTheDocument();
 
     await userEvent.click(row, { position: { x: 3, y: 3 } });
 
     const trail = page.getByRole("navigation", { name: "Settings breadcrumb" });
-    await expect.element(page.getByText("Display name")).toBeVisible();
+    await expect.element(name).toBeVisible();
     await expect.element(trail).toMatchTextContent("Providers");
     await expect.element(trail).toMatchTextContent("Claude");
     await expect.element(open).not.toBeInTheDocument();
@@ -436,7 +427,7 @@ describe("EnvironmentProviderSettings provider list", () => {
     await userEvent.click(trail.getByRole("button", { name: "Providers" }));
 
     await expect.element(open).toBeVisible();
-    await expect.element(page.getByText("Display name")).not.toBeInTheDocument();
+    await expect.element(name).not.toBeInTheDocument();
   });
 });
 
@@ -447,16 +438,16 @@ describe("EnvironmentProviderSettings page", () => {
     await using _screen = await render(
       <>
         <SettingsPageHeader />
-        {panel({ targetInstanceId: codexId })}
+        {panel({ openInstanceId: codexId })}
       </>,
       { router: "/settings/providers" },
     );
 
     await expect.element(page.getByRole("heading", { level: 1 })).toHaveTextContent("Codex");
     await expect
-      .element(page.getByText("Its account, setup, runtime and models on this device."))
+      .element(page.getByText("Its account, launch settings and models on this device."))
       .toBeVisible();
-    const name = page.getByRole("textbox", { name: "Codex" });
+    const name = page.getByRole("textbox", { name: "Display name" });
     await expect.element(name).toHaveValue("Codex");
   });
 });
@@ -519,26 +510,25 @@ describe("EnvironmentProviderSettings status wording", () => {
     const row = document.querySelector("[data-provider-row]")!.parentElement!;
     await expect.element(row.querySelector("[data-settings-status]") as HTMLElement).toBeVisible();
     expect(row.querySelector("[data-settings-status]")!.textContent).toBe("Ready");
-    for (const word of ["Available", "Authenticated", "Unavailable", "Disabled"]) {
+    for (const word of ["Available", "Signed in", "Unavailable", "Off"]) {
       expect(row.textContent, word).not.toContain(word);
     }
   });
 });
 
 describe("EnvironmentProviderSettings provider page status", () => {
-  it("shows the same Ready chip in the Status row of a provider's own page, with no Available line beside it", async () => {
+  it("shows the same Ready chip at the top of a provider's own page, with no line that repeats it", async () => {
     await setup();
     await setProviders([provider()]);
-    await using _screen = await render(panel({ targetInstanceId: codexId }), {
+    await using _screen = await render(panel({ openInstanceId: codexId }), {
       router: "/settings/providers",
     });
 
-    await expect.element(page.getByText("Status", { exact: true })).toBeVisible();
     await vi.waitFor(() =>
       expect(document.querySelector("[data-settings-status]")?.textContent).toBe("Ready"),
     );
     const line = document.querySelector("[data-settings-status]")!.parentElement!;
-    expect(line.textContent).not.toContain("Available");
+    expect(line.textContent!.match(/Ready/g)).toHaveLength(1);
   });
 });
 
@@ -585,7 +575,7 @@ describe("EnvironmentProviderSettings account email", () => {
     await setup();
     const email = "developer@example.com";
     await setProviders([{ ...provider(), auth: { status: "authenticated", email } }]);
-    await using _screen = await render(panel({ targetInstanceId: codexId }));
+    await using _screen = await render(panel({ openInstanceId: codexId }));
     const toggle = page.getByRole("button", { name: "Toggle account email visibility" });
     // The value (or its pill) and a small Show or Hide button sit side by side.
     const shown = () => toggle.element().parentElement!.textContent;
@@ -620,11 +610,10 @@ describe("EnvironmentProviderSettings instance removal", () => {
         },
       },
     };
-    await using _screen = await render(panel({ targetInstanceId: instanceId }));
+    await using _screen = await render(panel({ openInstanceId: instanceId }));
 
-    await expect
-      .element(page.getByRole("button", { name: `Delete instance ${instanceId}` }))
-      .toBeVisible();
+    await userEvent.click(page.getByRole("button", { name: "More actions for Antigravity" }));
+    await expect.element(page.getByRole("menuitem", { name: "Remove provider" })).toBeVisible();
   });
 
   it("deletes a custom instance only once the user confirms", async () => {
@@ -635,22 +624,61 @@ describe("EnvironmentProviderSettings instance removal", () => {
         [customId]: { driver: ProviderDriverKind.make("codex"), enabled: true },
       },
     };
-    await using _screen = await render(panel({ targetInstanceId: customId }));
-    const remove = page.getByRole("button", { name: `Delete instance ${customId}` });
-    await userEvent.click(remove);
+    await using _screen = await render(panel({ openInstanceId: customId }));
+    const remove = async () => {
+      await userEvent.click(page.getByRole("button", { name: "More actions for Codex" }));
+      await userEvent.click(page.getByRole("menuitem", { name: "Remove provider" }));
+    };
+    await remove();
 
     expect(state.mutateProviderInstance).not.toHaveBeenCalled();
     expect(state.confirm).toHaveBeenCalledOnce();
 
     state.confirm.mockResolvedValue(true);
-    await userEvent.click(remove);
+    await remove();
     await vi.waitFor(() =>
       expect(state.mutateProviderInstance).toHaveBeenCalledWith({
         operation: "remove",
         instanceId: customId,
       }),
     );
+    await vi.waitFor(() => expect(state.openInstance).toHaveBeenCalledWith(null));
   });
+  it("keeps an edit made while the previous one is still saving", async () => {
+    await setup();
+    const driver = ProviderDriverKind.make("codex");
+    state.settings = {
+      ...DEFAULT_UNIFIED_SETTINGS,
+      providerInstances: { [customId]: { driver, displayName: "Work" } },
+    };
+    const finish: Array<() => void> = [];
+    state.mutateProviderInstance.mockImplementation(
+      ({ instance }) =>
+        new Promise((resolve) => {
+          finish.push(() =>
+            resolve(AsyncResult.success({ providerInstances: { [customId]: instance } })),
+          );
+        }),
+    );
+    await using _screen = await render(panel({ openInstanceId: customId }));
+
+    await userEvent.fill(page.getByRole("textbox", { name: "Display name" }), "Home");
+    await userEvent.click(page.getByRole("switch", { name: /in Usage/ }));
+    await vi.waitFor(() => expect(finish).toHaveLength(1));
+    finish[0]!();
+    await vi.waitFor(() => expect(finish).toHaveLength(2));
+    finish[1]!();
+
+    expect(state.mutateProviderInstance).toHaveBeenLastCalledWith(
+      {
+        operation: "upsert",
+        instanceId: customId,
+        instance: { driver, displayName: "Home", usageAccess: "allowed" },
+      },
+      {},
+    );
+  });
+
   it("lets a provider manager without settings access turn on automatic CLI updates", async () => {
     await setup();
     state.canWriteSettings = false;
@@ -709,9 +737,9 @@ function providersRouter(entry: string) {
           <EnvironmentProviderSettings
             environmentId={environmentId}
             environmentLabel="Remote device"
-            {...(instanceId === undefined ? {} : { targetInstanceId: instanceId })}
-            onSelectInstance={onSelectInstance}
-            {...(returnFocusRow === undefined ? {} : { returnFocusRow })}
+            openInstanceId={instanceId}
+            onOpenInstance={onSelectInstance}
+            returnFocusRow={returnFocusRow}
           />
         </div>
       </RegistryContext.Provider>
@@ -791,7 +819,7 @@ describe("provider page through the router", () => {
     await using _screen = screen;
     await expect.element(rowButton()).toBeVisible();
     await userEvent.click(rowButton(), { position: { x: 5, y: 5 } });
-    const name = page.getByRole("textbox", { name: "Codex" });
+    const name = page.getByRole("textbox", { name: "Display name" });
     await expect.element(name).toBeVisible();
     await userEvent.fill(name, "Work");
     await expect.element(name).toHaveFocus();
@@ -810,7 +838,7 @@ describe("provider page through the router", () => {
   it("commits a name being typed when the breadcrumb returns to the list, and lands on its row", async () => {
     const { screen } = await openPage("/settings/providers?instanceId=codex");
     await using _screen = screen;
-    const name = page.getByRole("textbox", { name: "Codex" });
+    const name = page.getByRole("textbox", { name: "Display name" });
     await userEvent.fill(name, "Work");
 
     await userEvent.click(
@@ -825,23 +853,34 @@ describe("provider page through the router", () => {
     await expect.element(rowButton()).toHaveFocus();
   });
 
-  it("keeps a Codex provider's runtime paths and launch arguments in a closed Advanced section, with the page's own What is this?", async () => {
+  it("keeps a Codex provider's command and folders in a closed Advanced section, with the page's own What is this?", async () => {
     const { screen } = await openPage("/settings/providers?instanceId=codex");
     await using _screen = screen;
     await expect.element(heading()).toHaveTextContent("Codex");
     // Closed: the paths are not on screen until the section is opened.
-    expect(document.body.textContent).not.toContain("CODEX_HOME");
-    expect(document.body.textContent).not.toContain("Launch arguments");
+    const folder = page.getByText("Config folder", { exact: true });
+    await expect.element(folder).not.toBeInTheDocument();
     await expect.element(page.getByRole("button", { name: "What is this?" }).first()).toBeVisible();
     await userEvent.click(page.getByRole("button", { name: /^Advanced/ }));
     await expect.element(page.getByText("Most people never change these.")).toBeVisible();
+    await expect.element(folder).toBeVisible();
+  });
+
+  it("opens Advanced and focuses the command field when Edit command is pressed for a missing Codex", async () => {
+    const { screen } = await openPage("/settings/providers?instanceId=codex");
+    await using _screen = screen;
+    await setProviders([{ ...provider(), installed: false, status: "error", version: null }]);
+
+    await userEvent.click(page.getByRole("button", { name: "Edit command" }));
+
+    await expect.element(page.getByRole("textbox", { name: "Command" })).toHaveFocus();
   });
 
   it("opens a provider straight from its address, titled by its name", async () => {
     const { screen } = await openPage("/settings/providers?instanceId=codex");
     await using _screen = screen;
     await expect.element(heading()).toHaveTextContent("Codex");
-    await expect.element(page.getByRole("textbox", { name: "Codex" })).toBeVisible();
+    await expect.element(page.getByRole("textbox", { name: "Display name" })).toBeVisible();
     await expect.element(rowButton()).not.toBeInTheDocument();
   });
 });

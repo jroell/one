@@ -1,4 +1,4 @@
-import { msg, useMessages } from "gt-react";
+import { msg, useMessages, type Msg } from "gt-react";
 
 import { ExplainControl } from "./explain/ExplainControl";
 import type { ExplainTopicId } from "./explain/explainTypes";
@@ -7,13 +7,13 @@ import { useSettingsBreadcrumbTail } from "./settingsBreadcrumbTail";
 import { useSettingsPathname } from "./useSettingsPathname";
 
 interface SettingsPageIntro {
-  readonly title: string;
-  readonly purpose: string;
+  readonly title: string | Msg;
+  readonly purpose: string | Msg;
 }
 
 const section = (
   path: keyof typeof SETTINGS_SECTION_LABELS,
-  purpose: string,
+  purpose: string | Msg,
 ): SettingsPageIntro => ({
   title: SETTINGS_SECTION_LABELS[path],
   purpose,

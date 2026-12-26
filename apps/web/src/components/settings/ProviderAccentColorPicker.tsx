@@ -8,6 +8,7 @@ import { ColorHueSlider, ColorSaturationValuePlane } from "../ui/color-picker";
 import { Input } from "../ui/input";
 import { Button } from "../ui/button";
 import { Popover, PopoverClose, PopoverPopup, PopoverTrigger } from "../ui/popover";
+import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 import { normalizeProviderAccentColor } from "../../providerInstances";
 
 const FALLBACK_ACCENT_COLOR = "#2563eb";
@@ -122,29 +123,38 @@ function ProviderCustomColorPicker(props: {
         if (!open) props.onClose();
       }}
     >
-      <PopoverTrigger
+      <SharedTooltipTrigger
+        label={gt`Accent color`}
         render={
-          <Button
-            type="button"
-            size="sm"
-            variant="outline"
-            aria-label={
-              normalized
-                ? gt`Change accent color for ${{ provider: props.displayName }}`
-                : gt`Add accent color for ${{ provider: props.displayName }}`
+          <PopoverTrigger
+            render={
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                aria-label={
+                  normalized
+                    ? gt`Change accent color for ${{ provider: props.displayName }}`
+                    : gt`Add accent color for ${{ provider: props.displayName }}`
+                }
+              >
+                <span
+                  aria-hidden
+                  data-accent-swatch=""
+                  className={cn(
+                    "size-4 shrink-0 rounded-full border forced-color-adjust-none",
+                    normalized ? "border-foreground/20" : "border-dashed border-foreground/40",
+                  )}
+                  style={normalized ? { backgroundColor: normalized } : undefined}
+                />
+                {normalized ? (
+                  <span className="font-mono text-xs">{normalized}</span>
+                ) : (
+                  <T>Default</T>
+                )}
+              </Button>
             }
-          >
-            <span
-              aria-hidden
-              data-accent-swatch=""
-              className={cn(
-                "size-4 shrink-0 rounded-full border forced-color-adjust-none",
-                normalized ? "border-foreground/20" : "border-dashed border-foreground/40",
-              )}
-              style={normalized ? { backgroundColor: normalized } : undefined}
-            />
-            {normalized ? <span className="font-mono text-xs">{normalized}</span> : <T>Default</T>}
-          </Button>
+          />
         }
       />
       <PopoverPopup side="bottom" align="start" sideOffset={6} padding="none">

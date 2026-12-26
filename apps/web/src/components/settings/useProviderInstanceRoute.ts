@@ -1,5 +1,5 @@
 import type { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import { useBlocker, useLocation, useNavigate, useSearch } from "@tanstack/react-router";
+import { useBlocker, useLocation, useNavigate, useRouter, useSearch } from "@tanstack/react-router";
 
 import { commitFocusedField } from "./providerInstanceFocus";
 
@@ -17,6 +17,7 @@ interface ProviderListEntryState {
  */
 export function useProviderInstanceRoute() {
   const navigate = useNavigate();
+  const router = useRouter();
   const instanceId = useSearch({
     strict: false,
     select: (search: { readonly instanceId?: ProviderInstanceId | undefined }) => search.instanceId,
@@ -39,6 +40,8 @@ export function useProviderInstanceRoute() {
     enableBeforeUnload: false,
   });
   const onSelectInstance = async (next: ProviderInstanceId | null) => {
+    // A save or a removal can finish after the user left for another page.
+    if (router.state.location.pathname !== "/settings/providers") return;
     const search = (previous: object, instance: ProviderInstanceId | null) => {
       const { instanceId: _current, ...rest } = previous as { instanceId?: string };
       return instance === null ? rest : { ...rest, instanceId: instance };

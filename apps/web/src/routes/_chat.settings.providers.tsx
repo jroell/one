@@ -39,10 +39,10 @@ function SettingsProvidersRoute() {
   return (
     <ProviderSettingsPanel
       environmentId={environment.environmentId}
-      {...(instanceId ? { instanceId } : {})}
       // A provider is a page of its own: its address names it, so it can be linked and reloaded.
-      onSelectInstance={onSelectInstance}
-      {...(returnFocusRow ? { returnFocusRow } : {})}
+      openInstanceId={instanceId}
+      onOpenInstance={onSelectInstance}
+      returnFocusRow={returnFocusRow}
       projectIds={
         scope.kind === "project" || scope.kind === "checkout"
           ? scope.members
@@ -50,7 +50,6 @@ function SettingsProvidersRoute() {
               .map((member) => member.id)
           : []
       }
-      scoped
     />
   );
 }

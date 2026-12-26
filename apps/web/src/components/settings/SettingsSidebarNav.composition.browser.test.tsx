@@ -1,3 +1,4 @@
+import { mSource } from "gt-react";
 import { expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";
 import { act, render } from "../../../test/render";
@@ -384,12 +385,12 @@ it("loads a page's route as the pointer reaches its rail item, and every page on
   );
   const preload = vi.spyOn(screen.router!, "preloadRoute").mockResolvedValue(undefined);
   await userEvent.hover(
-    page.getByRole("button", { name: SETTINGS_SECTION_LABELS["/settings/appearance"] }),
+    page.getByRole("button", { name: mSource(SETTINGS_SECTION_LABELS["/settings/appearance"]) }),
   );
   expect(preload).toHaveBeenCalledWith({ to: "/settings/appearance" });
   // About leads to the licenses, so its rail item also warms that page.
   await userEvent.hover(
-    page.getByRole("button", { name: SETTINGS_SECTION_LABELS["/settings/about"] }),
+    page.getByRole("button", { name: mSource(SETTINGS_SECTION_LABELS["/settings/about"]) }),
   );
   expect(preload).toHaveBeenCalledWith({ to: "/settings/open-source-licenses" });
 
