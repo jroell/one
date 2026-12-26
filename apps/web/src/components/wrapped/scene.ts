@@ -1,6 +1,6 @@
 /* One scene description, two renderers: inline SVG on screen and a 2D canvas for the PNG. */
 
-import { T3_WORDMARK_PATH } from "../t3WordmarkPath";
+import { ONE_RING_BOX, ONE_RING_PATH } from "@t3tools/shared/oneRing";
 
 /** A one-colour logo and the box its ink sits in. */
 export interface Mark {
@@ -14,13 +14,12 @@ export interface Mark {
   }>;
 }
 
-/* The T sits on y=93 and is 56 tall; the 3 overshoots that box slightly, as a round glyph should. */
-export const T3_MARK: Mark = {
-  x: 15.5309,
-  y: 37,
-  w: 94.3941,
-  h: 56,
-  paths: [{ d: T3_WORDMARK_PATH }],
+export const ONE_MARK: Mark = {
+  x: ONE_RING_BOX.x,
+  y: ONE_RING_BOX.y,
+  w: ONE_RING_BOX.width,
+  h: ONE_RING_BOX.height,
+  paths: [{ d: ONE_RING_PATH }],
 };
 
 export const SANS =

@@ -23,6 +23,7 @@
     "./themeColors": "./src/themeColors.ts",
     "./themeFile": "./src/themeFile.ts",
     "./vscodeThemeImport": "./src/vscodeThemeImport.ts",
+    "./oneRing": "./src/oneRing.ts",
     "./openVsxThemes": "./src/openVsxThemes.ts",
     "./sidebarRowLayout": "./src/sidebarRowLayout.ts",
     "./themeCss": "./src/themeCss.ts",

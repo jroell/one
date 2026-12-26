@@ -12,6 +12,7 @@ import {
   deduplicateWrappedEnvironments,
   type EnvironmentWrappedStatus,
 } from "@t3tools/client-runtime/state/wrapped";
+import { ONE_RING_PATH, ONE_RING_VIEW_BOX } from "@t3tools/shared/oneRing";
 import { WRAPPED_MIN_PROMPTS, type WrappedReport } from "@t3tools/shared/wrappedReport";
 import { useNavigate } from "@tanstack/react-router";
 import { T, useGT } from "gt-react";
@@ -31,13 +32,10 @@ import { useAtomCommand } from "../../state/use-atom-command";
 import { useWrapped } from "../../state/wrapped";
 import { useNavigateToMainApp } from "../sidebar/mainAppLocation";
 import { UsageAccessDialog } from "../usage/UsageAccessDialog";
-import { T3_WORDMARK_PATH, T3_WORDMARK_VIEWBOX } from "../t3WordmarkPath";
 import { Button } from "../ui/button";
 import { ENDING } from "./slides";
 import { cssVars } from "./stage";
 import { WrappedStory } from "./WrappedStory";
-
-const MARK_BOX = `${T3_WORDMARK_VIEWBOX.x} ${T3_WORDMARK_VIEWBOX.y} ${T3_WORDMARK_VIEWBOX.width} ${T3_WORDMARK_VIEWBOX.height}`;
 
 const START_CSS = `
 .wr-mark{animation:wrMark 720ms cubic-bezier(.22,1,.36,1) both}
@@ -50,17 +48,17 @@ const START_CSS = `
 function Mark({ className }: { readonly className: string }) {
   return (
     <svg
-      viewBox={MARK_BOX}
+      viewBox={ONE_RING_VIEW_BOX}
       preserveAspectRatio="xMinYMax meet"
       aria-hidden="true"
       className={cn("block h-[clamp(132px,33vh,420px)] w-auto max-w-full fill-current", className)}
     >
-      <path d={T3_WORDMARK_PATH} />
+      <path d={ONE_RING_PATH} />
     </svg>
   );
 }
 
-/** The first slide: a sentence, the T3 on its own reflection, and what to do next. */
+/** The first slide: a sentence, the ring on its own reflection, and what to do next. */
 function StartSlide({
   title,
   machines,
@@ -82,6 +80,13 @@ function StartSlide({
           "--primary": ENDING.accent,
           "--contrast-primary-foreground": "#FFFFFF",
           "--primary-foreground": "#FFFFFF",
+          // One's filled button reads these before --primary.
+          "--ui-fill": ENDING.accent,
+          "--ui-on-fill": "#FFFFFF",
+          "--btn-a": ENDING.accent,
+          "--btn-b": ENDING.accent,
+          "--btn-press": ENDING.ink,
+          "--btn-edge": ENDING.ink,
         }),
       }}
     >
