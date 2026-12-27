@@ -54,6 +54,8 @@ export function LabsSettingsPanel() {
         <ThreadGroupTintRow />
         <BroadcastModeRow />
         {threadPopoutsSupported ? <ThreadPopoutWindowsRow /> : null}
+      </SettingsSection>
+      <SettingsSection title={gt`Chat`}>
         <FoldBackgroundUpdatesRow />
       </SettingsSection>
       <SettingsSection title={gt`Sharing and linking`}>

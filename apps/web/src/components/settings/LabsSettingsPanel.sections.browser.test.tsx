@@ -31,6 +31,7 @@ describe("Labs page", () => {
     const sections = [...screen.container.querySelectorAll("section")];
     expect(sections.map((section) => section.querySelector("h2")?.textContent)).toEqual([
       "Sidebar and composer",
+      "Chat",
       "Sharing and linking",
       "Agents and workflows",
     ]);
