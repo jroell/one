@@ -460,10 +460,8 @@ interface BranchHeadContext {
 }
 
 export function pullRequestRepositoryKey(value: string): string | null {
-  const repositoryUrl = sourceControlDefinitions.parseChangeRequestUrl(value)?.link.repositoryUrl;
-  return repositoryUrl === undefined
-    ? null
-    : sourceControlDefinitions.repositoryKeyFromRemote(repositoryUrl);
+  const link = sourceControlDefinitions.parseChangeRequestUrl(value)?.link;
+  return link === undefined ? null : `${link.host}/${link.repository}`;
 }
 
 /** Null when the host did not name the repository the head lives in. */
@@ -2936,18 +2934,17 @@ export const make = Effect.gen(function* () {
     const remoteName = yield* gitCore
       .resolvePrimaryRemoteName(cwd)
       .pipe(Effect.orElseSucceed(() => null));
-    if (!remoteName) return baseBranch;
-
-    return yield* gitCore
-      .resolveRemoteTrackingCommit({
-        cwd,
-        refName: baseBranch,
-        fallbackRemoteName: remoteName,
-      })
-      .pipe(
-        Effect.map((resolved) => resolved.commitSha),
-        Effect.orElseSucceed(() => baseBranch),
-      );
+    if (remoteName) {
+      const remote = yield* gitCore
+        .resolveRemoteTrackingCommit({ cwd, refName: baseBranch, fallbackRemoteName: remoteName })
+        .pipe(Effect.orElseSucceed(() => null));
+      if (remote) return remote.commitSha;
+    }
+    // Without a tracking ref, Git resolves a short name to a tag before a local branch.
+    return yield* gitCore.resolveCommit({ cwd, revision: `refs/heads/${baseBranch}` }).pipe(
+      Effect.map((resolved) => resolved.commitSha),
+      Effect.orElseSucceed(() => baseBranch),
+    );
   });
 
   const resolveCommitAndBranchSuggestion = Effect.fn("resolveCommitAndBranchSuggestion")(

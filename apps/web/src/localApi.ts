@@ -70,11 +70,6 @@ export function createLocalApi(): LocalApi {
         options?: { minWidth: number },
       ): Promise<T | null> => {
         const m = await getMessages();
-        if (window.desktopBridge && window.desktopBridge.getClientPlatform() !== "darwin") {
-          // The native menu places itself; `flipTo` is for the web fallback only.
-          const point = position && { x: position.x, y: position.y };
-          return window.desktopBridge.showContextMenu(items, point, source) as Promise<T | null>;
-        }
         return showContextMenuFallback(items, position, source, m, options?.minWidth);
       },
       close: async () => {

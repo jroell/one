@@ -7,7 +7,7 @@ import type {
 } from "@t3tools/contracts/providerInstance";
 import type { ServerProvider } from "@t3tools/contracts/server";
 import { useGT, useMessages } from "gt-react";
-import { ArrowUpCircleIcon, ChevronRightIcon } from "lucide-react";
+import { ArrowUpCircleIcon, ChevronRightIcon, InfoIcon } from "lucide-react";
 
 import { cn } from "../../lib/utils";
 import {
@@ -96,6 +96,8 @@ export function ProviderInstanceRow({
     ]
       .filter((part): part is string => Boolean(part))
       .join(" · ");
+  const VersionIcon =
+    version.problem === null && version.advisory?.checkFailed ? InfoIcon : ArrowUpCircleIcon;
 
   return (
     <div
@@ -135,7 +137,7 @@ export function ProviderInstanceRow({
             {chip ? <SettingsStatusChip status={chip} /> : null}
             {versionNotice ? (
               <>
-                <ArrowUpCircleIcon
+                <VersionIcon
                   aria-hidden
                   className={cn(
                     "size-3.5 shrink-0",
