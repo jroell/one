@@ -97,8 +97,34 @@ describe("searchSettings", () => {
     expect(ids("display")).toEqual(
       expect.arrayContaining(["usage-limits-show-used", "language", "time-format"]),
     );
+    expect(ids("updates")).toEqual(
+      expect.arrayContaining(["provider-update-checks", "continue-threads-after-server-update"]),
+    );
+    const german = (message: string | Msg) =>
+      mSource(message) === "Resources" ? "Ressourcen" : mSource(message);
+    for (const query of ["Resources", "Ressourcen"]) {
+      expect(searchSettings(query, undefined, german).map((item) => item.id)).toEqual(
+        expect.arrayContaining([
+          "background-activity",
+          "keep-awake-while-agents-work",
+          "git-fetch-interval",
+        ]),
+      );
+    }
     expect(ids("opening threads")).toEqual(["open-threads-at-last-user-message"]);
     expect(ids("checkouts")).toContain("project-overview");
+    expect(ids("browsing")).toEqual(
+      expect.arrayContaining([
+        "browser-profiles",
+        "browser-default-profile",
+        "browser-link-target",
+        "browser-auto-show-floating-preview",
+        "browser-search-engine",
+        "browser-default-viewport",
+        "browser-default-zoom",
+        "browser-default-appearance",
+      ]),
+    );
   });
 
   it("matches query words across fields and ranks the strongest result first", () => {

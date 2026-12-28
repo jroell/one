@@ -641,7 +641,6 @@
   "ae183d0f5f35342f": "Rutt",
   "bb65b41e1b95fb8b": "Direkt",
   "d9f6965d342cec70": "Appversion",
-  "575601234743a0b1": "Värdversion",
   "7ce5c72d71db3d27": "Fel",
   "66185fb44d236449": "Spårnings-ID",
   "1a0b465bc6ae14a6": [["host"], " svarade inte på någon sparad rutt."],
@@ -13233,8 +13232,8 @@
   "b298e5b4f45ba80f": "Varken Claude, Codex, Grok Build, GitHub Copilot, Kiro, Antigravity eller fx anger någon i sin konfiguration.",
   "a7176246592abe76": "Endast visning",
   "12be08143e973c23": "Av",
-  "e057f123111a678b": [["count", "plural", { "one": ["Varje minut"], "other": ["Var ", ["count"], ":e minut"] }]],
-  "f0dc72d44eabad5a": [["count", "plural", { "one": ["Varje sekund"], "other": ["Var ", ["count"], ":e sekund"] }]],
+  "e057f123111a678b": [["count", "plural", { "one": "Varje minut", "other": ["Med ", ["count"], " minuters mellanrum"] }]],
+  "f0dc72d44eabad5a": [["count", "plural", { "one": "Varje sekund", "other": ["Med ", ["count"], " sekunders mellanrum"] }]],
   "bed764f3d7060bcc": "Innan cachen går ut",
   "f20ee2c76af24213": "Ange adressen.",
   "c020430e7b7833a0": "Ange en http://- eller https://-URL utan användarnamn och lösenord.",
@@ -13703,5 +13702,8 @@
   "d5bb83c5a9dc2b6a": "beta fäll ihop dölj subagent granskning pull request bevaka status svar chatt",
   "0f50fb9f56cfb67d": "Skapa en länk på en dator: Inställningar → Delning och åtkomst → Klienter → Skapa länk, och klistra sedan in koden här.",
   "2dda864ac26b7a41": ["Skapa en länk på ", { "i": 1, "v": "v" }, ": Inställningar → Delning och åtkomst → Klienter → Skapa länk och klistra sedan in dess kod här."],
-  "b69a52f49e86a2bd": ["Kunde inte söka efter leverantörsuppdateringar: ", ["machines"]]
+  "b69a52f49e86a2bd": ["Kunde inte söka efter leverantörsuppdateringar: ", ["machines"]],
+  "b75cd15ebeeef2b5": "Senast kända värdversion",
+  "3945bcdfea44d57c": "T3 Connect kan vara långsamt just nu, eller så kanske ditt nätverk blockerar det. Försök igen om några minuter eller prova ett annat nätverk.",
+  "75b83f2e72610e07": ["Senast kända värdversion ", ["version"]]
 }

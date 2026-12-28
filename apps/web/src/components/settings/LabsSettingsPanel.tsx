@@ -32,7 +32,7 @@ import {
   SettingsRow,
   SettingsSection,
 } from "./settingsLayout";
-import { useSearchableSetting } from "./settingsSearch";
+import { useSearchableSetting, useSettingsSubsection } from "./settingsSearch";
 import {
   useScopedSettings,
   useScopedSettingsMixed,
@@ -45,24 +45,24 @@ import { threadPopoutsSupported } from "~/threadPopoutStore";
 import { useNotificationMode } from "./useNotificationMode";
 
 export function LabsSettingsPanel() {
-  const gt = useGT();
+  const subsection = useSettingsSubsection();
   return (
     <SettingsPageContainer banner={<LabsNotice />}>
-      <SettingsSection id="beta" title={gt`Sidebar and composer`}>
+      <SettingsSection {...subsection("beta")}>
         <BoringSidebarRow />
         <ThreadGroupsRow />
         <ThreadGroupTintRow />
         <BroadcastModeRow />
         {threadPopoutsSupported ? <ThreadPopoutWindowsRow /> : null}
       </SettingsSection>
-      <SettingsSection title={gt`Chat`}>
+      <SettingsSection {...subsection("labs-chat")}>
         <FoldBackgroundUpdatesRow />
       </SettingsSection>
-      <SettingsSection title={gt`Sharing and linking`}>
+      <SettingsSection {...subsection("labs-sharing")}>
         {/* Clerk is only mounted when this build has T3 Connect. */}
         {hasCloudPublicConfig() ? <GuestLinksRowWithSignIn /> : <GuestLinksRow />}
       </SettingsSection>
-      <SettingsSection title={gt`Agents and workflows`}>
+      <SettingsSection {...subsection("labs-agents")}>
         <WorkflowsRow />
         <WorkflowSkippedRunsRow />
         <BackgroundCompactionRow />
@@ -483,6 +483,7 @@ function WorktreesSection() {
   const { scope, connectedEnvironments } = useSettingsScope();
   const settings = useScopedSettings();
   const updateSettings = useUpdateScopedSettings();
+  const subsection = useSettingsSubsection();
   const gt = useGT();
   if (
     scope.kind === "project" ||
@@ -495,7 +496,7 @@ function WorktreesSection() {
   )
     return null;
   return (
-    <SettingsSection title={gt`Worktrees`}>
+    <SettingsSection {...subsection("labs-worktrees")}>
       <SettingsRow
         serverScoped
         {...searchableSetting("worktree-fast-checkout")}

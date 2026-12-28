@@ -29,6 +29,7 @@ import { isEditableFocused } from "../lib/editableFocus";
 import { isPreviewFocused } from "../lib/previewFocus";
 import { isTerminalFocused } from "../lib/terminalFocus";
 import { isModelPickerOpen } from "../modelPickerVisibility";
+import { navigateHistory } from "../navigationHistory";
 import { isRightPanelOpen, selectActiveRightPanel, useRightPanelStore } from "../rightPanelStore";
 import { selectThreadTerminalUiState, useTerminalUiStateStore } from "../terminalUiStateStore";
 import { cn, isMacPlatform } from "../lib/utils";
@@ -160,8 +161,8 @@ function readRoutePanelsOpen(router: AnyRouter) {
 }
 
 function registerNavigationHistoryCommands(router: AnyRouter): () => void {
-  const goBack = () => window.history.back();
-  const goForward = () => window.history.forward();
+  const goBack = () => navigateHistory("back");
+  const goForward = () => navigateHistory("forward");
   const disposeKeys = registerCommands(
     {
       "navigation.back": (event) => {
@@ -234,7 +235,7 @@ function registerPullRequestsEscapeCommand(router: AnyRouter): () => void {
         const activeElement = document.activeElement;
         if (activeElement instanceof HTMLElement) activeElement.blur();
         if (router.state.location.state.__TSR_index !== 0) {
-          window.history.back();
+          navigateHistory("back");
           return;
         }
         void router.navigate({ to: "/" });

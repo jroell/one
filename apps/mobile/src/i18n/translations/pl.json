@@ -3879,7 +3879,6 @@
   "ae183d0f5f35342f": "Trasa",
   "bb65b41e1b95fb8b": "Bezpośrednio",
   "d9f6965d342cec70": "Wersja aplikacji",
-  "575601234743a0b1": "Wersja hosta",
   "7ce5c72d71db3d27": "Błąd",
   "66185fb44d236449": "Identyfikator trace'a",
   "1a0b465bc6ae14a6": [["host"], " nie odpowiedział na żadnej zapisanej trasie."],
@@ -7362,7 +7361,7 @@
   "d34728de093178e2": "Serwer nie zgłosił, czy ten projekt znajduje się w katalogu głównym repozytorium, więc tego worktree nie można bezpiecznie użyć ponownie. Zaktualizuj serwer lub wybierz inną gałąź.",
   "19884bc2089327b0": "Ten projekt jest podkatalogiem repozytorium. Wybierz inną gałąź albo dodaj katalog główny repozytorium jako projekt, aby użyć tego worktree ponownie.",
   "3d99040e64e890ed": "Pokazuje pełny status Pi",
-  "f7868e6f4f77c279": [["count", "plural", { "other": ["Otwórz kolejkę, ", ["count"], " wiadomości"] }]],
+  "f7868e6f4f77c279": [["count", "plural", { "one": ["Otwórz kolejkę, ", ["count"], " wiadomość"], "other": ["Otwórz kolejkę, ", ["count"], " wiadomości"] }]],
   "ae8b77333f48483d": "Otwiera wiadomości w kolejce do wysłania teraz, edycji lub usunięcia",
   "17b875b68b15c9d7": "Przewiń na koniec",
   "8a4854e7c82b6069": "Pokazuje cel i zużycie",
@@ -9174,5 +9173,8 @@
   "4627b6cd779e19d8": ["Utwórz link na ", ["targetName"], ": Ustawienia → Udostępnianie i dostęp → Klienci → Utwórz link, a następnie wklej tutaj jego kod."],
   "3ef224a6d1edb064": "Nie udało się sprawdzić aktualizacji",
   "0408f69f10dfe816": "Ta maszyna nie mogła sprawdzić najnowszej wersji. Może być dostępna nowsza.",
-  "b69a52f49e86a2bd": ["Nie udało się sprawdzić aktualizacji dostawców: ", ["machines"]]
+  "b69a52f49e86a2bd": ["Nie udało się sprawdzić aktualizacji dostawców: ", ["machines"]],
+  "75b83f2e72610e07": ["Ostatnia znana wersja hosta: ", ["version"]],
+  "b75cd15ebeeef2b5": "Ostatnia znana wersja hosta",
+  "3945bcdfea44d57c": "T3 Connect może teraz działać wolno albo Twoja sieć może go blokować. Spróbuj ponownie za kilka minut lub użyj innej sieci."
 }

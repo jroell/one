@@ -7,7 +7,7 @@ import { useGT } from "gt-react";
 
 import { useCloudRead } from "~/components/settings/CloudVoiceConfiguration";
 import { SettingsRow, SettingsSection } from "~/components/settings/settingsLayout";
-import { useSearchableSetting } from "~/components/settings/settingsSearch";
+import { useSearchableSetting, useSettingsSubsection } from "~/components/settings/settingsSearch";
 import { Button } from "~/components/ui/button";
 import {
   Select,
@@ -69,6 +69,7 @@ function useCloudVoiceModels(
 /** Settings for how replies are read aloud, by the Read aloud button and in voice chat. */
 export function OneVoiceChatSettings() {
   const gt = useGT();
+  const subsection = useSettingsSubsection();
   const searchableSetting = useSearchableSetting();
   const style = useVoiceChatStyle();
   const voice = useReadAloudVoice();
@@ -143,7 +144,7 @@ export function OneVoiceChatSettings() {
   };
 
   return (
-    <SettingsSection id="voice-chat" title={gt`Reading aloud`}>
+    <SettingsSection {...subsection("voice-chat")}>
       <SettingsRow
         {...searchableSetting("setting-read-aloud-voice")}
         devicePreference
