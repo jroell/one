@@ -1,8 +1,8 @@
 import type { CodeViewScrollTarget } from "@pierre/diffs";
 import { useEffect, useState } from "react";
 
-// StyledDiffCodeView's diffHeaderHeight.
-const STICKY_HEADER_HEIGHT = 32;
+/** The sticky file header's painted height, which styledDiffCodeView.css sets too. */
+export const DIFF_HEADER_HEIGHT = 28;
 
 interface Viewer {
   getHeight(): number;
@@ -50,7 +50,7 @@ function hitRow(root: ShadowRoot, bounds: DOMRect, y: number, selector: string) 
 function topLine(viewer: Viewer): TopLine | null {
   const container = viewer.getContainerElement();
   if (!container) return null;
-  const y = container.getBoundingClientRect().top + STICKY_HEADER_HEIGHT + 1;
+  const y = container.getBoundingClientRect().top + DIFF_HEADER_HEIGHT + 1;
   for (const { id, element } of viewer.getRenderedItems()) {
     const bounds = element?.getBoundingClientRect();
     if (!bounds || bounds.top > y || bounds.bottom <= y) continue;

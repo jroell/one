@@ -176,6 +176,7 @@ vi.mock("./diffs/DiffFileTree", () => ({ DiffFileTree: () => null }));
 vi.mock("./DiffFilePathCopyButton", () => ({ DiffFilePathCopyButton: () => null }));
 
 import DiffPanel from "./DiffPanel";
+import { DIFF_HEADER_HEIGHT } from "./diffs/useCodeViewScrollRestore";
 import { useComposerDraftStore } from "~/composerDraftStore";
 import { useDiffPanelSessionStore, useDiffPanelStore } from "~/diffPanelStore";
 import { selectThreadRightPanelState, useRightPanelStore } from "~/rightPanelStore";
@@ -1339,7 +1340,9 @@ it("reopens at the line it was left on in a file past the first batch", async ()
   const lineOffset = () => {
     const row = savedLine();
     return row
-      ? row.getBoundingClientRect().top - scroller().getBoundingClientRect().top - 32
+      ? row.getBoundingClientRect().top -
+          scroller().getBoundingClientRect().top -
+          DIFF_HEADER_HEIGHT
       : null;
   };
   // The viewer ignores the pointer while it scrolls, and the panel finds its top line by hit test.

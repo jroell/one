@@ -14,6 +14,7 @@ import diffThemeCss from "~/lib/diffTheme.css?inline";
 import diffLineLabelsCss from "./diffLineLabels.css?inline";
 import { DiffTextSelection } from "./diffTextSelection";
 import styledDiffCodeViewCss from "./styledDiffCodeView.css?inline";
+import { DIFF_HEADER_HEIGHT } from "./useCodeViewScrollRestore";
 import { DiffWorkerPoolProvider } from "../DiffWorkerPoolProvider";
 import { middleTruncateDiffHeaderTitles } from "./diffHeaderPath";
 import { isScopedSelectAllEvent } from "../files/fileSurfaceChrome";
@@ -118,7 +119,7 @@ export function StyledDiffCodeView<LAnnotation = undefined>({
             },
             unsafeCSS: unsafeCSSExtra ? codeViewCss + "\n" + unsafeCSSExtra : codeViewCss,
             itemMetrics: {
-              diffHeaderHeight: 28,
+              diffHeaderHeight: DIFF_HEADER_HEIGHT,
               hunkSeparatorHeight: 24,
               // Zero both spacing and paddingTop; Pierre's expanded-file fallback otherwise adds an 8px header
               // gap.
