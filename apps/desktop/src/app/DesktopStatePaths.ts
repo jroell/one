@@ -16,10 +16,18 @@ export function resolveDesktopBaseDir(input: {
   readonly joinPath: JoinPath;
   readonly t3Home: Option.Option<string>;
 }): string {
-  // The installed One app must not open an installed T3 Code's ~/.t3: its server would migrate that database.
-  return Option.getOrElse(normalizeConfiguredBaseDir(input.t3Home), () =>
-    input.joinPath(input.homeDirectory, input.isDevelopment ? ".t3" : ".one"),
-  );
+  const configured = normalizeConfiguredBaseDir(input.t3Home);
+  if (Option.isNone(configured)) {
+    // The installed One app must not open an installed T3 Code's ~/.t3: its server would migrate that database.
+    return input.joinPath(input.homeDirectory, input.isDevelopment ? ".t3" : ".one");
+  }
+  const baseDir = configured.value;
+  // Same rule as the server's resolveBaseDir, or the two would keep their state in different folders.
+  if (baseDir === "~") return input.homeDirectory;
+  if (baseDir.startsWith("~/") || baseDir.startsWith("~\\")) {
+    return input.joinPath(input.homeDirectory, baseDir.slice(2));
+  }
+  return baseDir;
 }
 
 export function resolveDesktopStateDir(input: {
