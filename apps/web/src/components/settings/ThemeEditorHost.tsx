@@ -1,5 +1,6 @@
 import { useMessages, msg } from "gt-react";
 import { lazy, Suspense, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 
 import { useTheme } from "../../hooks/useTheme";
 
@@ -74,7 +75,8 @@ export function ThemeEditorHost() {
 
   if (!session) return null;
 
-  return (
+  // Settings scales `#root` back, which would draw the editor under the Settings window.
+  return createPortal(
     <Suspense fallback={null}>
       <ThemeEditorPanel
         editingTheme={editingTheme}
@@ -89,6 +91,7 @@ export function ThemeEditorHost() {
         seedName={session.seedName ?? undefined}
         seedTheme={seedTheme}
       />
-    </Suspense>
+    </Suspense>,
+    document.body,
   );
 }
