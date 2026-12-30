@@ -37,6 +37,7 @@ import {
   WrenchIcon,
   XIcon,
 } from "lucide-react";
+import { isHiddenSettingsPhrase } from "@t3tools/client-runtime/hidden-settings";
 import { resolveEventKeys } from "@t3tools/shared/keybindings";
 import { useLocation, useNavigate, useRouter } from "@tanstack/react-router";
 import { useAtomValue } from "@effect/atom-react";
@@ -44,6 +45,7 @@ import { T, useGT, useMessages, part, plural } from "gt-react";
 
 import { mcpFailuresByEnvironmentAtom } from "../../state/presentation";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
+import { updateClientSettings } from "../../hooks/useSettings";
 import { cn } from "../../lib/utils";
 import { Button } from "../ui/button";
 import { SearchField } from "../ui/search-field";
@@ -265,21 +267,35 @@ export function SettingsSidebarNav({ pathname }: { pathname: string }) {
   };
   // The narrow nav collapses to an icon strip with no room for results.
   if (isNarrow && isSearching && !compactSearchOpen) clearSearch();
-  const handleSearchResultClick = (item: SettingsSearchItem) => {
+  const openSettingsTarget = (to: SettingsPath, targetId: string) => {
     setCompactSearchOpen(false);
-    const targetId = item.targetId ?? item.id;
-    revealSettingsSearchTarget(targetId);
-    if (pathname === item.to && currentHash.replace(/^#/, "") === targetId) {
+    if (pathname === to && currentHash.replace(/^#/, "") === targetId) {
       scrollToSettingsTarget(targetId);
       return;
     }
     void navigate({
-      to: item.to,
+      to,
       hash: targetId,
       replace: true,
       hashScrollIntoView: false,
       state: { settingsTargetHighlight: true },
     });
+  };
+  const handleSearchResultClick = (item: SettingsSearchItem) => {
+    const targetId = item.targetId ?? item.id;
+    revealSettingsSearchTarget(targetId);
+    openSettingsTarget(item.to, targetId);
+  };
+  const handleQueryChange = (value: string) => {
+    if (isHiddenSettingsPhrase(value)) {
+      void updateClientSettings({ hiddenSettingsUnlocked: true });
+      clearSearch();
+      openSettingsTarget("/settings/labs", "hidden-settings");
+      return;
+    }
+    setQuery(value);
+    setScrollActiveResult(true);
+    setActiveResultIndex(0);
   };
 
   const handleSearchKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
@@ -378,11 +394,7 @@ export function SettingsSidebarNav({ pathname }: { pathname: string }) {
                   ref={searchInputRef}
                   type="text"
                   value={query}
-                  onChange={(event) => {
-                    setQuery(event.currentTarget.value);
-                    setScrollActiveResult(true);
-                    setActiveResultIndex(0);
-                  }}
+                  onChange={(event) => handleQueryChange(event.currentTarget.value)}
                   onKeyDown={handleSearchKeyDown}
                   onFocus={() => setCompactSearchOpen(true)}
                   placeholder={gt`Search`}

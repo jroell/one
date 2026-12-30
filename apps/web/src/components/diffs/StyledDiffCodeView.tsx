@@ -17,7 +17,7 @@ import styledDiffCodeViewCss from "./styledDiffCodeView.css?inline";
 import { DIFF_HEADER_HEIGHT } from "./useCodeViewScrollRestore";
 import { DiffWorkerPoolProvider } from "../DiffWorkerPoolProvider";
 import { middleTruncateDiffHeaderTitles } from "./diffHeaderPath";
-import { isScopedSelectAllEvent } from "../files/fileSurfaceChrome";
+import { isScopedSelectAllEvent } from "~/lib/selectAll";
 import { isEditableOrSearchTarget } from "../files/sourceSelection";
 
 export const DIFF_VIEW_UNSAFE_CSS = diffThemeCss + "\n" + styledDiffCodeViewCss;

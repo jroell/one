@@ -713,7 +713,9 @@ function WorkEntryLogRow(props: WorkEntryRowProps) {
   // The row's label already says it when the preview holds the whole body; the fetched output follows.
   const plainBody =
     expandedBody && !(showsPlainToolOutput && previewText.includes(expandedBody.trim())) ? (
-      <pre className={toolCallExpandedBodyClassName}>{expandedBody}</pre>
+      <pre aria-keyshortcuts="Space Shift+Space" className={toolCallExpandedBodyClassName}>
+        {expandedBody}
+      </pre>
     ) : null;
   const canExpandProjectedItem = labelOnly
     ? expanded || labelCutOff
