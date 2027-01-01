@@ -33,7 +33,12 @@ test(
       await screen.getByRole("button", "Reveal TanStack Source accounts").tap();
       await screen.getByRole("button", "Hide TanStack Source accounts").waitFor();
       await app.screenshot("accounts-revealed");
-      await expect(signedInAs).toHaveText(ACTIVE);
+      // One shows the account beside the button that hides it, not as the button's own text.
+      await expect(
+        browser.locator(
+          'div:has(> div > [aria-label="Toggle TanStack Source details"]) span:has(> [aria-label="Toggle source control account visibility"])',
+        ),
+      ).toContainText(ACTIVE);
 
       await screen.getByRole("button", "Hide TanStack Source accounts").tap();
       await expect(screen.getByText(ACTIVE)).toHaveCount(0);

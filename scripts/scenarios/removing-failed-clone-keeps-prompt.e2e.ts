@@ -21,7 +21,7 @@ test(
       const composer = screen.getByTestId("composer-editor");
       await composer.waitFor();
       const palette = screen.getByRole("dialog", "Command palette");
-      await browser.keyboard.press("Control+k");
+      await browser.keyboard.press("ControlOrMeta+k");
       await palette.getByRole("combobox").fill("> Add project");
       await palette.getByText("Add project", { exact: true }).tap();
       await palette.getByRole("option", /^Git URL/).tap();
