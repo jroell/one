@@ -2101,7 +2101,7 @@ const SETTINGS_SUBSECTIONS = {
       "delete-old-tool-calls",
     ],
   },
-  "really-early": { title: msg("REALLY EARLY BE WARNED"), rows: ["fold-background-updates"] },
+  "labs-chat": { title: msg("Chat"), rows: ["fold-background-updates"] },
   about: {
     title: msg("App"),
     rows: ["app-version", "update-track", "cli-command", "mobile-app", "welcome-page"],

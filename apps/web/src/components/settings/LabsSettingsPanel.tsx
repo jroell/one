@@ -47,7 +47,7 @@ export function LabsSettingsPanel() {
         {isElectron && !isMacPlatform(navigator.platform) ? <KeepRunningInTrayRow /> : null}
         <DeleteOldToolCallsRow />
       </SettingsSection>
-      <SettingsSection {...subsection("really-early")}>
+      <SettingsSection {...subsection("labs-chat")}>
         <FoldBackgroundUpdatesRow />
       </SettingsSection>
     </SettingsPageContainer>

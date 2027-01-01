@@ -31,9 +31,9 @@ describe("Labs page", () => {
     const sections = [...screen.container.querySelectorAll("section")];
     expect(sections.map((section) => section.querySelector("h2")?.textContent)).toEqual([
       "Sidebar and composer",
-      "Chat",
       "Sharing and linking",
       "Agents and workflows",
+      "Chat",
     ]);
     for (const section of sections) {
       const rows = section.querySelectorAll('[data-slot="settings-row"]').length;

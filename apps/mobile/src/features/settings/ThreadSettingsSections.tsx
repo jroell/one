@@ -91,7 +91,7 @@ export function SettingsLabsRouteScreen() {
           </Text>
         )}
         <View className="gap-3">
-          <SettingsSection title={gt`REALLY EARLY BE WARNED`}>
+          <SettingsSection title={gt`Chat`}>
             <SettingsSwitchRow
               icon="text.bubble"
               label={gt`Fold background updates`}
