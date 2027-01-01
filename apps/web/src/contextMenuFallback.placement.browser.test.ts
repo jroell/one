@@ -12,7 +12,10 @@ const items = [
 async function openAt(position: Parameters<typeof showContextMenuFallback>[1]) {
   void showContextMenuFallback(items, position);
   const menu = await vi.waitFor(() => {
-    const found = document.querySelector<HTMLElement>('body > div[style*="z-index: 10000"]');
+    // The menu of the test before this one stays in the page while it fades out.
+    const found = document.querySelector<HTMLElement>(
+      'body > div[style*="z-index: 10000"]:not([data-closing])',
+    );
     expect(found).not.toBeNull();
     return found as HTMLElement;
   });

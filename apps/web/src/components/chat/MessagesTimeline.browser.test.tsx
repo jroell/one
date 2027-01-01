@@ -3656,7 +3656,10 @@ describe("MessagesTimeline thread find", () => {
     observer.observe(screen.container, { childList: true, subtree: true });
     using _observer = { [Symbol.dispose]: () => observer.disconnect() };
     await click(screen.button("Scroll to end"));
-    await vi.waitFor(() => expect(distanceFromEnd(viewport)).toBeLessThanOrEqual(1));
+    // The browser's own smooth scroll takes most of a second, longer on a busy machine.
+    await vi.waitFor(() => expect(distanceFromEnd(viewport)).toBeLessThanOrEqual(1), {
+      timeout: 5_000,
+    });
     expect(shownOnTheWay).toBe(false);
   });
 });
