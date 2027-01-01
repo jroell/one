@@ -4,7 +4,6 @@ import { assert, describe, it } from "vite-plus/test";
 import {
   buildMenuItems,
   requiresDefaultBranchConfirmation,
-  shortBaseRefName,
   resolveChangesTotals,
   resolveLiveThreadBranchUpdate,
   resolveQuickAction,
@@ -228,15 +227,6 @@ describe("resolveAutoFeatureBranchName", () => {
       "fix toast copy",
     );
     assert.equal(ref, "feature/fix-toast-copy-3");
-  });
-});
-
-describe("shortBaseRefName", () => {
-  it("drops the origin remote so the Changes row reads vs main, and keeps other refs whole", () => {
-    assert.equal(shortBaseRefName("origin/main"), "main");
-    assert.equal(shortBaseRefName("origin/release/2026"), "release/2026");
-    assert.equal(shortBaseRefName("upstream/main"), "upstream/main");
-    assert.equal(shortBaseRefName("main"), "main");
   });
 });
 

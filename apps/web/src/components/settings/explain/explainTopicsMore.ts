@@ -70,7 +70,7 @@ export const MORE_TOPICS: Readonly<Record<MoreExplainTopicId, ExplainTopic>> = {
     ],
     question: msg("What is T3 Connect, and do I need it?"),
     notes: `T3 Connect makes an environment available to the person's other devices without router forwarding. On the host machine, open Settings, Sharing & access, sign in, and turn on T3 Connect for that environment; on a command-line host run t3 up and choose T3 Connect (t3 connect is the same as t3 up --connect; t3 status shows the choice). On the other device, sign in to the same T3 Connect account and choose the environment. The host must stay running and reachable; closing the desktop app's last window stops its local server unless T3 Code runs as a background service, and saving the sign-in alone does not start a server. Each T3 Connect account can link up to 3 machines; phones and browsers do not count. Linking T3 Chat raises the limit to 10 machines with Pro or 100 with Premier; machines already linked stay linked after a downgrade. By default any device signed in to the account can open a linked machine. Require approval for new devices (Settings, Sharing & access, T3 Connect) makes a new device wait and show a code such as K7QM-2XFD that must be approved from an already connected device; a request expires after 10 minutes; approved devices are listed under Clients on the same page and can be revoked there. When a connection fails, Settings, Environments, Details shows which of four parts failed (this device, T3 Connect, the host's tunnel, T3 Code on the host); see t3-connect-troubleshooting.md.`,
-    docs: { page: "remote-access.md", anchor: "t3-connect-recommended" },
+    docs: { page: "remote-access.md", anchor: "t3-connect" },
     facts: () => [],
   },
   "authorized-clients": {
@@ -202,7 +202,7 @@ export const MORE_TOPICS: Readonly<Record<MoreExplainTopicId, ExplainTopic>> = {
     youWillNeed: [msg("The desktop app, with the other browser closed while you import.")],
     question: msg("What are browser profiles, and should I import my sessions?"),
     notes: `Settings, Browser, Browser profiles. Profiles separate cookies and logins; incognito data is cleared when the app closes. The desktop app can import cookies from another browser so the person can reuse its signed-in sessions in the preview browser: Add profile, then choose a browser under Import from. Close the source browser before importing, and allow an operating-system keyring unlock prompt if one appears. It is a one-time copy: later login changes stay separate between the two browsers, and some sites may still ask the person to sign in again. On macOS, Safari imports need Full Disk Access: choose Allow, drag the app into the System Settings permission list and turn access on; Continue becomes available when access is detected; macOS may require quitting and reopening the app, and the person can revoke Full Disk Access after the import. On Windows, import supports Firefox, Zen and Helium profiles that use standard profile encryption; other Chromium-based browsers use app-bound encryption and cannot be imported. Partitioned cookies are skipped on all platforms. There is a profile limit; at the limit, import into an existing profile.`,
-    docs: { page: "browser-import.md" },
+    docs: { page: "browser.md", anchor: "import-browser-sessions" },
     facts: () => [],
   },
   "settings-scope": {
@@ -226,7 +226,7 @@ export const MORE_TOPICS: Readonly<Record<MoreExplainTopicId, ExplainTopic>> = {
     skipWhen: [msg("You want the same behavior everywhere.")],
     question: msg("What does choosing a project or computer here change?"),
     notes: `The sentence under a Settings page title, "Applying settings for <project> on <environment>", says which level the settings on the page edit. The same rows edit environment defaults or a project's overrides depending on the project chosen (docs/user/project-settings.md, Defaults and inheritance). Settings resolve in one order: a project override, then the environment setting, then t3.json in the repository, then the built-in default; a setting left on Inherit lets the next tier decide. When a project has several checkouts on one environment, a third choice, the checkout, narrows to one. An environment is a machine running the server that holds projects and runs agents. The bar is only shown when there is more than one project or more than one machine, or when a project is selected. Pages about this device (General, Appearance, Chat, Diffs, Snapshots, Environments, Sharing and access, About) have no bar because they are not per project.`,
-    docs: { page: "project-settings.md", anchor: "scope-and-inheritance" },
+    docs: { page: "project-settings.md" },
     facts: () => [],
   },
   "project-file": {
@@ -248,7 +248,7 @@ export const MORE_TOPICS: Readonly<Record<MoreExplainTopicId, ExplainTopic>> = {
     skipWhen: [msg("The defaults on this page already suit the project.")],
     question: msg("What is t3.json, and do I need one in my project?"),
     notes: `t3.json is a file in a project's folder (or a checkout's) that declares settings and commands for that project. Per docs/user/project-settings.md, settings a repository declares in t3.json, such as the workspace for new threads, resolve in one order: a project override, then the environment setting, then t3.json, then the built-in default; leaving a setting on Inherit lets the next tier decide. A project's t3.json actions can be imported under Settings, Projects (Import from t3.json). Other things it can hold, from the docs: "worktreeSubmodules" (how new worktrees initialize git submodules, read from the branch being checked out), "worktreeSparsePatternsPath" (a repository-relative file of git sparse-checkout patterns), "worktreeLayout" with create and remove commands, and a list that keeps a repository inside the project folder out of the project (multi-repo-projects.md). In a project with several repositories only the project folder's t3.json is read. A t3.json that fails to parse is reported on Settings, Projects, and every action and icon it declares is ignored. Do not describe fields that these docs do not name.`,
-    docs: { page: "project-settings.md", anchor: "scope-and-inheritance" },
+    docs: { page: "project-settings.md" },
     facts: () => [],
   },
   "chat-settings": {
@@ -353,7 +353,7 @@ export const MORE_TOPICS: Readonly<Record<MoreExplainTopicId, ExplainTopic>> = {
     useWhen: [msg("A feature here solves something you keep running into.")],
     skipWhen: [msg("You want a steady app: leave them off.")],
     question: msg("What are the Labs features, and are any worth turning on?"),
-    notes: `Settings, Labs lists early features, each with its own switch: Group threads by project (the sidebar as project folders; pinned threads stay on top, and Snoozed and Settled stay below the folders), Two-line folder rows, Guest links (needs T3 Connect on the machine; docs/user/guest-links.md), Linked environments (agents here work on other machines and theirs here; turn on per machine, link them in Environments), Workflows (run workflows from files in the server's workflows folder, start them from the command palette), Skipped runs kept, Suggest next prompt (after a Claude or Codex turn, shows a predicted next message in the empty composer; Tab uses it; each prediction is one extra request on the person's plan; Codex needs version 0.165 or newer), Simlock device hosts (alpha), Fast worktree checkout (macOS beta, docs/user/project-settings.md) and Agent feedback. Early features can change or go away.`,
+    notes: `Settings, Labs lists early features, each with its own switch: Thread groups, Guest links (needs T3 Connect on the machine; docs/user/remote-access.md#guest-links), Linked environments (agents here work on other machines and theirs here; turn on per machine, link them in Environments), Workflows (run workflows from files in the server's workflows folder, start them from the command palette), Suggest next prompt (after a Claude or Codex turn, shows a predicted next message in the empty composer; Tab uses it; each prediction is one extra request on the person's plan; Codex needs version 0.165 or newer), Simlock device hosts (alpha) and Agent feedback. Early features can change or go away. Group threads by project (the sidebar as project folders) and Two-line folder rows are now under Settings, General. Fast worktree checkout is now under Settings, Worktrees.`,
     docs: { page: "project-settings.md", anchor: "worktree-settings" },
     facts: () => [],
   },

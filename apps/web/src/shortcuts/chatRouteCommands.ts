@@ -47,7 +47,7 @@ import { useUiStateStore } from "../uiStateStore";
 import { scopedThreadKey, scopeThreadRef } from "@t3tools/client-runtime/environment";
 import { registerCommandHandlers } from "./commandRegistry";
 import { setRunScopeSource } from "./paletteRunScope";
-import { type CommandHandler, registerCommands } from "./dispatcher";
+import { type CommandHandler, type CommandHandlers, registerCommands } from "./dispatcher";
 
 const CHAT_ROUTE_ID = "/_chat";
 
@@ -242,10 +242,17 @@ export function installChatRouteCommands(router: AnyRouter, m: M = mSource): () 
   const previewCommand =
     (action: PreviewAction): CommandHandler =>
     (event) => {
-      if (!isBrowserSurfaceFocused()) return false;
       claim(event);
       previewActionNow(action);
     };
+
+  const browserCommands: CommandHandlers = {
+    "preview.refresh": previewCommand("refresh"),
+    "preview.focusUrl": previewCommand("focus-url"),
+    "preview.zoomIn": previewCommand("zoom-in"),
+    "preview.zoomOut": previewCommand("zoom-out"),
+    "preview.resetZoom": previewCommand("reset-zoom"),
+  };
 
   const onChatRoute = () =>
     router.state.matches.some((match) => match.routeId === CHAT_ROUTE_ID) &&
@@ -285,6 +292,7 @@ export function installChatRouteCommands(router: AnyRouter, m: M = mSource): () 
 
   const disposeKeys = registerCommands(
     {
+      ...browserCommands,
       "chat.newLocal": startNewLocal,
       "chat.newWithoutProject": (event) => {
         if (readScratchEnvironmentId() === null) return;
@@ -299,21 +307,20 @@ export function installChatRouteCommands(router: AnyRouter, m: M = mSource): () 
         claim(event);
         togglePreviewNow();
       },
-      "preview.refresh": previewCommand("refresh"),
-      "preview.focusUrl": previewCommand("focus-url"),
-      "preview.zoomIn": previewCommand("zoom-in"),
-      "preview.zoomOut": previewCommand("zoom-out"),
-      "preview.resetZoom": previewCommand("reset-zoom"),
       "preview.find": (event) => {
-        if (!isPanelFindAvailable()) return false;
-        const environmentId = readRouteEnvironmentId();
-        if (!environmentId || !canOperatePreview(environmentId)) return false;
         claim(event);
         dispatchPreviewAction("find");
       },
     },
     {
       when: () => onChatRoute() && !isCommandPaletteOpen(),
+      available: (command) => {
+        if (command in browserCommands) return isBrowserSurfaceFocused();
+        if (command !== "preview.find") return true;
+        if (!isPanelFindAvailable()) return false;
+        const environmentId = readRouteEnvironmentId();
+        return environmentId !== null && canOperatePreview(environmentId);
+      },
       context: () => {
         const threadRef = readRouteThreadRef();
         return {

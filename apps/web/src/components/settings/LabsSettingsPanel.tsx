@@ -3,12 +3,7 @@ import {
   managedCapabilityDenial,
 } from "@t3tools/client-runtime/contract-labels";
 import { useAuth } from "@clerk/react";
-import { Link } from "@tanstack/react-router";
 import { TriangleAlertIcon, XIcon } from "lucide-react";
-import {
-  DEFAULT_WORKFLOW_SKIPPED_RUNS_KEPT,
-  MAX_WORKFLOW_SKIPPED_RUNS_KEPT,
-} from "@t3tools/contracts/settings";
 import { T, useGT, useMessages } from "gt-react";
 
 import { hasCloudPublicConfig } from "~/cloud/publicConfig";
@@ -22,22 +17,11 @@ import { isMacPlatform } from "~/lib/utils";
 import { useT3ConnectAuthPrompt } from "../clerk/useT3ConnectAuthPrompt";
 import { Alert, AlertAction, AlertDescription, AlertTitle } from "../ui/alert";
 import { Button } from "../ui/button";
-import { NumberField, NumberFieldGroup, NumberFieldInput } from "../ui/number-field";
 import { Switch } from "../ui/switch";
-import { commitNumberFieldOnEnter } from "./commitNumberFieldOnEnter";
 import { ScopedSwitch } from "./ScopedSwitch";
-import {
-  SettingResetButton,
-  SettingsPageContainer,
-  SettingsRow,
-  SettingsSection,
-} from "./settingsLayout";
+import { SettingsPageContainer, SettingsRow, SettingsSection } from "./settingsLayout";
 import { useSearchableSetting, useSettingsSubsection } from "./settingsSearch";
-import {
-  useScopedSettings,
-  useScopedSettingsMixed,
-  useUpdateScopedSettings,
-} from "./useScopedSettings";
+import { useScopedSettings, useUpdateScopedSettings } from "./useScopedSettings";
 import { useOptionalSettingsScope, useSettingsScope } from "./SettingsScopeContext";
 import { firstManagedDenial, usePrimaryManagedPolicy } from "~/state/managedPolicy";
 import { hasDesktopNotifications, hasNotificationSound } from "~/threadNotifications";
@@ -49,14 +33,9 @@ export function LabsSettingsPanel() {
   return (
     <SettingsPageContainer banner={<LabsNotice />}>
       <SettingsSection {...subsection("beta")}>
-        <BoringSidebarRow />
         <ThreadGroupsRow />
-        <ThreadGroupTintRow />
         <BroadcastModeRow />
         {threadPopoutsSupported ? <ThreadPopoutWindowsRow /> : null}
-      </SettingsSection>
-      <SettingsSection {...subsection("labs-chat")}>
-        <FoldBackgroundUpdatesRow />
       </SettingsSection>
       <SettingsSection {...subsection("labs-sharing")}>
         {/* Clerk is only mounted when this build has T3 Connect. */}
@@ -64,12 +43,13 @@ export function LabsSettingsPanel() {
       </SettingsSection>
       <SettingsSection {...subsection("labs-agents")}>
         <WorkflowsRow />
-        <WorkflowSkippedRunsRow />
         <BackgroundCompactionRow />
         {isElectron && !isMacPlatform(navigator.platform) ? <KeepRunningInTrayRow /> : null}
         <DeleteOldToolCallsRow />
       </SettingsSection>
-      <WorktreesSection />
+      <SettingsSection {...subsection("really-early")}>
+        <FoldBackgroundUpdatesRow />
+      </SettingsSection>
     </SettingsPageContainer>
   );
 }
@@ -102,33 +82,6 @@ function LabsNotice() {
   );
 }
 
-function BoringSidebarRow() {
-  const searchableSetting = useSearchableSetting();
-  const settings = useScopedSettings();
-  const updateSettings = useUpdateScopedSettings();
-  const gt = useGT();
-  return (
-    <SettingsRow
-      {...searchableSetting("boring-sidebar")}
-      devicePreference
-      description={gt`Show the sidebar as project folders. Pinned threads stay on top, and Snoozed and Settled stay below the folders.`}
-      control={
-        <Switch
-          checked={settings.boringSidebarEnabled}
-          onCheckedChange={(checked) => updateSettings({ boringSidebarEnabled: Boolean(checked) })}
-          aria-label={gt`Group threads by project`}
-        />
-      }
-    >
-      {settings.boringSidebarEnabled ? (
-        <div className="mt-2 mb-2 border-l-2 border-border/60 ps-3">
-          <BoringSidebarMultilineRow />
-        </div>
-      ) : null}
-    </SettingsRow>
-  );
-}
-
 function ThreadGroupsRow() {
   const searchableSetting = useSearchableSetting();
   const settings = useScopedSettings();
@@ -139,60 +92,13 @@ function ThreadGroupsRow() {
       serverScoped
       {...searchableSetting("thread-groups")}
       settingKeys={["threadGroupsEnabled"]}
-      description={gt`In the sidebar, choose Add to group… or Move to group… (under Organize if shown). Forks and agent-started threads join automatically. Subagents stay separate.`}
+      description={gt`Group related threads together in the sidebar.`}
       control={
         <ScopedSwitch
           settingKeys={["threadGroupsEnabled"]}
           checked={settings.threadGroupsEnabled}
           onCheckedChange={(checked) => updateSettings({ threadGroupsEnabled: Boolean(checked) })}
           aria-label={gt`Thread groups`}
-        />
-      }
-    />
-  );
-}
-
-function ThreadGroupTintRow() {
-  const searchableSetting = useSearchableSetting();
-  const settings = useScopedSettings();
-  const updateSettings = useUpdateScopedSettings();
-  const gt = useGT();
-  return (
-    <SettingsRow
-      {...searchableSetting("thread-group-tint")}
-      devicePreference
-      description={gt`Tint a thread group and its threads with the group's icon color.`}
-      control={
-        <Switch
-          checked={settings.sidebarThreadGroupTint}
-          onCheckedChange={(checked) =>
-            updateSettings({ sidebarThreadGroupTint: Boolean(checked) })
-          }
-          aria-label={gt`Group color background`}
-        />
-      }
-    />
-  );
-}
-
-function BoringSidebarMultilineRow() {
-  const searchableSetting = useSearchableSetting();
-  const settings = useScopedSettings();
-  const updateSettings = useUpdateScopedSettings();
-  const gt = useGT();
-  return (
-    <SettingsRow
-      {...searchableSetting("boring-sidebar-multiline")}
-      devicePreference
-      className="px-0 py-2 sm:px-0"
-      description={gt`Show folder threads on two lines: the title, then the items you place on the sidebar thread card in Appearance.`}
-      control={
-        <Switch
-          checked={settings.boringSidebarMultilineRows}
-          onCheckedChange={(checked) =>
-            updateSettings({ boringSidebarMultilineRows: Boolean(checked) })
-          }
-          aria-label={gt`Two-line folder rows`}
         />
       }
     />
@@ -208,7 +114,7 @@ function BroadcastModeRow() {
     <SettingsRow
       {...searchableSetting("broadcast-mode")}
       devicePreference
-      description={gt`Hide detected emails, IP addresses and API keys on screen. Some details may still be visible. Sent and copied text stays unchanged.`}
+      description={gt`Mask emails, IP addresses, and API keys on screen.`}
       control={
         <Switch
           checked={settings.broadcastMode}
@@ -232,8 +138,8 @@ function KeepRunningInTrayRow() {
       devicePreference
       description={
         navigator.platform.toLowerCase().includes("linux")
-          ? gt`Closing the window keeps One running in the system tray, so agents and remote connections keep working. Open or quit it from the tray icon. If your desktop has no system tray, closing the window quits One.`
-          : gt`Closing the window keeps One running in the system tray, so agents and remote connections keep working. Open or quit it from the tray icon.`
+          ? gt`Keep One in the system tray when closed. Quits normally if no tray exists.`
+          : gt`Keep One in the system tray when closed so agents stay active.`
       }
       status={permissionMessage}
       control={
@@ -272,7 +178,7 @@ function ThreadPopoutWindowsRow() {
     <SettingsRow
       {...searchableSetting("thread-popout-windows")}
       devicePreference
-      description={gt`Open a thread in its own window, from its title or right-click menu.`}
+      description={gt`Open any thread in its own window from the header or right-click menu.`}
       control={
         <Switch
           checked={settings.threadPopoutWindowsEnabled}
@@ -295,7 +201,7 @@ function FoldBackgroundUpdatesRow() {
     <SettingsRow
       {...searchableSetting("fold-background-updates")}
       devicePreference
-      description={gt`Fold short subagent and pull request updates once a newer reply replaces them. Expand the work duration to see them again.`}
+      description={gt`Collapse short subagent and PR updates once a newer reply arrives.`}
       control={
         <Switch
           checked={settings.foldBackgroundUpdates}
@@ -319,7 +225,7 @@ function GuestLinksRowWithSignIn() {
     <SettingsRow
       {...searchableSetting("guest-links")}
       explain="guest-links"
-      description={gt`Share a thread with a guest who watches it live in a browser and sends messages you approve. Sign in to T3 Connect to use guest links.`}
+      description={gt`Let guests watch and suggest messages. Sign in to T3 Connect to enable.`}
       control={
         <Button size="sm" variant="outline" onClick={openAuthPrompt}>
           <T>Sign in</T>
@@ -352,16 +258,7 @@ function GuestLinksRow() {
       settingKeys={["guestSharingEnabled"]}
       // Turning guest links off still works without T3 Connect.
       managed={settings.guestSharingEnabled ? undefined : connectDenial}
-      description={
-        <T>
-          Let a guest watch a thread live in a browser and send messages you approve. This machine
-          must be linked to T3 Connect, which you turn on in{" "}
-          <Link to="/settings/access" className="underline underline-offset-2">
-            Sharing & access
-          </Link>
-          . Turning it off stops every guest link.
-        </T>
-      }
+      description={gt`Let guests watch and suggest messages.`}
       control={
         <ScopedSwitch
           settingKeys={["guestSharingEnabled"]}
@@ -385,7 +282,7 @@ function WorkflowsRow() {
       {...searchableSetting("workflows-beta")}
       explain="workflows"
       settingKeys={["workflowsEnabled"]}
-      description={gt`Run workflows from the files in this server's workflows folder, and start them from the command palette. While this is off, nothing in that folder runs.`}
+      description={gt`Run workflows from this server's workflows folder via the command palette.`}
       control={
         <ScopedSwitch
           settingKeys={["workflowsEnabled"]}
@@ -393,59 +290,6 @@ function WorkflowsRow() {
           onCheckedChange={(checked) => updateSettings({ workflowsEnabled: Boolean(checked) })}
           aria-label={gt`Workflows`}
         />
-      }
-    />
-  );
-}
-
-const NO_GROUPING: Intl.NumberFormatOptions = { useGrouping: false };
-
-function WorkflowSkippedRunsRow() {
-  const searchableSetting = useSearchableSetting();
-  const settings = useScopedSettings();
-  const updateSettings = useUpdateScopedSettings();
-  const mixed = useScopedSettingsMixed(["workflowSkippedRunsKept"]);
-  const gt = useGT();
-  if (!settings.workflowsEnabled) return null;
-  const kept = settings.workflowSkippedRunsKept;
-  return (
-    <SettingsRow
-      serverScoped
-      {...searchableSetting("workflow-skipped-runs")}
-      settingKeys={["workflowSkippedRunsKept"]}
-      description={gt`How many skipped runs each workflow keeps in its history. Older skipped runs are deleted. Runs that did something are always kept.`}
-      resetAction={
-        mixed || kept !== DEFAULT_WORKFLOW_SKIPPED_RUNS_KEPT ? (
-          <SettingResetButton
-            ariaLabel={gt`Reset skipped runs kept to default`}
-            onClick={() =>
-              updateSettings({ workflowSkippedRunsKept: DEFAULT_WORKFLOW_SKIPPED_RUNS_KEPT })
-            }
-          />
-        ) : null
-      }
-      control={
-        <div className="w-24">
-          <NumberField
-            value={mixed ? null : kept}
-            min={0}
-            max={MAX_WORKFLOW_SKIPPED_RUNS_KEPT}
-            format={NO_GROUPING}
-            size="sm"
-            onValueCommitted={(value) => {
-              if (value === null || !Number.isInteger(value) || (!mixed && value === kept)) return;
-              updateSettings({ workflowSkippedRunsKept: value });
-            }}
-          >
-            <NumberFieldGroup>
-              <NumberFieldInput
-                aria-label={gt`Skipped runs kept`}
-                placeholder={mixed ? gt`Mixed` : undefined}
-                onKeyDown={commitNumberFieldOnEnter}
-              />
-            </NumberFieldGroup>
-          </NumberField>
-        </div>
       }
     />
   );
@@ -477,46 +321,6 @@ function BackgroundCompactionRow() {
   );
 }
 
-/** Shows only when every machine in scope honors it; older Windows and Linux servers do not. The heading goes with its only row. */
-function WorktreesSection() {
-  const searchableSetting = useSearchableSetting();
-  const { scope, connectedEnvironments } = useSettingsScope();
-  const settings = useScopedSettings();
-  const updateSettings = useUpdateScopedSettings();
-  const subsection = useSettingsSubsection();
-  const gt = useGT();
-  if (
-    scope.kind === "project" ||
-    scope.kind === "checkout" ||
-    connectedEnvironments.length === 0 ||
-    connectedEnvironments.some(
-      (environment) =>
-        environment.serverConfig?.environment.capabilities.fastWorktreeCheckout !== true,
-    )
-  )
-    return null;
-  return (
-    <SettingsSection {...subsection("labs-worktrees")}>
-      <SettingsRow
-        serverScoped
-        {...searchableSetting("worktree-fast-checkout")}
-        settingKeys={["fastWorktreeCheckout"]}
-        description={gt`On Windows and Linux, prepares a new thread’s worktree while you type. If you don’t send, it’s deleted after five minutes. On a Mac, clones new worktrees from a cached checkout, which is deleted when you turn this off.`}
-        control={
-          <ScopedSwitch
-            settingKeys={["fastWorktreeCheckout"]}
-            checked={settings.fastWorktreeCheckout}
-            onCheckedChange={(checked) =>
-              updateSettings({ fastWorktreeCheckout: Boolean(checked) })
-            }
-            aria-label={gt`Fast worktree checkout`}
-          />
-        }
-      />
-    </SettingsSection>
-  );
-}
-
 function DeleteOldToolCallsRow() {
   const searchableSetting = useSearchableSetting();
   const { scope, connectedEnvironments } = useSettingsScope();
@@ -538,7 +342,7 @@ function DeleteOldToolCallsRow() {
       serverScoped
       {...searchableSetting("delete-old-tool-calls")}
       settingKeys={["deleteOldToolCalls"]}
-      description={gt`Permanently delete tool calls and reasoning after a subagent is idle for 2 days or another thread for 30 days, and long tool input and output from before a compaction after 2 days. Messages and answers stay. Runs only when the database is over 1 GiB.`}
+      description={gt`Permanently delete outdated tool calls from old threads.`}
       control={
         <ScopedSwitch
           settingKeys={["deleteOldToolCalls"]}

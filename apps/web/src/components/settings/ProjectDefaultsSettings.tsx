@@ -223,7 +223,9 @@ export function ProjectDefaultsSettings({ category }: { category: ProjectSetting
                     });
                 }}
                 onInstanceModelChange={(instanceId, model) =>
-                  setModel(pickModelSelection(mixedModel ? null : selection, instanceId, model))
+                  setModel(
+                    pickModelSelection(mixedModel ? null : selection, instanceId, model, entries),
+                  )
                 }
               />
             </SettingsPickerField>
@@ -365,6 +367,7 @@ export function ProjectDefaultsSettings({ category }: { category: ProjectSetting
                       mixedFallback ? null : settings.fallbackModelSelection,
                       instanceId,
                       model,
+                      entries,
                     ),
                   });
                 }}

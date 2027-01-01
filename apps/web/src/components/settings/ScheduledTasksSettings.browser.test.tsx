@@ -25,6 +25,7 @@ import { ConfirmDialogHost } from "../ConfirmDialogHost";
 
 const environmentId = EnvironmentId.make("laptop");
 const projectId = ProjectId.make("project");
+const otherProjectId = ProjectId.make("other-project");
 const task: ScheduledTask = {
   id: ScheduledTaskId.make("nightly"),
   title: "Review issues",
@@ -221,7 +222,10 @@ vi.mock(import("../../state/environments"), async (original) => ({
 }));
 vi.mock(import("../../state/entities"), async (original) => ({
   ...(await original()),
-  useProjects: (() => [{ id: projectId, environmentId, title: "Project" }]) as never,
+  useProjects: (() => [
+    { id: projectId, environmentId, title: "Project" },
+    { id: otherProjectId, environmentId, title: "Other project" },
+  ]) as never,
 }));
 vi.mock(import("../../hooks/useSettings"), async (original) => ({
   ...(await original()),
@@ -442,6 +446,69 @@ describe("ScheduledTasksSettings", () => {
       prompt: live.prompt,
       enabled: false,
     });
+  });
+
+  it("saves a task another client moved out of the project Settings shows", async () => {
+    setupEffortTask();
+    state.scope = {
+      kind: "project",
+      label: "Project",
+      members: [{ environmentId, id: projectId }],
+      environmentIds: [environmentId],
+    };
+    await using screen = await render(<ScheduledTasksSettings taskId={task.id} />);
+    await expect.element(page.getByLabelText("Project", { exact: true })).toBeVisible();
+    state.tasks = [{ ...state.tasks[0]!, projectId: otherProjectId }];
+    await screen.rerender(<ScheduledTasksSettings taskId={task.id} />);
+    await userEvent.fill(page.getByRole("textbox", { name: "Name" }), "New title");
+    await page.getByRole("button", { name: "Save task" }).click();
+    await vi.waitFor(() =>
+      expect(state.upsert).toHaveBeenLastCalledWith(expect.anything(), {
+        environmentId,
+        input: expect.objectContaining({ title: "New title", projectId: otherProjectId }),
+      }),
+    );
+  });
+
+  it("follows a schedule type another client saved after a look at Once", async () => {
+    setupEffortTask();
+    const daily = {
+      ...state.tasks[0]!,
+      schedule: { type: "fixed_time", timeOfDay: "09:00" },
+    } as const;
+    state.tasks = [daily];
+    await using _screen = await render(<ScheduledTasksSettings taskId={task.id} />);
+    await page.getByRole("button", { name: "Once", exact: true }).click();
+    await page.getByRole("button", { name: "At a time", exact: true }).click();
+    const schedule = { type: "interval", everyMs: 7_200_000 } as const;
+    await act(() => {
+      state.tasks = [{ ...daily, schedule }];
+    });
+    await userEvent.fill(page.getByRole("textbox", { name: "Name" }), "New title");
+    await page.getByRole("button", { name: "Save task" }).click();
+    await vi.waitFor(() => expect(state.upsert).toHaveBeenCalledOnce());
+    expect(state.upsert.mock.lastCall?.[1].input).toMatchObject({ title: "New title", schedule });
+  });
+
+  it("keeps the opening name typed again after another client renamed the task", async () => {
+    setupEffortTask();
+    const opened = { ...state.tasks[0]!, title: "Daily summary" };
+    state.tasks = [opened];
+    await using _screen = await render(<ScheduledTasksSettings taskId={task.id} />);
+    const name = page.getByRole("textbox", { name: "Name" });
+    await userEvent.fill(name, "Team summary");
+    const live = { ...opened, title: "Morning report" };
+    await act(() => {
+      state.tasks = [live];
+    });
+    await userEvent.fill(name, "Daily summary");
+    // Any task's run sends the whole list again.
+    await act(() => {
+      state.tasks = [{ ...live }];
+    });
+    await page.getByRole("button", { name: "Save task" }).click();
+    await vi.waitFor(() => expect(state.upsert).toHaveBeenCalledOnce());
+    expect(state.upsert.mock.lastCall?.[1].input).toMatchObject({ title: "Daily summary" });
   });
 
   it("shows loading instead of disconnected while a machine's config is pending", async () => {

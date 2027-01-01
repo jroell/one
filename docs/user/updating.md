@@ -46,7 +46,7 @@ Turn on **Automatically update provider CLIs** (**Automatic updates** on mobile)
 
 - Threads waiting for your approval, answer, or secret, and archived, snoozed, or settled threads, are not auto-resumed.
 - After 3 consecutive crash recoveries of an unfinished turn, the thread waits for your next message.
-- Coming from T3 Code V1? Read [Threads from older T3 Code versions](./thread-migration.md).
+- Coming from T3 Code V1? Read [Recover V1 threads](#recover-v1-threads).
 
 ## Troubleshooting
 
@@ -61,3 +61,31 @@ Updating from the app replaces the server, but the background service's launcher
 
 - If the message gives a `t3 service restart` command, run it on the server machine, wait for the server to reconnect, then update again.
 - Otherwise, rebuild and reinstall One on that machine from this repo, as in [Update One](#update-one), then run `t3 service restart`.
+
+## Recover V1 threads
+
+First launch copies `state.sqlite` to `statev2.sqlite`. Later changes don't sync. Messages carry over, live sessions and checkpoints don't. Repeat key constraints on the next turn.
+
+One does not have a whole-thread export command. Before a major server update, stop the server and back up your `userdata` directory (`~/.t3/userdata` by default, or `<base-dir>/userdata`).
+
+If a migrated transcript is missing, inspect your backup read-only without pointing a server at it:
+
+```sh
+sqlite3 -readonly /path/to/recovery-copy/state.sqlite
+```
+
+```sql
+-- List legacy threads
+.headers on
+.mode tabs
+SELECT thread_id, title, updated_at
+FROM projection_threads
+ORDER BY updated_at DESC;
+
+-- Print one transcript
+SELECT role, text, created_at
+FROM projection_thread_messages
+WHERE thread_id = '<thread-id>'
+  AND role IN ('user', 'assistant')
+ORDER BY created_at, message_id;
+```

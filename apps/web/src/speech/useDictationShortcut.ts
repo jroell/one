@@ -6,6 +6,7 @@ import { isCommandPaletteOpen } from "../commandPaletteBus";
 import { useCommandPaletteStore } from "../commandPaletteStore";
 import {
   ESCAPE_LAYER_SELECTOR,
+  isComposerBehindModal,
   threadFindTakesEscape,
 } from "../components/chat/composerFocusRedirect";
 import { stashDrawerTakesEscape } from "../components/chat/ComposerStashMenu";
@@ -26,6 +27,7 @@ function shouldFinishDictationOnRelease(mode: "auto" | "hold" | "toggle", elapse
 
 type SpeechActions = {
   available: boolean;
+  setup?: { open: boolean };
   state: VoiceInputState;
   start(): Promise<void>;
   stop(): Promise<void>;
@@ -294,6 +296,11 @@ export function useDictationShortcut(input: ShortcutInput) {
       event.preventDefault();
       event.stopPropagation();
       if (event.repeat || (!canStart && speech.state.phase !== "recording")) return;
+      // A dialog covers the main composer (the untargeted editor), except its own voice setup.
+      const { targetRef, ownsFocus } = current.current;
+      const canBeCovered = !targetRef && !ownsFocus && !speech.setup?.open;
+      if (canStart && canBeCovered && isComposerBehindModal(view.document, { embedded: false }))
+        return;
       // macOS may omit the previous non-modifier keyup while Command is held.
       endHold();
       holdGeneration += 1;

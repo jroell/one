@@ -26,15 +26,26 @@ export function redactedPlaceholder(value: string): string {
   }).join("");
 }
 
+/** Lets a parent own whether a value is readable, so another control can change it too. */
+export interface RevealControl {
+  readonly revealed: boolean;
+  readonly onRevealedChange: (revealed: boolean) => void;
+}
+
 export function RedactedSensitiveText(props: {
   readonly value: string | null | undefined;
   readonly ariaLabel: string;
   readonly revealTooltip: string;
   readonly hideTooltip: string;
   readonly className?: string;
+  readonly control?: RevealControl;
 }) {
   const gt = useGT();
-  const [revealed, setRevealed] = useState(false);
+  const [ownRevealed, setOwnRevealed] = useState(false);
+  const { revealed, onRevealedChange } = props.control ?? {
+    revealed: ownRevealed,
+    onRevealedChange: setOwnRevealed,
+  };
   const value = props.value?.trim();
 
   if (!value) return null;
@@ -62,7 +73,7 @@ export function RedactedSensitiveText(props: {
             className="shrink-0"
             aria-label={props.ariaLabel}
             aria-pressed={revealed}
-            onClick={() => setRevealed((current) => !current)}
+            onClick={() => onRevealedChange(!revealed)}
           >
             {revealed ? gt`Hide` : gt`Show`}
           </Button>
