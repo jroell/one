@@ -178,7 +178,7 @@ describe("searchSettings", () => {
       "days-before-auto-settle",
       "linked-environments",
       "agent-feedback",
-      "fold-background-updates",
+      "captains",
     ]);
     expect(available.map((item) => item.id).filter((id) => gatedIds.has(id))).toEqual([]);
   });
@@ -220,7 +220,7 @@ describe("searchSettings", () => {
     expect(blockedInAllScope).toEqual([]);
   });
 
-  it("follows settings that left Labs and lists its hidden one only while shown", () => {
+  it("follows settings that left Labs, lists Captains only while shown and the fold switch always", () => {
     expect(movedSettingsPath("/settings/labs", "boring-sidebar")).toBe("/settings/general");
     expect(movedSettingsPath("/settings/labs", "worktree-fast-checkout")).toBe(
       "/settings/worktrees",
@@ -228,9 +228,9 @@ describe("searchSettings", () => {
     expect(movedSettingsPath("/settings/labs", "")).toBeNull();
     expect(movedSettingsPath("/settings/labs", "guest-links")).toBeNull();
 
-    const found = (hiddenSettingsVisible: boolean) =>
+    const found = (query: string, hiddenSettingsVisible: boolean) =>
       searchSettings(
-        "fold background updates",
+        query,
         filterAvailableSettingsSearchItems({
           hasCloudPublicConfig: false,
           hasEnvironment: false,
@@ -241,8 +241,9 @@ describe("searchSettings", () => {
           hiddenSettingsVisible,
         }),
       ).map((item) => item.id);
-    expect(found(false)).toEqual([]);
-    expect(found(true)).toEqual(["fold-background-updates"]);
+    expect(found("captains", false)).not.toContain("captains");
+    expect(found("captains", true)).toContain("captains");
+    expect(found("fold background updates", false)).toEqual(["fold-background-updates"]);
   });
 
   it("opens commit and pull request writing targets from project and checkout scopes", () => {
