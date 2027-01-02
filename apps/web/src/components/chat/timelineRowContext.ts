@@ -48,6 +48,7 @@ export interface TurnItemSource {
 }
 
 export interface TimelineRowSharedState {
+  stale: boolean;
   pendingApprovals: ReadonlyMap<RuntimeRequestId, PendingApproval>;
   /** Approvals just answered whose cards are still playing their exit, with the answer given. */
   leavingApprovals?: ReadonlyMap<RuntimeRequestId, ProviderApprovalDecision | null>;

@@ -144,7 +144,12 @@ export function AskOneSheetHost() {
   const panel: SideChatParentPanel | null =
     thread === null
       ? null
-      : { hostRef: thread, openToolDiff: NO_PANEL_ACTION, runShellCommand: NO_PANEL_ACTION };
+      : {
+          hostRef: thread,
+          openToolDiff: NO_PANEL_ACTION,
+          runShellCommand: NO_PANEL_ACTION,
+          focusComposer: NO_PANEL_ACTION,
+        };
   return (
     <Sheet
       open={open}

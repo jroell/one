@@ -44,7 +44,7 @@ Turn on **Automatically update provider CLIs** (**Automatic updates** on mobile)
 
 **Settings → Maintenance → Continue threads after restarts** is enabled by default. After an update, crash, or reboot (once One starts again), supported active threads automatically resume, and threads waiting on subagents or monitors are woken and notified that background work stopped.
 
-- Threads waiting for your approval, answer, or secret, and archived, snoozed, or settled threads, are not auto-resumed.
+- Threads waiting for your approval/answer/secret—or archived, snoozed, or settled—are not auto-resumed. A settled captain is, because it keeps working.
 - After 3 consecutive crash recoveries of an unfinished turn, the thread waits for your next message.
 - Coming from T3 Code V1? Read [Recover V1 threads](#recover-v1-threads).
 

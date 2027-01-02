@@ -26,6 +26,7 @@ import {
   PinIcon,
   PinOffIcon,
   RefreshCwIcon,
+  ShipWheelIcon,
   SquareTerminalIcon,
   Undo2Icon,
   UngroupIcon,
@@ -248,6 +249,12 @@ const THREAD_ACTION_ROWS: Partial<
   },
   group: { keywords: ["group", "new group", "organize", "related"], icon: ListTreeIcon },
   ungroup: { keywords: ["ungroup", "remove from group", "group"], icon: UngroupIcon },
+  "make-captain": {
+    keywords: ["captain", "orchestrate", "delegate", "coordinator"],
+    icon: ShipWheelIcon,
+  },
+  "end-captain": { keywords: ["captain", "stop", "end"], icon: ShipWheelIcon },
+  "leave-captain": { keywords: ["captain", "remove", "leave"], icon: ShipWheelIcon },
   archive: { keywords: ["archive", "close", "remove", "hide"], icon: ArchiveIcon },
 };
 
@@ -351,6 +358,42 @@ export function buildThreadCommandItems(input: {
             })),
           },
         ],
+      });
+    } else if (entry.id === "captains") {
+      const choices = (entry.children ?? []).filter((child) => !child.disabled);
+      items.push({
+        kind: "submenu",
+        value: "thread-action:captains",
+        section,
+        title: entry.label,
+        searchTerms: ["captain", "move to captain", "delegate"],
+        icon: <ShipWheelIcon className={ITEM_ICON_CLASS} />,
+        addonIcon: <ShipWheelIcon className={ADDON_ICON_CLASS} />,
+        groups: [
+          {
+            value: "thread-captains",
+            label: entry.label,
+            items: choices.map((choice) => ({
+              kind: "action" as const,
+              value: `thread-action:${choice.id}`,
+              title: choice.label,
+              searchTerms: [choice.label],
+              icon: <ShipWheelIcon className={ITEM_ICON_CLASS} />,
+              run: () => run(choice.id),
+            })),
+          },
+        ],
+      });
+    } else if (entry.id.startsWith("captain:")) {
+      // With one captain to move to, the menu names it directly.
+      items.push({
+        kind: "action",
+        value: `thread-action:${entry.id}`,
+        section,
+        title: entry.label,
+        searchTerms: ["captain", "move to captain", "delegate"],
+        icon: <ShipWheelIcon className={ITEM_ICON_CLASS} />,
+        run: () => run(entry.id),
       });
     } else if (entry.id === "copy") {
       for (const child of entry.children ?? []) {

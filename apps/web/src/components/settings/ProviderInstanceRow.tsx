@@ -54,6 +54,7 @@ export function ProviderInstanceRow({
   instanceId,
   instance,
   provider,
+  badgeText,
   projectOverride,
   isUpdateDispatching,
   readOnly,
@@ -64,6 +65,7 @@ export function ProviderInstanceRow({
   readonly instanceId: ProviderInstanceId;
   readonly instance: ProviderInstanceConfig;
   readonly provider: ServerProvider | undefined;
+  readonly badgeText: string | undefined;
   readonly projectOverride: ProjectOverrideControl | undefined;
   readonly isUpdateDispatching: boolean;
   readonly readOnly: boolean;
@@ -119,7 +121,7 @@ export function ProviderInstanceRow({
         />
         {/* As wide as an icon with its initials badge, so every name starts at the same place. */}
         <span className="flex w-8 shrink-0 justify-center">
-          <ProviderTitleIcon instance={instance} />
+          <ProviderTitleIcon instance={instance} badgeText={badgeText} />
         </span>
         <span className="min-w-0 flex-1">
           <span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5">

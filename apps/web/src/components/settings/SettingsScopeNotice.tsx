@@ -11,6 +11,7 @@ import type { SidebarProjectSnapshot } from "../../sidebarProjectGrouping";
 import { useEnvironments, type EnvironmentPresentation } from "../../state/environments";
 import { textDirection } from "../../textDirection";
 import { EnvironmentMachineIcon } from "../EnvironmentMachineIcon";
+import { ProjectOfflineLabel } from "../ProjectEnvironmentBadge";
 import { ProjectFavicon } from "../ProjectFavicon";
 import { Button } from "../ui/button";
 import { isScratchProject } from "@t3tools/client-runtime/state/projects";
@@ -36,6 +37,7 @@ interface ScopeChoice {
   label: string;
   secondary?: string;
   icon: ReactNode;
+  offline?: boolean | undefined;
   search: SettingsScopeSearch;
   action?: ReactNode;
 }
@@ -111,6 +113,7 @@ export function SettingsScopeNotice({
             label: primary,
             secondary: [secondary, displayPath(member.workspaceRoot)].filter(Boolean).join(" · "),
             icon: environmentIcon(environment),
+            offline: member.offline,
             search: {
               project: group.projectKey,
               machine: member.environmentId,
@@ -141,6 +144,7 @@ export function SettingsScopeNotice({
                 displayPath(group.workspaceRoot),
               ].join(" · "),
               icon: <ProjectFavicon project={group} className="size-4 shrink-0" defer />,
+              offline: group.offline,
               search: selectProjectAxis(search, group.projectKey),
               action: renderProjectAction?.(group),
             };
@@ -219,6 +223,7 @@ export function SettingsScopeNotice({
               </SharedTooltipTrigger>
             ) : null}
           </span>
+          {choice.offline ? <ProjectOfflineLabel /> : null}
           {choice.action ? <span aria-hidden className="hidden w-6 shrink-0 sm:block" /> : null}
           <ChevronRightIcon aria-hidden className="size-4 shrink-0 text-muted-foreground" />
         </button>

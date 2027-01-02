@@ -820,8 +820,9 @@ export function IssueDetailPanel({
                 onChange={(event) => setTitleDraft(event.target.value)}
                 onKeyDown={(event) => {
                   if (event.key !== "Escape") return;
-                  event.preventDefault();
                   event.stopPropagation();
+                  if (event.nativeEvent.isComposing || event.keyCode === 229) return;
+                  event.preventDefault();
                   cancelEditing("title");
                 }}
               />
@@ -887,6 +888,7 @@ export function IssueDetailPanel({
         <PullRequestSection
           openKey={`${scrollKey}:description`}
           title={gt`Description`}
+          revealCount={editing.body ? 1 : 0}
           keepMounted
           actions={
             canEdit && !editing.body ? (

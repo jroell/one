@@ -109,6 +109,7 @@ import { useProjects } from "../../state/entities";
 import { useAtomCommand } from "../../state/use-atom-command";
 import { useRelativeTimeState } from "../../hooks/useRelativeTimeState";
 import { ProviderUpdatesAction, UncheckedProvidersNote } from "../ProviderUpdatesAction";
+import { providerInstanceEntriesFor } from "../../providerInstances";
 import { Alert, AlertDescription, AlertTitle } from "../ui/alert";
 import { Button } from "../ui/button";
 import { SettingsEmptyState } from "./SettingsEmptyState";
@@ -663,6 +664,7 @@ export function EnvironmentProviderSettings({
   // resolveModelPreferences falls back to a fresh `[]`; keep it stable for the rows.
   const favorites = modelSettings.favorites?.length ? modelSettings.favorites : NO_FAVORITES;
 
+  const providerEntries = providerInstanceEntriesFor(serverProviders, settings, null);
   const enablementOf = (row: ProviderInstanceRowModel) =>
     resolveProviderInstanceEnablement(
       settings,
@@ -687,6 +689,7 @@ export function EnvironmentProviderSettings({
         readOnly={readOnly}
         canWriteSettings={canWriteSettings}
         liveProvider={serverProviders.find((candidate) => candidate.instanceId === row.instanceId)}
+        badgeText={providerEntries.find((entry) => entry.instanceId === row.instanceId)?.initials}
         isUpdateDispatching={updatingProviderInstanceIds.has(row.instanceId)}
         showProjectOverride={enablement.projectScoped}
         projectOverridden={enablement.overridden}
@@ -958,6 +961,7 @@ function ProviderInstanceEntry({
   readOnly,
   canWriteSettings,
   liveProvider,
+  badgeText,
   isUpdateDispatching,
   showProjectOverride,
   projectOverridden,
@@ -981,6 +985,7 @@ function ProviderInstanceEntry({
   readonly readOnly: boolean;
   readonly canWriteSettings: boolean;
   readonly liveProvider: ServerProvider | undefined;
+  readonly badgeText: string | undefined;
   readonly isUpdateDispatching: boolean;
   readonly showProjectOverride: boolean;
   readonly projectOverridden: boolean;
@@ -1148,6 +1153,7 @@ function ProviderInstanceEntry({
         instanceId={instanceId}
         instance={instance}
         provider={liveProvider}
+        badgeText={badgeText}
         projectOverride={projectOverride}
         isUpdateDispatching={isUpdateDispatching}
         readOnly={readOnly}
@@ -1163,6 +1169,7 @@ function ProviderInstanceEntry({
       instance={instance}
       driverOption={driverOption}
       provider={liveProvider}
+      badgeText={badgeText}
       readOnly={readOnly}
       canWriteSettings={canWriteSettings}
       projectOverride={projectOverride}

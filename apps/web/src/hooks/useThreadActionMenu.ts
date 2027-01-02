@@ -56,6 +56,7 @@ import { readEnvironmentScope } from "../state/session";
 import {
   readEnvironmentServerConfigLoaded,
   readEnvironmentSupportsAutoSettleOptOut,
+  readEnvironmentCaptainsEnabled,
   readProjects,
   readThreadShell,
 } from "../state/entities";
@@ -77,6 +78,14 @@ import { hasUnseenCompletion } from "@t3tools/client-runtime/state/thread-status
 import { useUiStateStore } from "../uiStateStore";
 import { useCopyToClipboard } from "./useCopyToClipboard";
 import { type NewThreadHandler, useNewThreadHandler } from "./useHandleNewThread";
+import {
+  canRemoveFromCaptain,
+  captainMenuState,
+  captainOfMenu,
+  linkedCaptainOf,
+} from "@t3tools/client-runtime/state/captain";
+import { captainRefOf, readCaptainsFor, useMoveToCaptain } from "./useMoveToCaptain";
+import { useSetThreadCaptain } from "./useSetThreadCaptain";
 import { useClientSettings } from "./useSettings";
 import { destructiveConfirm } from "../confirmDialog";
 import { canTurnThreadIntoProject, useThreadActions } from "./useThreadActions";
@@ -110,6 +119,16 @@ export async function newThreadOnBranch(
   }
 }
 
+/** The captain this thread can be taken back from, or null. */
+function captainRunning(thread: Thread): ScopedThreadRef | null {
+  const linked = linkedCaptainOf(thread);
+  if (linked !== null) return linked;
+  const { parentThreadId } = thread.lineage;
+  if (parentThreadId == null || !canRemoveFromCaptain(thread.source, parentThreadId)) return null;
+  const parentRef = scopeThreadRef(thread.environmentId, parentThreadId);
+  return readThreadShell(parentRef)?.captain ? parentRef : null;
+}
+
 interface ThreadActionInput {
   readonly threadRef: ScopedThreadRef | null;
   /** Null where the caller has no project at hand; the thread's own is then looked up. */
@@ -126,6 +145,7 @@ interface ThreadActionInput {
 interface ThreadMenuContext {
   readonly snoozePresets?: ReadonlyArray<SnoozePreset>;
   readonly wasPoppedOut?: boolean;
+  readonly runBy?: ScopedThreadRef | null;
 }
 
 /** The thread's actions: the menu to open, and each action to run without it. */
@@ -149,6 +169,8 @@ export function useThreadActionRunner(input: ThreadActionInput) {
     turnThreadIntoProject,
   } = useThreadActions();
   const setThreadGroups = useSetThreadGroups();
+  const setThreadCaptain = useSetThreadCaptain();
+  const moveToCaptain = useMoveToCaptain();
   const regenerateThreadTitle = useOrchestrationCommand(threadEnvironment.regenerateTitle, {
     reportFailure: false,
   });
@@ -186,6 +208,7 @@ export function useThreadActionRunner(input: ThreadActionInput) {
     };
     const snoozePresets = resolveSnoozePresets(now, timestampFormat, environmentId, resolve);
     const groups = joinableGroups([thread]);
+    const runBy = captainRunning(thread);
     const canOperate = readEnvironmentScope(environmentId, AuthOrchestrationOperateScope);
     // Server visits override local watermarks, including mark-unread rewinds.
     const lastVisitedAt =
@@ -209,6 +232,9 @@ export function useThreadActionRunner(input: ThreadActionInput) {
         isPoppedOut: wasPoppedOut,
         canRename: onStartRename !== undefined,
         ...(groups ? { grouped: !!thread.group, groups } : {}),
+        captain: captainMenuState(thread, readEnvironmentCaptainsEnabled(thread.environmentId)),
+        captains: readCaptainsFor([thread]),
+        canLeaveCaptain: runBy !== null,
         branch: thread.branch ?? null,
         isPinned: thread.pinnedAt != null,
         isSettled: supports.settlement && thread.settledOverride === "settled",
@@ -231,7 +257,7 @@ export function useThreadActionRunner(input: ThreadActionInput) {
       },
       resolve,
     );
-    return { items, snoozePresets, wasPoppedOut, canToggleUnread };
+    return { items, snoozePresets, wasPoppedOut, runBy, canToggleUnread };
   };
 
   const runAction = async (action: ThreadActionMenuId, menu?: ThreadMenuContext): Promise<void> => {
@@ -289,6 +315,11 @@ export function useThreadActionRunner(input: ThreadActionInput) {
       if (group) void setThreadGroups([{ thread, group }]);
       return;
     }
+    if (action.startsWith("captain:")) {
+      const captain = captainOfMenu(action, readCaptainsFor([thread]));
+      if (captain) void moveToCaptain([threadRef], { to: captainRefOf(captain) });
+      return;
+    }
     const reportFailure = async (
       title: string,
       run: () => Promise<AtomCommandResult<unknown, unknown>>,
@@ -305,6 +336,15 @@ export function useThreadActionRunner(input: ThreadActionInput) {
       case "ungroup":
         void setThreadGroups(ungrouped([thread]));
         return;
+      case "make-captain":
+      case "end-captain":
+        void setThreadCaptain(threadRef, action === "make-captain");
+        return;
+      case "leave-captain": {
+        const runBy = menu?.runBy ?? captainRunning(thread);
+        if (runBy !== null) void moveToCaptain([threadRef], { from: runBy });
+        return;
+      }
       case "find":
         onFind?.(threadRef);
         return;
